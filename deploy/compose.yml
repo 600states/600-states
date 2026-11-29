@@ -105,6 +105,21 @@ services:
     environment:
       TZ: UTC
       HOME: /tmp
+      # Steget skriver i koden. Da ska det inte lamna .pyc-filer efter sig i
+      # en klon som kedjan sedan monterar skrivskyddat - samma rad som de
+      # tre andra tjansterna bar.
+      PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - ${REPO_DIR:?REPO_DIR saknas - se deploy/.env.exempel}:/srv/repo
-    command: ["git", "-C", "/srv/repo", "pull", "--ff-only"]
+    # TVA STEG, I ORDNING: dra koden, prova att den ar den vanda koden.
+    # Grinden hor hit och inte till kedjan - den ska falla medan ingenting
+    # annu ar skrivet i arkivet och inget anrop ar betalt. Faller den gar
+    # steget ut med nollskild kod och kedjan startas aldrig.
+    #
+    # && och inte en andra tjanst: grinden ska prova DEN klon pullen just
+    # skrev, i samma kortlivade container. Faller pullen kors grinden inte,
+    # och stegets felkod blir det forsta felet.
+    command:
+      - sh
+      - -c
+      - git -C /srv/repo pull --ff-only && python /srv/repo/src/gates.py /srv/repo

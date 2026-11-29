@@ -176,6 +176,21 @@ SERIER = ("CANONICAL", "COMMISSIONED", "UNQUALIFIED")
 SERIESTART = "20261201"           # 2026/335
 
 
+# LEVERANSFORMENS VANDNING. Commiten som gjorde en observation per begaran
+# till standardvagen, 2026-11-27. FYND 025.
+#
+# DEN STAR HAR FOR ATT DEN AR EN FRYST PARAMETER, inte en versionsuppgift:
+# kedjan far inte kora pa en klon vars historik saknar den. Formen avgor om
+# ett seriedygn uppfyller row_independence_required, och ett dygn kort i fel
+# form gar inte att rata i efterhand - samma skal som ger SERIESTART sin
+# plats tre rader upp.
+#
+# FULL SHA, inte kort. Ett kort prefix ar en prefixsokning: det kan bli
+# tvetydigt nar repot vaxer, och en grind som slutar svara entydigt ar
+# ingen grind. Lases av gate_leveransform_i_historiken och ingen annanstans.
+LEVERANSFORM_COMMIT = "9a758b68b6fd284e17c8320146c25d59202da286"
+
+
 def i_serien(dygn):
     """Hor dygnet till serien alls? YYYYMMDD i UTC, jamfort som strang.
 

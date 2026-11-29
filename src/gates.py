@@ -4,6 +4,8 @@ Varje grind mater manifestet eller kandidatlistan. Ingen grind tittar nagonsin
 pa den renderade bilden - se parameterregistret avsnitt 0.
 """
 import collections
+import subprocess
+import sys
 
 import measurements
 import pool_evidence
@@ -360,6 +362,41 @@ def gate_signerat_manifest(state_id, post):
          " ".join(falt[-2:]) if falt else "ingen betrodd kommentar i posten")
 
 
+def gate_leveransform_i_historiken(klon="."):
+    """Kedjan kor inte pa en klon vars historik saknar leveransformens vandning.
+
+    GRINDEN SITTER I UPPDATERA-STEGET, direkt efter git pull --ff-only, och
+    det ar hela poangen: den ska falla innan nagon rad skrivs i arkivet och
+    innan det forsta betalda anropet gors. En klon som drar fran fel ursprung,
+    en force-push som sopat bort vandningen, en gammal commit utcheckad for
+    hand - alla tre ger samma utfall utan grinden: kedjan kor femtioformen och
+    ingen ser det forran dygnet ar fryst.
+
+    DEN HAR INTE SAMMA FRAGA SOM gate_leveransform. Den laser FLAGGAN i den
+    kod som faktiskt kors; den har laser att KODEN ar den vanda. En klon kan
+    bara flaggan ratt i en kod som aldrig fick vandningen.
+
+    DEN ERSATTER EN TEXT. Kontrollen fanns i en schemalagd rapport, och en
+    rapport kan inte stoppa en natt - den kan bara berata om den efterat.
+
+    FELKODEN LASES PA EGEN RAD. merge-base --is-ancestor svarar med sin
+    exitkod och skriver ingenting; lastes den genom ett ror vore det rorets
+    kod som avgjorde (FYND 017). Tre svar, alla i utskriften: 0 = commiten
+    ligger bakom HEAD, 1 = den gor det inte, 128 = klonen kanner inte commiten
+    alls - grund klon eller annat ursprung.
+    """
+    sha = pool_evidence.LEVERANSFORM_COMMIT
+    utfall = subprocess.run(["git", "-C", str(klon), "merge-base",
+                             "--is-ancestor", sha, "HEAD"])
+    felkod = utfall.returncode
+    huvud = subprocess.run(["git", "-C", str(klon), "rev-parse", "HEAD"],
+                           capture_output=True, text=True)
+    head = huvud.stdout.strip() or "okand HEAD"
+    _say("leveransformens vandning ligger i historiken", felkod == 0,
+         f"leveransform {sha}, HEAD {head}, "
+         f"merge-base --is-ancestor felkod {felkod}")
+
+
 def gate_frirymd(behov, fri, matt_pa):
     """Ett dygn far inte borja skrivas nar det inte finns plats for det.
 
@@ -376,3 +413,13 @@ def gate_frirymd(behov, fri, matt_pa):
         return
     _say("fri rymd racker for dygnet", fri >= behov,
          f"{fri / 2**30:.2f} GiB fria, behover {behov / 2**30:.2f} GiB ({matt_pa})")
+
+
+if __name__ == "__main__":
+    # UPPDATERA-STEGET ANROPAR DEN HAR, se deploy/compose.yml. Grindarna kors
+    # annars inifran kedjan; den har ar den enda som ska svara innan kedjan
+    # startar alls, och darfor den enda som behover en ingang utifran.
+    try:
+        gate_leveransform_i_historiken(sys.argv[1] if len(sys.argv) > 1 else ".")
+    except GateFailure:
+        sys.exit(1)
