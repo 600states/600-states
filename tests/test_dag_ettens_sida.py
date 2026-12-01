@@ -36,9 +36,9 @@ import build
 
 
 # ---- 1. kallfilen bar varje utfall sidan kan hamna i ---------------------
-UTFALL = ("canonical", "unqualified",          # serien
-          "unstamped", "stamped", "anchored",  # bevislaget, tre tillstand
-          "signed", "unsigned")                # signaturen
+UTFALL = ("canonical", "unqualified",   # serien
+          "anchored",                   # bevislaget - ETT tillstand, se nedan
+          "signed", "unsigned")         # signaturen
 
 
 @pytest.mark.parametrize("namn", UTFALL)
@@ -49,12 +49,51 @@ def test_kallfilen_bar_blocket_for_varje_utfall(namn):
         f"kallfilen saknar data-when-{namn} - sidan kan inte saga det utfallet")
 
 
-def test_bevislaget_ar_tre_tillstand_och_inte_tva():
-    """Ostamplat, stamplat och forankrat ar tre olika pastaenden. Slas de
-    tva senare ihop pastar sidan en forankring som annu inte finns."""
+# FYND 030, beslutat 2026-11-30. Sidan bar tidigare TRE bevistillstand -
+# unstamped, stamped, anchored - och tva av dem kunde aldrig renderas.
+# step_site kor gate_forankrad_stampel INNAN site_<nyckel>.json skrivs, och
+# utan den filen bygger site/build.py ingen sida alls. Ett ostamplat eller
+# stamplat-men-oforankrat dygn nar darfor aldrig webben.
+#
+# PROVET BEVAKAR BADA HALVORNA, och det ar hela poangen. Att markupen bar
+# ETT tillstand ar sant BARA sa lange grinden star dar den star. Flyttas
+# eller tas den bort kan ett oforankrat dygn na sidan - och sidan har da
+# ingen lapp som sager det. Markupen vore ett pastaende om en grind som
+# inte kors.
+
+
+def test_bevislaget_ar_ett_tillstand():
     html = KALLA.read_text(encoding="utf-8")
-    assert len({build._block(html, n).group(0)
-                for n in ("unstamped", "stamped", "anchored")}) == 3
+    assert build._block(html, "anchored"), "kallfilen saknar data-when-anchored"
+    for borttaget in ("unstamped", "stamped"):
+        assert not build._block(html, borttaget), (
+            "data-when-%s ar tillbaka - FYND 030 tog bort den, och den kan "
+            "aldrig renderas sa lange bevisgrinden star kvar" % borttaget)
+
+
+def test_grinden_ar_skalet_till_att_ett_tillstand_racker():
+    """Bevisgrinden maste kora FORE sidans datafil skrivs.
+
+    FALLER DET HAR PROVET AR DET INTE PROVET SOM SKA LAGAS. Det betyder att
+    ett oforankrat dygn kan na webben, och da ar markupens enda lapp osann.
+    Lagg tillbaka de tva lapparna - eller lagg tillbaka grinden.
+    """
+    import ast
+    kalla = (ROT / "src" / "run_color.py").read_text(encoding="utf-8")
+    fn = next(n for n in ast.walk(ast.parse(kalla))
+              if isinstance(n, ast.FunctionDef) and n.name == "step_site")
+    forst = {}
+    for nod in ast.walk(fn):
+        if isinstance(nod, ast.Call):
+            f = nod.func
+            namn = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+            if namn:
+                forst[namn] = min(forst.get(namn, 10**9), nod.lineno)
+    assert "gate_forankrad_stampel" in forst, "step_site anropar inte bevisgrinden"
+    assert "build" in forst, "step_site skriver inte sidans datafil"
+    assert forst["gate_forankrad_stampel"] < forst["build"], (
+        "bevisgrinden kors EFTER att datafilen skrivits - ett oforankrat "
+        "dygn kan da na webben")
 
 
 # ---- 2. det bortvalda forsvinner HELT ------------------------------------

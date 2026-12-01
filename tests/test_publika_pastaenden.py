@@ -58,13 +58,45 @@ MONSTER = (
      'Skriv "begins", eller sag "observed".'),
     (r"opens on 1 december",
      'MESSAGE_BANK 0.1, 2026-11-28: samma pastaende, aven i mailto-kroppen. '
-     'Skriv "before the first State is observed on 1 December 2026".'),
+     'Sag ingenting om vad dagen ger - skriv "opening notice".'),
     (r"\bopens 1 december",
      'MESSAGE_BANK 0.1, 2026-11-28: "Opens 1 December 2026" - skriv "Begins".'),
     (r"the 335th will\b",
      'MESSAGE_BANK 0.1, 2026-11-28: "The 335th will" lovar kanoniskt medlemskap. '
      'Golvet ar 90 % och utfallet UNQUALIFIED finns; dag ettens egen sida bar den '
      'grenen. Skriv "The 335th is the first that can be".'),
+
+    # --- 2026-11-30 / 12-01: A54 och nedrakningen ----------------------
+    # Samma sjukdom som raderna ovan: ett pastaende om utfallet av en
+    # grind som inte har kort, eller om en mekanism som inte finns.
+    ("materially distinct",
+     'MESSAGE_BANK 0.1, 2026-11-30 (A54): materialiteten mats LEXIKALT - '
+     'ordoverlapp, Jaccard 0,25. Det frysta protokollet kraver ett angivet '
+     'skal per DISTINCT, och det finns inte. Skriv "600 distinct '
+     'observations" och forklara mattet i samma region.'),
+    ("the same information state is not",
+     'MESSAGE_BANK 0.1, 2026-11-30 (A54): meningen beskriver en MEKANISM, '
+     'och det ar den en granskare citerar. Skriv "Near-identical wording '
+     'is not." Termen far sta kvar dar den FORKLARAS.'),
+    ("qualifying information states",
+     'MESSAGE_BANK 0.1, 2026-12-01 (A54): termen forsvann fran metodraden '
+     'och far inte ligga kvar odefinierad. Skriv "qualifying observations".'),
+    ("until the first state",
+     'MESSAGE_BANK 0.1, 2026-12-01: en nedrakning till "the first State" '
+     'lovar utfallet av en grind som inte har kort. CANONICAL avgors av '
+     'dygnet, golvet ar 90 %, och 2026/334 landade pa 93,3 %. '
+     'Skriv "until the first observation day".'),
+    ("before the first state",
+     'MESSAGE_BANK 0.1, 2026-12-01: samma pastaende i #first-raknaren och i '
+     'mailto-kropparna, dar det dessutom ar procentkodat. '
+     'Skriv "before the first observation day", eller ingenting alls.'),
+    ("the first state, 2026/335",
+     'MESSAGE_BANK 0.1, 2026-12-01: samma pastaende i klartext, utan '
+     'nedrakning. Skriv "2026/335 is observed on ... Whether it becomes a '
+     'State is decided by the day itself."'),
+    (">the first state<",
+     'MESSAGE_BANK 0.1, 2026-12-01: aven som ren etikett - en navlank som '
+     'heter "The first State" pastar att det finns en. Skriv "Day one".'),
 )
 
 
@@ -149,11 +181,23 @@ def test_grinden_traffar_den_ratta_meningen():
 def test_grinden_faller_inte_pa_nagot_annat():
     """Ordet ar inte forbjudet - pastaendet ar. Alla fyra star pa sajten."""
     for ren in ("Get the opening notice",
+                # 2026-12-01: de beslutade lydelserna. Faller nagon av dem
+                # ar monstret skrivet mot en FRAS i stallet for en MENING.
+                "600 distinct observations",
+                "No two tiles repeat the same information state.",
+                "The same event is allowed. Near-identical wording is not.",
+                "reviewed for qualifying observations",
+                "4 days until the first observation day.",
+                "The first observation day is today.",
+                "Observing since 1 December 2026",
+                "2026/335 is observed on 1 December 2026 and can never be "
+                "observed again. Whether it becomes a State is decided by "
+                "the day itself.",
+                '<a href="#first">Day one</a>',
                 "<b>No flag opens it.</b> Redoing a day requires deleting the "
                 "lock file by hand",
                 "// already near the opening: stagger these at load",
                 "A settled question is not reopened by asking",
-                "the first State, 2026/335, is observed on 1 December 2026",
                 "Begins 1 December 2026",
                 "The 335th is the first that can be",
                 "The 336th will be next"):
@@ -167,7 +211,18 @@ def test_varje_monster_kan_falla():
     exempel = {"series opens": "the canonical series opens on 1 December",
                r"opens on 1 december": "it opens on 1 December 2026",
                r"\bopens 1 december": "Opens 1 December 2026",
-               r"the 335th will\b": "334 days will never be a State. The 335th will."}
+               r"the 335th will\b": "334 days will never be a State. The 335th will.",
+               "materially distinct": "600 materially distinct observations",
+               "the same information state is not":
+                   "The same event is allowed. The same information state is not.",
+               "qualifying information states":
+                   "reviewed for qualifying information states",
+               "until the first state": "0 days until the first State.",
+               "before the first state":
+                   "days left before the first State is observed",
+               "the first state, 2026/335":
+                   "The first State, 2026/335, is observed on 1 December 2026",
+               ">the first state<": '<a href="#first">The first State</a>'}
     assert set(exempel) == {m for m, _ in MONSTER}, (
         "MONSTER och exempellistan har glidit isar - varje monster ska ha "
         "en strang som visar att det kan falla")
