@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>600 STATES</title>
-<meta name="description" content="One UTC day becomes 600 news observations, 600 colours and one irreversible visual state. The series begins 1 December 2026.">
+<meta name="description" content="A daily data artwork. One UTC day, 600 news observations, one irreversible field of colour.">
 <link rel="canonical" href="https://600states.com/">
 <meta name="build" content="dev">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -374,10 +374,10 @@ h2{font-size:var(--step-head)}
       <a href="#about">About</a>
       <a href="#method">Method</a>
       <a href="#field">The field</a>
-      <a href="#first">The first State</a>
+      <a href="#first">Day one</a>
       <a href="/labs.html">Labs</a>
     </nav>
-    <a class="tile t-act lift" href="mailto:archive@600states.com?subject=600%20STATES%20%E2%80%94%20notify%20me%20before%20the%20first%20State&amp;body=Please%20tell%20me%20before%20the%20first%20State%20is%20observed%20on%201%20December%202026.%0A%0AName%3A%0AInterest%20(collector%2C%20press%2C%20research)%3A">Get the opening notice</a>
+    <a class="tile t-act lift" href="mailto:archive@600states.com?subject=600%20STATES%20%E2%80%94%20opening%20notice&amp;body=Send%20me%20the%20opening%20notice.%0A%0AName%3A%0AInterest%20(collector%2C%20press%2C%20research)%3A">Get the opening notice</a>
   </div>
 </div>
 
@@ -394,10 +394,13 @@ h2{font-size:var(--step-head)}
       <img src="img/state_003.png" alt="A second calibration work from the pilot series, not a State: 600 colours from another observed day." width="3087" height="2057" loading="lazy">
     </div>
     <div class="t-split lift">
-      <p class="tile t-say lift">One UTC day becomes 600 news observations, 600 colours and one irreversible visual state.</p>
+      <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
       <div class="tile t-count lift">
         <p class="n" id="countdown">&mdash;</p>
-        <p class="l">days until the first State.<br>1 December 2026.</p>
+        <p class="l" id="countdown-l"
+           data-before="days until the first observation day."
+           data-on="The first observation day is today."
+           data-after="Observing since 1 December 2026.">days until the first observation day.</p>
       </div>
     </div>
   </div>
@@ -407,7 +410,7 @@ h2{font-size:var(--step-head)}
 <section class="intro" id="about">
   <div class="wrap">
     <h2 class="axis r">Never designed. Observed.</h2>
-    <p class="big r axis">One calendar day of the world's news flow, 600 materially distinct observations, each read three times, becoming a single image.</p>
+    <p class="big r axis">One calendar day of the world's news flow, 600 distinct observations, each read three times, becoming a single image.</p>
     <div class="cols">
       <p class="r"><b>What it is.</b> A daily data artwork. Each of the 600 tiles stands for one News Observation: one thing the monitored news flow established that day. Interpreted under a frozen emotion model, translated into one RGB value by a frozen formula, placed in chronological order.</p>
       <p class="r"><b>What it is not.</b> No image model makes the picture. No tile is chosen because its colour helps the composition, and no colour is adjusted once the day is frozen. An ugly day is a valid result, not a bug to be corrected.</p>
@@ -427,12 +430,13 @@ h2{font-size:var(--step-head)}
 <section id="method">
   <div class="wrap">
     <h2 class="axis r">Observe, select, read three times, render</h2>
-    <div class="bar" role="img" aria-label="Four stages: 24 hours of monitored news flow, 600 frozen observations, 1800 independent classifications, one rendered image.">
-      <div class="seg s1 r"><p class="q">24 hours</p><p class="c">of the monitored global news flow, reviewed for qualifying information states.</p></div>
-      <div class="seg s2 r"><p class="q">600 observations</p><p class="c">frozen before any colour exists. The same event is allowed. The same information state is not.</p></div>
+    <div class="bar" role="img" aria-label="How a day becomes an image">
+      <div class="seg s1 r"><p class="q">24 hours</p><p class="c">of the monitored global news flow, reviewed for qualifying observations.</p></div>
+      <div class="seg s2 r"><p class="q">600 observations</p><p class="c">frozen before any colour exists. The same event is allowed. Near-identical wording is not.</p></div>
       <div class="seg s3 r"><p class="q">1&thinsp;800 readings</p><p class="c">every observation classified three times, independently. The tile carries the consensus.</p></div>
       <div class="seg s4 r"><p class="q">1 image</p><p class="c">rendered deterministically, its manifest hashed after the day closes.</p></div>
     </div>
+    <p class="cap r"><b>What distinct means.</b> No two tiles repeat the same information state. Today that is decided by comparing wording &mdash; a lexical overlap measure &mdash; not by a stated reason for what is new. The frozen rule asks for the stated reason; the selection does not yet give it, and Labs says where the gap is.</p>
     <p class="cap r">The colour model is unreachable until the 600-observation manifest is frozen. A chain that <em>can</em> reach colour at any point cannot show that it did not.</p>
   </div>
 </section>
@@ -559,7 +563,10 @@ h2{font-size:var(--step-head)}
     <p class="n r" data-to="334">334</p>
     <p class="sub r">days of 2026 will never be a State. The 335th is the first that can be.</p>
     <div class="grid3">
-      <div class="r"><span id="untilBig">&mdash;</span><p>days left before the first State is observed. After that, the calendar does the counting.</p></div>
+      <div class="r"><span id="untilBig">&mdash;</span><p id="untilBig-l"
+        data-before="days left before the first observation day. After that, the calendar does the counting."
+        data-on="The first observation day is today."
+        data-after="Observing since 1 December 2026.">days left before the first observation day. After that, the calendar does the counting.</p></div>
       <div class="r" data-when-obruten><span>1</span><p>State per UTC day. A date happens once; its State is produced once. There can be another January 1. There can never be another January 1, 2026.</p></div>
       <div class="r"><span>0</span><p>second drafts. A day cannot be redesigned after it happens. Neither can a State.</p></div>
     </div>
@@ -614,7 +621,7 @@ h2{font-size:var(--step-head)}
   <div class="q r">
     <h3>What exactly can be collected?</h3>
     <p>One day: its image, its manifest, and the evidence trail behind all 600 tiles. The image is the Proof of State. The manifest is the Proof of Work. Beautiful enough to collect, rigorous enough to audit.</p>
-    <p>The collection is finite because the series is capped at 600 numbered works in code, not because the calendar runs out &mdash; the code also knows a third class, commissioned works outside the numbered series, which the cap does not count and does not stop. No run assigns that class yet. Write to <a href="mailto:archive@600states.com">archive@600states.com</a> to be told before the first State is observed.</p>
+    <p>The collection is finite because the series is capped at 600 numbered works in code, not because the calendar runs out &mdash; the code also knows a third class, commissioned works outside the numbered series, which the cap does not count and does not stop. No run assigns that class yet. Write to <a href="mailto:archive@600states.com">archive@600states.com</a> for the opening notice.</p>
   </div>
   <div class="q r">
     <h3>What happens on a boring day?</h3>
@@ -625,9 +632,9 @@ h2{font-size:var(--step-head)}
 <section class="cta">
   <h2 class="r">Own a day in history</h2>
   <div class="row r">
-    <p>The first State, 2026/335, is observed on 1 December 2026 and can never be observed again. Ask to be told before it happens.</p>
+    <p>2026/335 is observed on 1 December 2026 and can never be observed again. Whether it becomes a State is decided by the day itself.</p>
     <div></div>
-    <a class="btn" href="mailto:archive@600states.com?subject=600%20STATES%20%E2%80%94%20notify%20me%20before%20the%20first%20State&amp;body=Please%20tell%20me%20before%20the%20first%20State%20is%20observed%20on%201%20December%202026.%0A%0AName%3A%0AInterest%20(collector%2C%20press%2C%20research)%3A">Get the opening notice</a>
+    <a class="btn" href="mailto:archive@600states.com?subject=600%20STATES%20%E2%80%94%20opening%20notice&amp;body=Send%20me%20the%20opening%20notice.%0A%0AName%3A%0AInterest%20(collector%2C%20press%2C%20research)%3A">Get the opening notice</a>
   </div>
 </section>
 
@@ -714,10 +721,24 @@ h2{font-size:var(--step-head)}
       if(k < 1) requestAnimationFrame(step);
     });
   }
+  // TRE TILLSTAND, inte ett tal. Sidan fick inte lova att 1 december BLIR en
+  // State: series avgors av dygnet och inte av kalendern. Lydelserna star i
+  // markupen och inte har, sa att de gar att lasa dar sidan skrivs - samma skal
+  // som ger valj() sina bada texter i kallfilen.
+  var lage = today < START ? 'before' : (today > START ? 'after' : 'on');
+  // Sant betyder att talet ska visas, alltsa att nagon ska rakna upp det.
+  function sag(id, tal){
+    var etikett = document.getElementById(id + '-l');
+    if(etikett){ etikett.textContent = etikett.getAttribute('data-' + lage); }
+    if(!tal) return false;
+    if(lage !== 'before'){ tal.style.display = 'none'; return false; }
+    tal.textContent = left;
+    return true;
+  }
   var cd = document.getElementById('countdown');
   var ub = document.getElementById('untilBig');
-  if(cd){ cd.textContent = left; countUp(cd, left); }
-  if(ub){ ub.textContent = left; ub.setAttribute('data-to', left); }
+  if(sag('countdown', cd)){ countUp(cd, left); }
+  if(sag('untilBig', ub)){ ub.setAttribute('data-to', left); }
   var seen = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){

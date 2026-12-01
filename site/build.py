@@ -297,7 +297,6 @@ def dygnets_falt(data_root: Path, day: str, nyckel: str, dygn: str, distinkta: i
     sig = json.loads(io.open(sp.signature_record(data_root, day), encoding="utf-8").read()) \
         if sp.signature_record(data_root, day).exists() else {}
     stampel, forankring = ts.get("stampel") or {}, ts.get("forankring") or {}
-    bevis = "anchored" if forankring else ("stamped" if stampel.get("at") else "unstamped")
     kal = forankring.get("kalendrar") or []
     signatur = (sig.get("signatur") or {}).get("betrodd_kommentar") or ""
 
@@ -311,7 +310,6 @@ def dygnets_falt(data_root: Path, day: str, nyckel: str, dygn: str, distinkta: i
         "golv": "%.0f%%" % (pool_evidence.GOLV_KANONISK * 100),
         "sha": io.open(sidecar, encoding="utf-8").read().split()[0],
         "distinkta": distinkta,
-        "bevis": bevis,
         "stamplad_at": stampel.get("at") or "",
         # Blockhojd OCH merkle-rot per kalender, hela roten: den ska ga att
         # sla upp tecken for tecken i en blockutforskare.
@@ -689,7 +687,11 @@ def main(argv):
             # Sidan valjer sina texter ur arkivets falt och fyller sina tal.
             html = valj(html, sida, "canonical" if f["series"] == "CANONICAL"
                         else "unqualified", ("canonical", "unqualified"))
-            html = valj(html, sida, f["bevis"], ("unstamped", "stamped", "anchored"))
+            # ETT BEVISLAGE, INTE TRE. step_site slapper inget dygn till sidan
+            # utan forankrad stampel (gate_forankrad_stampel), sa de tva ovriga
+            # lapparna kunde aldrig renderas. valj() star kvar for att den
+            # stannar bygget om blocket forsvinner. FYND 030.
+            html = valj(html, sida, "anchored", ("anchored",))
             html = valj(html, sida, "signed" if f["signatur"] else "unsigned",
                         ("signed", "unsigned"))
             for namn, nyckel in (("state-id", "state_id"), ("observed", "observerat"),
@@ -698,10 +700,8 @@ def main(argv):
                 html = fyll(html, sida, namn, f[nyckel])
             if f["series"] == "CANONICAL":
                 html = fyll(html, sida, "index", f["index"])
-            if f["bevis"] != "unstamped":
-                html = fyll(html, sida, "stamp-at", f["stamplad_at"])
-            if f["bevis"] == "anchored":
-                html = fyll(html, sida, "anchor", f["forankring"])
+            html = fyll(html, sida, "stamp-at", f["stamplad_at"])
+            html = fyll(html, sida, "anchor", f["forankring"])
             if f["signatur"]:
                 html = fyll(html, sida, "signature", f["signatur"])
             # TVA GRINDAR SOM FANGAR DET JAG GLOMMER. Ett kvarlamnat block ar
@@ -713,8 +713,9 @@ def main(argv):
             kvar = sorted(set(re.findall(r"<span data-[a-z-]+>&mdash;</span>", html)))
             if kvar:
                 raise SystemExit("%s bar tomma span: %s" % (sida, kvar))
-            print("  %-14s %s, bevis: %s, signatur: %s"
-                  % ("sidan:", f["series"], f["bevis"], "ja" if f["signatur"] else "nej"))
+            print("  %-14s %s, forankrad: %s, signatur: %s"
+                  % ("sidan:", f["series"], "ja" if f["forankring"] else "nej",
+                     "ja" if f["signatur"] else "nej"))
         if sida == "labs.html":
             d = distinkta_farger(data_root, LABS_DAY, LABS_DIR)
             html, k = re.subn(r"(<span data-distinct-2026-%s>)[^<]*(</span>)" % LABS_DAY,
