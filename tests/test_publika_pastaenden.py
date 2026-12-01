@@ -58,7 +58,7 @@ MONSTER = (
      'Skriv "begins", eller sag "observed".'),
     (r"opens on 1 december",
      'MESSAGE_BANK 0.1, 2026-11-28: samma pastaende, aven i mailto-kroppen. '
-     'Sag ingenting om vad dagen ger - skriv "opening notice".'),
+     'Sag ingenting om vad dagen ger - skriv "Write to the archive".'),
     (r"\bopens 1 december",
      'MESSAGE_BANK 0.1, 2026-11-28: "Opens 1 December 2026" - skriv "Begins".'),
     (r"the 335th will\b",
@@ -94,6 +94,12 @@ MONSTER = (
      'MESSAGE_BANK 0.1, 2026-12-01: samma pastaende i klartext, utan '
      'nedrakning. Skriv "2026/335 is observed on ... Whether it becomes a '
      'State is decided by the day itself."'),
+    ("opening notice",
+     'MESSAGE_BANK 0.1, 2026-12-01: "Get the opening notice" ar sant tills forsta '
+     'verket ar ute och osant dagen efter. Samma form som nedrakningen, och den '
+     'ersatte ett annat utgaende pastaende pa index.html rad 624 sa sent som '
+     '2026-11-30. Skriv "Write to the archive" - en adress gar aldrig ut. '
+     'Galler aven mailto-amnet och brodtexten, dar frasen ar procentkodad.'),
     (">the first state<",
      'MESSAGE_BANK 0.1, 2026-12-01: aven som ren etikett - en navlank som '
      'heter "The first State" pastar att det finns en. Skriv "Day one".'),
@@ -180,7 +186,7 @@ def test_grinden_traffar_den_ratta_meningen():
 
 def test_grinden_faller_inte_pa_nagot_annat():
     """Ordet ar inte forbjudet - pastaendet ar. Alla fyra star pa sajten."""
-    for ren in ("Get the opening notice",
+    for ren in ("Write to the archive",
                 # 2026-12-01: de beslutade lydelserna. Faller nagon av dem
                 # ar monstret skrivet mot en FRAS i stallet for en MENING.
                 "600 distinct observations",
@@ -222,7 +228,8 @@ def test_varje_monster_kan_falla():
                    "days left before the first State is observed",
                "the first state, 2026/335":
                    "The first State, 2026/335, is observed on 1 December 2026",
-               ">the first state<": '<a href="#first">The first State</a>'}
+               ">the first state<": '<a href="#first">The first State</a>',
+               "opening notice": "Get the opening notice"}
     assert set(exempel) == {m for m, _ in MONSTER}, (
         "MONSTER och exempellistan har glidit isar - varje monster ska ha "
         "en strang som visar att det kan falla")
