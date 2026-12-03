@@ -24,6 +24,11 @@
   --accent:#e8c354; --accent-ink:#0a0a0b;
   --paper:#ffffff; --paper-ink:#101014; --paper-muted:#5d5a63;
   --m:clamp(16px,2.2vw,32px);
+  /* Menyns matt. Raden byggs in har ur index.html och mater sig i dem;
+     utan dem star den utan ram, utan yta och utan textaxel. */
+  --gap:8px;
+  --surface:#16121a;
+  --axis:42%;
   --step-small:clamp(1rem,0.97rem + 0.12vw,1.0625rem);
   --step-micro:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
   --step-body:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
@@ -54,6 +59,10 @@ a{color:inherit}
 img{display:block;max-width:100%}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* MENY */
+/* Menyomradet star i index.html och bygget for in det har. */
+/* /MENY */
 
 .wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--m)}
 .back{padding:28px 0 0;font-size:var(--step-micro);color:var(--dim)}
@@ -175,6 +184,10 @@ footer p + p{margin-top:10px}
 </style>
 </head>
 <body>
+
+<!-- MENY -->
+<!-- Menyomradet kommer ur index.html vid bygget. -->
+<!-- /MENY -->
 
 <div class="wrap back"><p><a href="/">&larr; 600 STATES</a></p></div>
 

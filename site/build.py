@@ -218,6 +218,75 @@ def fyll_css(html: str, sida: str, namn: str, varde: str) -> str:
     return html
 
 
+MENY_MARKUP = ("<!-- MENY -->", "<!-- /MENY -->")
+MENY_CSS = ("/* MENY */", "/* /MENY */")
+
+
+def meny_omrade(html: str, sida: str, markor) -> tuple:
+    """Var menyomradet borjar och slutar i en sida. Tva index, inte texten.
+
+    MARKORERNA AR KOMMENTARER, en i markupen och en i stilmallen, och de star
+    i var sida for sig. Saknas de stannar bygget: en sida utan menyomrade
+    hade byggts utan meny, och det ar precis sa verkssidorna blev utan en.
+    """
+    start, slut = markor
+    i = html.find(start)
+    if i < 0:
+        raise SystemExit("%s saknar menyns markor %s" % (sida, start))
+    if html.find(start, i + 1) >= 0:
+        raise SystemExit("%s bar %s tva ganger - da gar det inte att veta "
+                         "vilket omrade som ar menyn" % (sida, start))
+    j = html.find(slut, i + len(start))
+    if j < 0:
+        raise SystemExit("%s saknar menyns markor %s" % (sida, slut))
+    return i + len(start), j
+
+
+def meny_for(kalla: str, sida: str) -> str:
+    """Menyns markup for en sida, med den aktiva lanken markerad.
+
+    AKTIV SIDA AR DEN LANK SOM PEKAR PA DEN. Harledningen ersatter en tabell
+    over sidor och menyposter: en tabell hade behovt skrivas om varje gang
+    menyn fick en post, och den dagen nagon glomde det hade fel post lyst.
+    Startsidan far ingen markering - menyn lankar inte till den - och inte
+    ett verk heller, som inte ar en av menyns sidor.
+    """
+    a, b = meny_omrade(kalla, "index.html", MENY_MARKUP)
+    bit = kalla[a:b]
+    lank = '<a href="/%s"' % sida
+    if lank in bit:
+        bit, n = re.subn(re.escape(lank), lank + ' aria-current="page"', bit)
+        if n != 1:
+            raise SystemExit("menyn lankar %d ganger till %s - da markeras "
+                             "mer an en post som den oppna sidan" % (n, sida))
+    return bit
+
+
+def satt_meny(html: str, sida: str, kalla: str) -> str:
+    """Menyns markup och regler fran index.html in i en sida.
+
+    ETT MENYOMRADE, INTE FYRA. Sidorna bar menyn fardig, for de ska ga att
+    spara och oppna ensamma, men den skrivs pa ett enda stalle. Fyra
+    handskrivna kopior gled isar: labs.html saknade logotypens hemetikett
+    och verkssidorna saknade raden helt.
+    """
+    a, b = meny_omrade(kalla, "index.html", MENY_CSS)
+    for markor, ny in ((MENY_MARKUP, meny_for(kalla, sida)),
+                       (MENY_CSS, kalla[a:b])):
+        i, j = meny_omrade(html, sida, markor)
+        html = html[:i] + ny + html[j:]
+    # Grinden: en meny, en aktiv post. Ett omrade som inte bytts ut - eller
+    # bytts ut mot fel sak - ska inte ga att tappa tyst.
+    n = html.count('<nav class="t-nav"')
+    if n != 1:
+        raise SystemExit("%s bar %d navigationsrader efter menyn, ska bara en"
+                         % (sida, n))
+    k = html.count('aria-current="page"')
+    if k > 1:
+        raise SystemExit("%s markerar %d menyposter som oppen sida" % (sida, k))
+    return html
+
+
 def fyll_mall(text: str, sida: str, varden: dict) -> str:
     """Fyll {v-namn} i kallfilens text med arkivets varden.
 
@@ -991,8 +1060,14 @@ def main(argv):
     # Varje sida stamplas, och en sida utan stampel faller bygget: en sida som
     # inte gar att binda till en version ar inte sparbar, och det ar hela
     # skalet till att stampeln finns.
+    # Menyns enda kalla. Den lases en gang och fors in pa varje sida - ocksa
+    # pa index.html sjalv, dar det ar samma text tillbaka: omradet ska provas
+    # av samma grindar dar det star som dar det hamnar.
+    meny_kalla = io.open(HERE / "index.html", encoding="utf-8").read()
+
     for sida in ["index.html", "states.html", "labs.html", SIDA_315] + ([SIDA_335] if bygg_335 else []):
         html = io.open(HERE / sida, encoding="utf-8").read()
+        html = satt_meny(html, sida, meny_kalla)
         html, n = re.subn(r'(<meta name="build" content=")[^"]*(">)', r"\g<1>" + stamp + r"\g<2>", html, count=1)
         if n != 1:
             raise SystemExit("hittar ingen byggstampel i " + sida)

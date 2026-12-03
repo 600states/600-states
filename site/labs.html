@@ -52,28 +52,18 @@ img{display:block;max-width:100%}
 .r{opacity:0}
 .r.in{animation:rise 1.15s cubic-bezier(.2,.7,.3,1) both}
 .lift{opacity:0;animation:rise 1.1s cubic-bezier(.2,.7,.3,1) both}
-.topbar .lift:nth-child(1){animation-delay:0s}
-.topbar .lift:nth-child(2){animation-delay:.06s}
-.topbar .lift:nth-child(3){animation-delay:.12s}
 @media (prefers-reduced-motion:reduce){
   .r,.r.in,.lift{opacity:1;transform:none;animation:none}
   html{scroll-behavior:auto}
 }
 
-/* --- topbar, identisk med startsidan --- */
-/* Menyn ligger utanfor .board for att position:sticky bara galler inom sitt
-   eget omslag: lag den kvar i .board slutade den folja med nar hero tog slut. */
-.topbar-wrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:var(--gap) var(--gap) 0}
 .board{padding:var(--gap);display:grid;gap:var(--gap)}
-.topbar{display:grid;gap:var(--gap);grid-template-columns:60px 1fr auto;height:60px}
 .tile{background:var(--surface);overflow:hidden;position:relative}
-.t-logo{background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:500;font-size:18px;letter-spacing:-0.05em;text-decoration:none}
-.t-nav{display:flex;align-items:center;gap:28px;padding-left:var(--axis);font-size:var(--step-micro)}
-.t-nav a{text-decoration:none;color:var(--muted);transition:color .2s}
-.t-nav a:hover{color:var(--ink)}
-.t-nav a[aria-current]{color:var(--accent)}
-.t-act{background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 24px;font-size:var(--step-micro);text-decoration:none;transition:background .2s,color .2s}
-.t-act:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* MENY */
+/* Menyomradet star i index.html och bygget for in det har. Rora det gar
+   bara dar; den har sidan far det som det ar. */
+/* /MENY */
 
 /* --- hero --- */
 .hero{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;min-height:62svh}
@@ -233,17 +223,6 @@ footer .repo a{color:var(--muted);text-decoration:underline;text-underline-offse
 footer .repo a:hover{color:var(--ink)}
 
 @media (max-width:860px){
-  /* Menyn doldes pa mobil, och da gick labs.html inte att na fran en telefon
-     alls. Den ligger nu som en egen rad under raden med logotyp och knapp:
-     brickor med mellanrum, samma formsprak som resten, ingen hamburgare och
-     inget overlagg. Den klistrade raden blir tva rader pa mobil. */
-  .topbar{grid-template-columns:56px 1fr;grid-template-rows:56px auto;height:auto}
-  .t-logo{grid-area:1/1/2/2}
-  .t-act{grid-area:1/2/2/3}
-  .t-nav{grid-area:2/1/3/3;background:none;display:flex;flex-wrap:wrap;
-    gap:var(--gap);padding:0}
-  .t-nav a{background:var(--surface);flex:1 1 auto;display:grid;place-items:center;
-    min-height:44px;padding:0 10px;text-align:center}
   /* Samma skal som pa startsidan: ingen viewport-enhet i hjalten. Rutan
      far verkets egna 3:2, och vaxer bara om texten kraver mer. */
   .hero{grid-template-columns:1fr;min-height:0}
@@ -254,19 +233,9 @@ footer .repo a:hover{color:var(--ink)}
 </head>
 <body>
 
-<div class="topbar-wrap">
-  <div class="topbar">
-    <a class="tile t-logo lift" href="/">600</a>
-    <nav class="tile t-nav lift" aria-label="Main">
-      <a href="/states.html">States</a>
-      <a href="/#about">About</a>
-      <a href="/#method">Method</a>
-      <a href="/#field">The field</a>
-      <a href="/labs.html" aria-current="page">Labs</a>
-    </nav>
-    <a class="tile t-act lift" href="mailto:archive@600states.com?subject=600%20STATES">Write to the archive</a>
-  </div>
-</div>
+<!-- MENY -->
+<!-- Menyomradet kommer ur index.html vid bygget. -->
+<!-- /MENY -->
 
 <header class="board">
   <div class="hero">

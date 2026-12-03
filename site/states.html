@@ -19,9 +19,6 @@
   --bg:#0a0a0b; --surface:#16121a; --ink:#ffffff; --muted:#dbd5dd; --dim:#a79fa9;
   --accent:#e8c354; --accent-ink:#0a0a0b;
   --gap:8px;
-  /* Toppradens hojd. Den star har for att tva saker laser den: raden sjalv
-     och ankarmarginalen posterna hoppas till. */
-  --topp:60px;
   --m:clamp(16px,2.2vw,32px);
   --axis:42%;
   /* ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Talet star
@@ -54,16 +51,10 @@ img{display:block;max-width:100%}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.topbar-wrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:var(--gap) var(--gap) 0}
-.tile{background:var(--surface);overflow:hidden;position:relative}
-.topbar{display:grid;gap:var(--gap);grid-template-columns:60px 1fr auto;height:var(--topp)}
-.t-logo{background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:500;font-size:18px;letter-spacing:-0.05em;text-decoration:none}
-.t-nav{display:flex;align-items:center;gap:28px;padding-left:var(--axis);font-size:var(--step-micro)}
-.t-nav a{text-decoration:none;color:var(--muted);transition:color .2s}
-.t-nav a:hover{color:var(--ink)}
-.t-nav a[aria-current]{color:var(--accent)}
-.t-act{background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 24px;font-size:var(--step-micro);text-decoration:none;transition:background .2s,color .2s}
-.t-act:hover{background:var(--accent);color:var(--accent-ink)}
+/* MENY */
+/* Menyomradet star i index.html och bygget for in det har, med --topp som
+   ankarmarginalen langre ner raknar ur. */
+/* /MENY */
 
 /* ETT LUFTLAGER, INTE TRE. Rubrikens underkant, sektionens toppadding och
    listans toppadding staplades och gav cirka 250 px tomrum mellan underraden
@@ -158,19 +149,9 @@ footer .fine{font-size:var(--step-micro);color:var(--dim)}
 </head>
 <body>
 
-<div class="topbar-wrap">
-  <div class="topbar">
-    <a class="tile t-logo" href="/" aria-label="600 STATES, home">600</a>
-    <nav class="tile t-nav" aria-label="Main">
-      <a href="/states.html" aria-current="page">States</a>
-      <a href="/#about">About</a>
-      <a href="/#method">Method</a>
-      <a href="/#field">The field</a>
-      <a href="/labs.html">Labs</a>
-    </nav>
-    <a class="tile t-act" href="mailto:archive@600states.com?subject=600%20STATES">Write to the archive</a>
-  </div>
-</div>
+<!-- MENY -->
+<!-- Menyomradet kommer ur index.html vid bygget. -->
+<!-- /MENY -->
 
 <header class="head">
   <div class="wrap">
