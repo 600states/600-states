@@ -57,8 +57,7 @@ img{display:block;max-width:100%}
 .board .lift:nth-child(2){animation-delay:.14s}
 .board .lift:nth-child(3){animation-delay:.23s}
 .board .lift:nth-child(4){animation-delay:.32s}
-.t-split .lift:nth-child(1){animation-delay:.38s}
-.t-split .lift:nth-child(2){animation-delay:.46s}
+.board .lift:nth-child(5){animation-delay:.41s}
 .topbar .lift:nth-child(1){animation-delay:0s}
 .topbar .lift:nth-child(2){animation-delay:.06s}
 .topbar .lift:nth-child(3){animation-delay:.12s}
@@ -113,22 +112,43 @@ section[id]{scroll-margin-top:76px}
    skarm, utan att beskara verket och utan att rora bildregeln, ar att
    smalna kolumnerna. Rutnatet centreras da pa breda skarmar.
 
-   Talet 160px ar topplisten, rutnatets egen luft och bildtextens rad.
-   Det ar uppmatt mot 1080, 900 och 768 px viewporthojd, inte raknat
-   fram.
+   Talet 160px ar topplisten och rutnatets egen luft. Det ar uppmatt mot
+   1080, 900 och 768 px viewporthojd, inte raknat fram, och stod kvar nar
+   bildtexten under rutnatet togs bort - marginalen blev da storre, aldrig
+   mindre.
 
    SPAREN AR auto, INTE 1fr. 1fr betyder halva rutnatets hojd, ett matt
    som inte vet nagot om bilden: raden blev 480 px medan verket var 460,
-   och eftersom .t-pic haller sin 3:2 men .t-name och .t-split strackte
-   sig till radens hojd slutade rutorna i en rad 19,5 px fran varandra.
+   och eftersom .t-pic haller sin 3:2 men de ovriga rutorna strackte sig
+   till radens hojd slutade rutorna i en rad 19,5 px fran varandra.
    Med auto blir sparet sa hogt som radens hogsta ruta, och den rutan ar
    verket - det ar darfor graden ovan maste rymmas i 2/3 av bredden,
    annars vore det texten som satte raden igen.
 
    align-content:start pa .board: rutnatet ar nu lagre an sitt spar, och
    utan den raden skulle det streckas ut igen och alla tre matten vara
-   tillbaka. Overskottet ligger under bildtexten. */
-.grid2{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:0;max-width:calc((100svh - 160px) * 1.5 + var(--gap));margin-inline:auto;width:100%}
+   tillbaka. */
+/* TOLV SPALTER, tva rader. Rad 1: namnet 5, senaste verket 7 - verket ar
+   bredare an den vita rutan och ingen av dem beskars. Rad 2: foregaende verk
+   4, meningen 4, den gula 4.
+
+   MAX-BREDDEN AR RAKNAD, inte vald. Med spaltbredden c och mellanrummet g ar
+   rutnatet w = 12c + 11g, och bada bildrutorna ar 3:2, sa hojden blir
+   (7c+6g)/1.5 + (4c+3g)/1.5 + g. Satt den hojden till H = 100svh - 160px och
+   los ut w: w = (18H - 5g)/11. Da ryms hela hjalten i forsta skarmen genom
+   att SPALTERNA smalnar - verket behaller sin form och ingenting skars bort.
+   Uppmatt vid 1366x768: w 991 px, verket 575x383, foregaende 325x217. */
+.grid2{display:grid;gap:var(--gap);grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;min-height:0;max-width:calc(((100svh - 160px) * 18 - var(--gap) * 5) / 11);margin-inline:auto;width:100%}
+/* Spannen star i rutornas EGNA regler dar de redan finns, och bara de tva
+   som saknar en egen regel far en har. Tva regler med samma valjare later
+   den ena se ut som hela sanningen om rutan. */
+#shutter{grid-column:span 7}
+.second{grid-column:span 4}
+/* ETT VERK I HJALTEN. Ar serien an sa lang ett enda verk renderas rutan for
+   foregaende verk inte alls - tva rutor med samma verk vore ett pastaende om
+   tva verk - och de tva textrutorna delar raden i stallet. */
+.grid2:not(:has(.second)) .t-say,
+.grid2:not(:has(.second)) .t-count{grid-column:span 6}
 /* GRADEN KOMMER UR RUTAN, INTE UR FONSTRET. --step-huge skalar med vw.
    Sedan 4b binds rutnatets bredd av fonstrets HOJD, sa pa en lag och
    bred skarm vaxte graden medan kolumnen krympte - ett varde pa tva
@@ -145,36 +165,32 @@ section[id]{scroll-margin-top:76px}
    Brytpunkten ligger vid 24,8 vid 1366x768, som ar den trangsta av de
    tre provade hojderna. 22 ger 18,6 px till godo dar, och 135 px pa
    bredden. Fallbacktypsnittet ar matt ocksa, och ar smalare. */
-.t-name{background:var(--paper);color:var(--paper-ink);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;container-type:inline-size}
+.t-name{grid-column:span 5;background:var(--paper);color:var(--paper-ink);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;container-type:inline-size}
 .t-name h1{font-size:clamp(3.5rem,22cqw,11.5rem);line-height:0.82}
 .t-sub{font-size:clamp(1.125rem,1.1vw,1.3125rem);line-height:1.3;letter-spacing:-0.015em;color:var(--paper-muted);max-width:34ch;margin-top:20px}
 .t-pic{background:#0B0E12}
-/* BILDTEXTEN STAR DAR VERKEN VISAS. De tva rutorna i hjalten ar
-   kalibreringsdygn ur pilotserien, och upplysningen om det lag en
-   halv sida ner, i ett avsnitt om en annan bild. MESSAGE_BANK 0.2: "The
-   pilot / v3.0 distinction is public, not hidden".
-
-   Den star UNDER verken och aldrig over dem, och utanfor rutorna och
-   aldrig i en av dem. Ett band tvars over faltet vore en komponerad bild
-   av verket, och det ar just vad projektet sager att det inte gor. I den
-   forsta rutan hade texten dessutom klippts bort: .tile har overflow
-   hidden och .t-pic ar 3:2, sa det finns ingen plats over. Och den andra
-   rutan doljs pa mobil - en text dar hade forsvunnit med den. */
-.board-cap{padding:2px 2px 0;font-size:var(--step-micro);line-height:1.35;color:var(--dim)}
 /* height:auto, aldrig height:100%. I ett rutnat dar rutans hojd kommer ur
    radsparet kan Safari inte losa procenten och satter hojden till noll:
    bilden forsvinner och rutans bakgrund blir kvar som en lucka. Verket ar
    3:2, ett fruset forhallande, sa rutan matas ur bilden. */
 .t-pic{aspect-ratio:3/2}
 .t-pic img{width:100%;height:auto}
-.t-split{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr}
-/* ETT VERK I HJALTEN. Rutnatet ar tva spalter och tva rader; ar serien an sa
-   lang ett enda verk tas den andra rutan bort och sparet nere till hoger blir
-   en lucka. Da tar delen under verket hela raden i stallet. */
-.grid2:not(:has(.second)) .t-split{grid-column:1 / -1}
-.t-say{background:var(--surface);padding:24px;font-size:clamp(1.05rem,1.4vw,1.5rem);line-height:1.25;letter-spacing:-0.02em}
-.t-count{background:var(--accent);color:var(--accent-ink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.t-count .n{font-size:clamp(3rem,7vw,7rem);font-weight:500;letter-spacing:-0.06em;line-height:0.85}
+/* ETIKETTEN STAR I RUTAN, NERE TILL VANSTER, och tacker ett horn - inte ett
+   band tvars over faltet. Ett band vore en komponerad bild av verket, och
+   det ar just vad projektet sager att det inte gor. Plattan ar opak nog att
+   bara texten over vilken dygnsfarg som helst, och eftersom .t-pic haller
+   3:2 och bilden fyller rutan ligger den OVER verket utan att ta nagot av
+   det: ingen pixel i rutnatet forsvinner ur filen som laddas ner. */
+.plate{position:absolute;left:0;bottom:0;max-width:100%;padding:12px 16px;display:grid;gap:4px;background:rgba(10,10,11,.82)}
+.plate .k{font-size:var(--step-micro);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.plate .v{font-size:clamp(1.05rem,1.5vw,1.6rem);line-height:1.1;letter-spacing:-0.02em;color:var(--ink)}
+.second .plate{padding:10px 12px}
+.second .plate .v{font-size:clamp(0.95rem,1.1vw,1.2rem)}
+/* Texten star mitt i sin ruta, lodratt. Forut lag meningen mot overkanten
+   och den gula mot underkanten, ett arv fran nar den gula bar ett tal och en
+   etikett i var sin ande. */
+.t-say{grid-column:span 4;background:var(--surface);padding:24px;font-size:clamp(1rem,1.25vw,1.35rem);line-height:1.25;letter-spacing:-0.02em;display:flex;align-items:center}
+.t-count{grid-column:span 4;background:var(--accent);color:var(--accent-ink);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 .t-count .l{font-size:clamp(1.05rem,1.4vw,1.5rem);line-height:1.2;letter-spacing:-0.02em}
 
 section{padding:clamp(80px,11vw,170px) var(--m)}
@@ -341,6 +357,13 @@ h2{font-size:var(--step-head)}
      fruset forhallande, sa bildrutan far det i stallet - da kan ingen
      webblasare rakna annorlunda. */
   .grid2{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  /* En spalt, alltsa inga spann. Utan raden skapar "span 7" sju implicita
+     spalter i ett rutnat som bara har en: uppmatt 375 px blev verket 359 px
+     brett medan den vita rutan blev 48. Valjarna ar skrivna sa att de vinner
+     over bada formerna ovan - .grid2 #shutter over #shutter, och .grid2
+     .t-name over .t-name - annars slapper just den igenom som hade id. */
+  .grid2 #shutter,.grid2 .t-name,.grid2 .second,
+  .grid2 .t-say,.grid2 .t-count{grid-column:auto}
   .t-name{padding:20px}
   .t-sub{margin-top:14px;font-size:1.125rem}
   .grid2 .second{display:none}
@@ -379,7 +402,6 @@ h2{font-size:var(--step-head)}
       <a href="#about">About</a>
       <a href="#method">Method</a>
       <a href="#field">The field</a>
-      <a href="#first">Day one</a>
       <a href="/labs.html">Labs</a>
     </nav>
     <a class="tile t-act lift" href="mailto:archive@600states.com?subject=600%20STATES">Write to the archive</a>
@@ -394,19 +416,23 @@ h2{font-size:var(--step-head)}
     </div>
     <a class="tile t-pic shutter" id="shutter" href="/{v-sida}">
       <img fetchpriority="high" src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057">
+      <span class="plate">
+        <span class="k">{v-dag}<span data-when-forsta> &mdash; first in the series</span></span>
+        <span class="v">STATE {v-id} <span aria-hidden="true">&rarr;</span></span>
+      </span>
     </a>
-    <a class="tile t-pic second lift" data-when-tva-verk href="/state-2026-335.html">
-      <img src="img/state_2026_335.png" alt="The first work of the canonical series: 600 solid colour squares in a 30 by 20 grid." width="3087" height="2057" loading="lazy">
+    <a class="tile t-pic second lift" data-when-tva-verk href="/{v-prev-sida}">
+      <img src="{v-prev-bild}" alt="STATE {v-prev-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-prev-dag} UTC." width="3087" height="2057" loading="lazy">
+      <span class="plate">
+        <span class="k">Previous state</span>
+        <span class="v">STATE {v-prev-id} <span aria-hidden="true">&rarr;</span></span>
+      </span>
     </a>
-    <div class="t-split lift">
-      <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
-      <div class="tile t-count lift">
-        <p class="n" id="countdown">{v-index}</p>
-        <p class="l" id="countdown-l">STATE {v-id} &mdash; observed {v-dag} UTC</p>
-      </div>
+    <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
+    <div class="tile t-count lift">
+      <p class="l">Observing since 1 December 2026.</p>
     </div>
   </div>
-  <p class="board-cap"><span data-when-forsta>The first work of the canonical series.</span></p>
 </header>
 
 <section class="intro" id="about">
@@ -563,7 +589,7 @@ h2{font-size:var(--step-head)}
 <section class="scarce" id="first">
   <div class="wrap">
     <p class="n r" data-to="334">334</p>
-    <p class="sub r">days of 2026 will never be a State. The 335th is the first that can be.</p>
+    <p class="sub r">days of 2026 will never be a State. The 335th is the first.</p>
     <div class="grid3">
       <div class="r"><span id="untilBig">&mdash;</span><p id="untilBig-l"
         data-before="days left before the first observation day. After that, the calendar does the counting."
@@ -737,11 +763,10 @@ h2{font-size:var(--step-head)}
     tal.textContent = left;
     return true;
   }
-  // HJALTENS RUTA RAKNAR INGENTING. Den bar verkets ordningstal och identitet,
-  // bada fyllda av bygget ur det frysta manifestet, och ett skript som skrev
-  // over dem bytte ut ett matt varde mot ett raknat. Nedrakningen langre ner
-  // pa sidan rors inte - den raknar mot ett datum och har kvar sina tre
-  // lydelser i markupen.
+  // HJALTEN RAKNAR INGENTING. Verkets identitet och dygn star i etiketterna
+  // pa verken sjalva, fyllda av bygget ur det frysta manifestet, och den gula
+  // rutan bar en mening som alltid ar sann. Den enda nedrakningen pa sidan ar
+  // den har, mot ett datum, med sina tre lydelser i markupen.
   var ub = document.getElementById('untilBig');
   if(sag('untilBig', ub)){ ub.setAttribute('data-to', left); }
   var seen = new IntersectionObserver(function(es){

@@ -194,6 +194,35 @@ def fyll_mall(text: str, sida: str, varden: dict) -> str:
     return text
 
 
+def gate_obeskuret(html: str, sida: str) -> None:
+    """Verket far aldrig beskaras. Bildrutan har verkets egen form, 3:2, sa
+    det finns ingen yta att skara bort - och darfor heller ingen object-fit.
+
+    TVA SATT ATT TAPPA DET, och grinden provar bada. Rutan kan bli av med sin
+    aspect-ratio, och da kommer hojden ur radsparet i stallet for ur verket
+    medan .tile klipper det som inte far plats. Eller sa kan nagon satta
+    object-fit:cover pa bilden, och da fylls rutan genom att kanter skars
+    bort - tyst, i en ruta som ser riktig ut. Det ar skalet till att provet
+    star i bygget och inte i ogat: ingetdera syns pa sidan, bara i filen.
+    """
+    if not re.search(r'<a class="[^"]*\bt-pic\b', html):
+        raise SystemExit("%s har ingen bildruta i hjalten att prova" % sida)
+    css = re.search(r"<style>(.*?)</style>", html, re.S)
+    if not css:
+        raise SystemExit("hittar ingen stilmall i " + sida)
+    regler = [(s.strip(), re.sub(r"\s+", "", d))
+              for s, d in re.findall(r"([^{}]+)\{([^{}]*)\}", css.group(1))]
+    if not any(".t-pic" in s and "aspect-ratio:3/2" in d for s, d in regler):
+        raise SystemExit("%s: hjaltens bildrutor saknar aspect-ratio:3/2 - "
+                         "utan den kommer rutans hojd nagon annanstans ifran "
+                         "an ur verket, och .tile klipper resten" % sida)
+    for s, d in regler:
+        if "object-fit:cover" in d and re.search(r"\.t-pic\b|\.pic\b|\.second\b", s):
+            raise SystemExit("%s: regeln \"%s\" satter object-fit:cover pa en "
+                             "verksbild - den fyller rutan genom att skara bort "
+                             "verkets kanter" % (sida, s))
+
+
 def gate_inga_platshallare(html: str, sida: str) -> None:
     """Ingen {v-namn} far ligga kvar. En platshallare ute ar ett tomt tal."""
     kvar = sorted(set(re.findall(r"\{v-[a-z-]+\}", html)))
@@ -837,37 +866,42 @@ def main(argv):
                 print("  %-14s lank till %s" % ("startsidan:", falt_335["state_id"]))
             else:
                 print("  %-14s ingen lank till det senaste dygnet" % "startsidan:")
-            # HJALTEN BAR VERKEN. Forsta rutan ar seriens senaste publicerade
-            # verk och rullar av sig sjalv nar nasta dygn forankras; andra
-            # rutan ar seriens forsta verk och star still. Ar de samma dygn tas
-            # den andra bort - tva rutor med samma verk ar en dubblering, inte
-            # en serie - och bildtextens mening om det forsta verket star kvar
-            # bara sa lange den ar sann.
+            # HJALTEN BAR VERKEN. Stora rutan ar seriens senaste publicerade
+            # verk och rullar av sig sjalv nar nasta dygn forankras; den mindre
+            # ar det NAST senaste. Finns bara ett verk tas den mindre bort -
+            # tva rutor med samma verk vore ett pastaende om tva verk - och
+            # raden "first in the series" star kvar bara sa lange den ar sann.
+            #
+            # ETIKETTEN SAGER PREVIOUS, inte yesterday's: fran januari
+            # publiceras verken en manad efter sitt observationsdygn, och da
+            # vore gardagens osant. Ordet star i kallfilen, skalet star har.
             fh = verkets_falt(data_root, senaste)
-            # GRIND: rutan i hjalten bar verkets ordningstal och identitet, och
-            # en ruta utan tal ar ett pastaende utan matning. Saknas vardet
-            # stannar bygget i stallet for att lagga ut en tom ruta - att den
-            # rutan stod tom en dag ar hela skalet till att den har grinden
-            # finns.
-            for vad, varde in (("ordningstalet", fh["index"]),
-                               ("identiteten", fh["state_id"]),
-                               ("observationsdygnet", fh["observerat"])):
-                if not str(varde).strip():
-                    raise SystemExit("hjalten kan inte fylla %s for %s - "
-                                     "arkivets falt ar tomt" % (vad, senaste))
-            html = fyll_mall(html, sida, {
-                "sida": verkets_sida(senaste),
-                "bild": "img/state_%s.png" % senaste,
-                "id": fh["state_id"],
-                "dag": fh["observerat"],
-                "index": fh["index"],
-            })
-            ensam = senaste == NYCKEL_335
+            ensam = len(publicerade) < 2
             html = valj(html, sida, None if ensam else "tva-verk", ("tva-verk",))
             html = valj(html, sida, "forsta" if ensam else None, ("forsta",))
+            varden = {"sida": verkets_sida(senaste),
+                      "bild": "img/state_%s.png" % senaste,
+                      "id": fh["state_id"], "dag": fh["observerat"]}
+            if not ensam:
+                ff = verkets_falt(data_root, publicerade[-2])
+                varden.update({"prev-sida": verkets_sida(publicerade[-2]),
+                               "prev-bild": "img/state_%s.png" % publicerade[-2],
+                               "prev-id": ff["state_id"], "prev-dag": ff["observerat"]})
+            # GRIND: etiketten pa verket bar dess identitet och dygn, och en
+            # etikett utan varden ar ett pastaende utan matning. Saknas nagot
+            # stannar bygget i stallet for att lagga ut en tom rad - att
+            # hjaltens ruta stod tom en dag ar hela skalet till att grinden
+            # finns. Bara det som faktiskt fylls provas: en grind pa ett varde
+            # sidan inte visar skyddar ingenting.
+            for namn, varde in sorted(varden.items()):
+                if not str(varde).strip():
+                    raise SystemExit("hjalten kan inte fylla %s - arkivets falt "
+                                     "ar tomt for %s" % (namn, senaste))
+            html = fyll_mall(html, sida, varden)
+            gate_obeskuret(html, sida)
             print("  %-14s %s, %s" % ("hjalten:", fh["state_id"],
                                       "ensam i serien - andra rutan utelamnad" if ensam
-                                      else "seriens forsta star kvar som andra ruta"))
+                                      else "foregaende verk %s i andra rutan" % ff["state_id"]))
         if sida == "states.html":
             html = bygg_states(data_root, html, sida, publicerade)
         if sida == SIDA_315:
