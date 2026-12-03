@@ -444,13 +444,14 @@ def rutsida(c, pre, farg, state_id, datum, sidnr):
         c.drawString(hx + 21 * mm, hashy - (i // 32) * 7.4, sha[i:i + 32])
 
     # --- nere till hoger: QR-koden, och URL:en till vanster om den -------
+    # TVA SAKER, TVA BILDTEXTER. Utgivarens adress sager varifran
+    # observationen kommer; koden tar lasaren till rutan i arkivet. Den enda
+    # bildtexten pa sidan beskrev tidigare bada, och efter att koden bytte
+    # destination beskrev den ingendera.
     qs = 20 * mm
     qx, qy = hoger - qs, 14 * mm
     c.drawImage(ImageReader(qr_bild(ruta_url(state_id, pre["tile_index"]))),
                 qx, qy, qs, qs)
-    c.setFont("M", 5.0)
-    c.setFillColor(GRA)
-    c.drawRightString(hoger, qy - 3.5 * mm, "source as published")
 
     ub = qx - hx - 5 * mm
     uy = qy + qs - 5
@@ -459,6 +460,16 @@ def rutsida(c, pre, farg, state_id, datum, sidnr):
     for rad_ in hacka(pre["representative_url"], "M", 5, ub)[:4]:
         c.drawString(hx, uy, rad_)
         uy -= 6.6
+    # Adressens bildtext FOLJER adressen och star inte pa ett fast y: URL:en
+    # bryts till en till fyra rader, och hogerspalten flyter - det som star
+    # under flyttar med. uy ar redan ett radsteg under den sista raden, sa
+    # bildtexten faller pa adressens egen radgrid utan ett nytt matt.
+    c.drawString(hx, uy, "source as published")
+
+    # Kodens bildtext star kvar pa den gamla radens plats - 3,5 mm under
+    # koden, hogerstalld mot satsytans kant - och far kodens ord. Platsen ar
+    # uppmatt ur de 611 sidorna och andras inte for att lydelsen gor det.
+    c.drawRightString(hoger, qy - 3.5 * mm, "this tile at 600states.com")
 
     sidfot(c, datum, str(sidnr))
     c.showPage()
