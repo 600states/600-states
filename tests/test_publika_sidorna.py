@@ -343,3 +343,82 @@ def test_brytgrinden_kan_falla():
     assert "overflow-wrap:anywhere" not in _regeln(utan, "fig").replace(" ", "")
     assert "overflow-wrap:anywhere" not in _regeln(bara_break_all, "fig").replace(" ", "")
     assert _regeln("<p>ingen stilmall</p>", "fig") is None
+
+
+# ======================================================================
+# BEVISHASHEN I LASRUTAN
+# ======================================================================
+
+FALT = SIDOR / "field.js"
+
+
+def _falt():
+    if not FALT.exists():
+        pytest.skip("saknas: field.js")
+    return FALT.read_text(encoding="utf-8")
+
+
+def test_lasrutan_bar_bevishashen():
+    """Rutans bevishash ar det enda en egen rutsida hade gett som faltet
+    inte ger. Bokens QR-koder pekar pa /state-....html#tN, inte pa en sida
+    per ruta - 600 verkssidor i stallet for 360 000 - och da maste raden
+    finnas dar.
+
+    TVA STRANGAR VAKTAS, och bada av ett skal:
+
+    "Source hash" - raden ovanfor heter Evidence och bar bevisnivan, hur
+    pastaendet harleddes. Den har bar hashen pa kallsidan. Tva olika saker
+    under samma ord ar den glidning halva fyndlistan handlar om, och
+    omdopningen 2026-12-03 tog bort den.
+
+    "not captured" - 27 rutor i 2026/335 bar NO_EVIDENCE och ingen hash.
+    En tom rad sager inte om vardet saknas eller om sidan ar trasig.
+    """
+    brott = []
+    sidor = 0
+    for p in sorted(SIDOR.glob("*.html")):
+        txt = p.read_text(encoding="utf-8")
+        if 'id="fieldcv"' not in txt:
+            continue                       # ingen faltsida
+        sidor += 1
+        if "Source hash" not in txt:
+            brott.append("%s saknar etiketten Source hash" % p.name)
+        if ">Evidence<" not in txt:
+            brott.append("%s saknar raden Evidence - har den dopts om ska "
+                         "provet folja med" % p.name)
+    assert sidor, "ingen sida med id=fieldcv i site/ - provet provar ingenting"
+    assert "not captured" in _falt(), (
+        "field.js skriver inget varde for en ruta utan bevishash - en tom "
+        "rad sager inte om vardet saknas eller om sidan ar trasig")
+    assert not brott, " | ".join(brott)
+
+
+def test_faltet_forstar_fragmentet():
+    """En tryckt QR-kod ar ett lofte om evig drift. Adressen
+    /state-2026-335.html#t480 far aldrig sluta oppna ruta 480.
+
+    Och pushState far inte anvandas: faltet valjer rutor vid hovring, och
+    ett historikinslag per hovring gor bakatknappen oanvandbar.
+    """
+    js = _falt()
+    assert "location.hash" in js and "#t" in js, (
+        "field.js laser inget fragment i formen #tN ur location.hash - "
+        "bokens QR-koder pekar dit och sidan maste kunna ta emot dem")
+    assert "replaceState" in js, (
+        "field.js skriver inte adressen med replaceState")
+    # ANROPET, inte ordet. field.js bar ordet i en kommentar som forklarar
+    # varfor det INTE anvands, och en kontroll som faller pa ordet faller pa
+    # sin egen regelbok - FYND 018:s lardom, i miniatyr.
+    assert "pushState(" not in js, (
+        "field.js anropar pushState - varje hovring blir da ett "
+        "historikinslag och bakatknappen slutar fungera")
+
+
+def test_bevisradsgrinden_kan_falla():
+    """En grind som bara setts slappa igenom ar en grind ingen sett."""
+    assert "Source hash" in '<dt>Source hash</dt>'
+    assert "Source hash" not in '<dt>Evidence</dt>'
+    assert "not captured" in 'v.textContent = t[13] || "not captured";'
+    assert "not captured" not in 'v.textContent = t[13] || "";'
+    assert "pushState(" in 'history.pushState({}, "", h)'
+    assert "pushState(" not in 'history.replaceState({}, "", h)'
