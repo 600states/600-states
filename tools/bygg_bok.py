@@ -55,6 +55,7 @@ ur dygnet sjalvt: observationsdygnets midnatt i UTC, harlett ur state_id.
 import csv
 import json
 import os
+import re
 import sys
 from collections import OrderedDict
 from datetime import date, timedelta
@@ -71,6 +72,42 @@ from reportlab.lib.units import mm  # noqa: E402
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
 from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
 from reportlab.pdfgen import canvas as rl_canvas  # noqa: E402
+
+# -------------------------------------------------------------- QR-koden ---
+# EN TRYCKT QR AR ETT LOFTE OM EVIG DRIFT. Koden gar inte att rata efter
+# tryckning: sidan kan byggas om, faltet kan skrivas om, men domanen ar det
+# enda i adressen som inte far andras. Darfor star den HAR och pa ett enda
+# stalle - en doman inskriven i tva rader ar tva loften, och det ar ett for
+# mycket.
+DOMAN = "https://600states.com"
+
+# Grinden. Adressen maste bli https://600states.com/state-<ar>-<dygn>.html#t<N>
+# med fyra siffror, tre siffror och N i 1..600. Talet provas som tal och inte
+# som siffermonster: ett monster som slapper igenom 1..600 och ingenting annat
+# ar svarare att lasa an villkoret det ersatter.
+QR_FORM = re.compile(r"^%s/state-(\d{4})-(\d{3})\.html#t(\d+)$" % re.escape(DOMAN))
+
+
+def ruta_url(state_id, tile_index):
+    """'2026/335', 480 -> 'https://600states.com/state-2026-335.html#t480'.
+
+    Adressen harleds ur verket och rutan, aldrig ur manifestets URL-kolumn:
+    den bar utgivarens artikel, och den hor hemma i texten bredvid koden.
+    """
+    try:
+        ar, dag = str(state_id).split("/")
+        url = "%s/state-%s-%s.html#t%d" % (DOMAN, ar, dag, int(tile_index))
+    except (TypeError, ValueError):
+        # Grinden ar generatorns enda utgang for en adress som inte blev till:
+        # ett tile_index som inte ar ett tal stannar bygget pa samma satt som
+        # ett som ligger utanfor 1..600, och inte som ett annat sorts fel.
+        raise SystemExit("QR-adressen gar inte att harleda ur %r och %r"
+                         % (state_id, tile_index))
+    m = QR_FORM.match(url)
+    if not m or not 1 <= int(m.group(3)) <= 600:
+        raise SystemExit("QR-adressen har fel form och far inte tryckas: " + url)
+    return url
+
 
 # ---------------------------------------------------------------- typsnitt --
 # TYPSNITTEN LIGGER I REPOT, i tools/fonts/. Bokens PDF publiceras som en
@@ -275,11 +312,20 @@ def sidfot(c, vanster, sidnummer):
 
 
 def qr_bild(url):
-    """QR-koden pekar pa kallan som den publicerades.
+    """QR-koden tar lasaren till rutan pa verkssidan.
 
-    BOKEN_SPEC 5: en kod per sida, inte tva. Destinationen byts till
-    /t/<state_id>/<ruta> nar rutsidorna pa sajten finns - fore forsta tryckta
-    boken, inte efter.
+    BOKEN_SPEC 5: en kod per sida, inte tva.
+
+    RUTSIDORNA KOMMER ALDRIG. Den har docstringen lovade tidigare att
+    destinationen skulle bli /t/<state_id>/<ruta> "nar rutsidorna pa sajten
+    finns". De byggs inte: en sida per ruta ar 600 sidor per dygn och 360 000
+    for en arsgang, och faltet pa verkssidan visar redan samma uppgifter. Det
+    laser rutan ur adressens fragment, sa 600 verkssidor racker. Leta inte
+    efter /t/.
+
+    Adressen kommer ur ruta_url(). URL:EN I TEXT bredvid koden ar en annan
+    sak och star kvar: den sager varifran observationen kommer, koden sager
+    var den star i verket. Bada behovs.
     """
     import qrcode
     return qrcode.make(url).get_image()
@@ -400,7 +446,7 @@ def rutsida(c, pre, farg, state_id, datum, sidnr):
     # --- nere till hoger: QR-koden, och URL:en till vanster om den -------
     qs = 20 * mm
     qx, qy = hoger - qs, 14 * mm
-    c.drawImage(ImageReader(qr_bild(pre["representative_url"])),
+    c.drawImage(ImageReader(qr_bild(ruta_url(state_id, pre["tile_index"]))),
                 qx, qy, qs, qs)
     c.setFont("M", 5.0)
     c.setFillColor(GRA)
