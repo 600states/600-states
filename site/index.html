@@ -183,6 +183,12 @@ section[id]{scroll-margin-top:76px}
 .plate{position:absolute;left:0;bottom:0;max-width:100%;padding:12px 16px;display:grid;gap:4px;background:rgba(10,10,11,.82)}
 .plate .k{font-size:var(--step-micro);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .plate .v{font-size:clamp(1.05rem,1.5vw,1.6rem);line-height:1.1;letter-spacing:-0.02em;color:var(--ink)}
+/* VERKETS IDENTITET ar fet, 500 som sidans ovriga feta text - 700 finns inte
+   i det inlasta typsnittet och skulle ritas fram av webblasaren. Valjaren ar
+   a.t-pic: rutan ar en lank nar den bar ett publicerat verk, och raden ar da
+   en identitet. Kalibreringsrutan ar en div och dess rad sager att bilden
+   INTE ar en State - den ska inte ha samma tyngd som en som ar det. */
+a.t-pic .plate .v{font-weight:500}
 .second .plate{padding:10px 12px}
 .second .plate .v{font-size:clamp(0.95rem,1.1vw,1.2rem)}
 /* Texten star mitt i sin ruta, lodratt. Forut lag meningen mot overkanten
@@ -443,7 +449,7 @@ h2{font-size:var(--step-head)}
     </div>
     <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
     <div class="tile t-count lift">
-      <p class="l">Observing since 1 December 2026.</p>
+      <p class="l">Observing since<br>1&nbsp;December&nbsp;2026.</p>
     </div>
   </div>
 </header>
