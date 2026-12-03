@@ -132,19 +132,56 @@ def test_lanken_till_verket_bar_dess_identitet():
 
 # --- 4. inga gamla reservsiffror ---------------------------------------
 
+MATAD = re.compile(r"\bsag\(\s*'([A-Za-z][\w-]*)'")
+
+
 def test_ingen_reservsiffra_i_nedrakningarna():
     """Talet satts av JS. Star en siffra kvar i kallan ser en lasare utan JS
     ett tal som var sant nagon annan dag. untilBig rattades 2026-11-28 och
-    countdown missades - samma fil, samma fel, FYND 028."""
+    countdown missades - samma fil, samma fel, FYND 028.
+
+    RATTAT 2026-12-03. Listan var hardkodad till ("countdown", "untilBig").
+    Nar hjalten slutade bara en nedrakning togs countdown bort ur sidan, och
+    provet foll pa att elementet saknades - rott utan att nagot var fel pa
+    sidan. En svit som ar rod av ratt skal lar alla att sluta titta.
+
+    LISTAN HARLEDS NU UR SKRIPTET. Varje id som sag() matas med ar ett
+    element dar ett tal skrivs. Forsvinner ett sadant element forsvinner
+    ocksa dess kontroll, och tillkommer ett nytt kontrolleras det utan att
+    nagon behover minnas det. Ett prov som raknar upp sina matpunkter for
+    hand mater sidan som den var, inte som den ar.
+    """
     txt = _sida("index.html")
+    ider = sorted(set(MATAD.findall(txt)))
+    assert ider, ("hittar inget sag('<id>') i index.html - antingen ar varje "
+                  "nedrakning borta, och da ska det har provet strykas och "
+                  "inte lagas, eller sa har skriptet bytt form och listan "
+                  "matas inte langre")
     brott = []
-    for id_ in ("countdown", "untilBig"):
-        m = re.search(r'id="%s"[^>]*>(.*?)<' % id_, txt, re.S)
-        assert m, "hittar inte " + id_
+    for id_ in ider:
+        m = re.search(r'id="%s"[^>]*>(.*?)<' % re.escape(id_), txt, re.S)
+        assert m, ("skriptet matar %r men inget element i kallan bar det id:t"
+                   % id_)
         if re.search(r"\d", m.group(1)):
             brott.append("%s bar %r" % (id_, m.group(1).strip()))
     assert not brott, ("reservsiffra kvar i kallan: " + ", ".join(brott)
                        + " - en lasare utan JS far ett tal fran en annan dag")
+
+
+def test_reservsiffregrinden_kan_falla():
+    """En grind som bara setts slappa igenom ar en grind ingen sett.
+
+    Tre fall: en ren sida slapper igenom, en siffra i elementet fells, och
+    ett id som skriptet matar utan att elementet finns fells."""
+    ren = '<span id="x">&mdash;</span><script>if(sag(\'x\', e)){}</script>'
+    med_siffra = '<span id="x">41</span><script>if(sag(\'x\', e)){}</script>'
+    utan_element = '<script>if(sag(\'x\', e)){}</script>'
+
+    assert MATAD.findall(ren) == ["x"]
+    assert not re.search(r"\d", re.search(r'id="x"[^>]*>(.*?)<', ren, re.S).group(1))
+    assert re.search(r"\d", re.search(r'id="x"[^>]*>(.*?)<', med_siffra, re.S).group(1))
+    assert re.search(r'id="x"[^>]*>(.*?)<', utan_element, re.S) is None
+    assert MATAD.findall("<p>ingen nedrakning har</p>") == []
 
 
 def test_det_fardiga_talet_star_kvar_och_sager_samma_sak_pa_bada_stallen():
