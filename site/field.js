@@ -138,9 +138,17 @@
       dds[6].textContent = t[10] + ' UTC';
       dds[7].textContent = EVIDENCE[t[11]] || t[11];
       dds[8].textContent = t[12];
-      // Bevishashen, 64 tecken for varje ruta som har en. Tankstrecket star kvar
-      // dar ingen sida gick att hamta och hasha - sidan hittar inte pa ett bevis.
-      dds[9].textContent = t[13] || '—';
+      // Kallsidans hash, 64 tecken for varje ruta som har en. Dar ingen sida
+      // gick att hamta och hasha star det i klartext: en tom rad sager inte om
+      // vardet saknas eller om sidan ar trasig. Raden provas, for en faltsida
+      // utan den ska tappa raden och inte hela uppslagningen.
+      // Monospacen hor till hashen och inte till raden: utan hash star texten i
+      // sidans vanliga grad, som vilket varde som helst, och inte som ett
+      // avvikande litet tecken for nagot som fattas.
+      if(dds[9]){
+        dds[9].textContent = t[13] || 'not captured';
+        dds[9].classList.toggle('mono', !!t[13]);
+      }
       note.textContent = t[7];
     }
 
