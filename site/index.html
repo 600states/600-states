@@ -144,11 +144,10 @@ section[id]{scroll-margin-top:76px}
    den ena se ut som hela sanningen om rutan. */
 #shutter{grid-column:span 7}
 .second{grid-column:span 4}
-/* ETT VERK I HJALTEN. Ar serien an sa lang ett enda verk renderas rutan for
-   foregaende verk inte alls - tva rutor med samma verk vore ett pastaende om
-   tva verk - och de tva textrutorna delar raden i stallet. */
-.grid2:not(:has(.second)) .t-say,
-.grid2:not(:has(.second)) .t-count{grid-column:span 6}
+/* NEDRE RUTAN ar alltid fylld: antingen av det nast senaste publicerade
+   verket eller, sa lange serien har ett enda, av ett kalibreringsverk.
+   Regeln som bredde ut textrutorna nar rutan stod tom ar darfor borta - ett
+   lage som inte kan intraffa ar en regel ingen kan prova. */
 /* GRADEN KOMMER UR RUTAN, INTE UR FONSTRET. --step-huge skalar med vw.
    Sedan 4b binds rutnatets bredd av fonstrets HOJD, sa pa en lag och
    bred skarm vaxte graden medan kolumnen krympte - ett varde pa tva
@@ -428,6 +427,17 @@ h2{font-size:var(--step-head)}
         <span class="v">STATE {v-prev-id} <span aria-hidden="true">&rarr;</span></span>
       </span>
     </a>
+    <!-- SA LANGE SERIEN HAR ETT ENDA VERK star ett kalibreringsverk ur
+         pilotserien i den nedre rutan, som hjalten bar fram till i dag.
+         Ingen lank: pilotverken har ingen egen sida, och en ruta som ser ut
+         som en lank utan att vara det ar ett lofte sidan inte haller. -->
+    <div class="tile t-pic second lift" data-when-kalibrering>
+      <img src="img/state_002.png" alt="A calibration work from the pilot series, not a State: 600 solid colour squares in a 30 by 20 grid." width="3087" height="2057" loading="lazy">
+      <span class="plate">
+        <span class="k">Pilot series</span>
+        <span class="v">Calibration work &mdash; not a State</span>
+      </span>
+    </div>
     <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
     <div class="tile t-count lift">
       <p class="l">Observing since 1 December 2026.</p>

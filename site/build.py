@@ -195,8 +195,9 @@ def fyll_mall(text: str, sida: str, varden: dict) -> str:
 
 
 def gate_obeskuret(html: str, sida: str) -> None:
-    """Verket far aldrig beskaras. Bildrutan har verkets egen form, 3:2, sa
+    """Verket far aldrig beskaras. Bildrutorna har verkets egen form, 3:2, sa
     det finns ingen yta att skara bort - och darfor heller ingen object-fit.
+    Provet galler hjaltens bada rutor, ocksa den som bar ett kalibreringsverk.
 
     TVA SATT ATT TAPPA DET, och grinden provar bada. Rutan kan bli av med sin
     aspect-ratio, och da kommer hojden ur radsparet i stallet for ur verket
@@ -205,8 +206,16 @@ def gate_obeskuret(html: str, sida: str) -> None:
     bort - tyst, i en ruta som ser riktig ut. Det ar skalet till att provet
     star i bygget och inte i ogat: ingetdera syns pa sidan, bara i filen.
     """
-    if not re.search(r'<a class="[^"]*\bt-pic\b', html):
-        raise SystemExit("%s har ingen bildruta i hjalten att prova" % sida)
+    # BADA RUTORNA PROVAS. Den nedre ar en lank nar den bar ett publicerat
+    # verk och en div nar den bar ett kalibreringsverk, sa taggen duger inte
+    # att kanna igen dem pa - klassen gor det. Antalet ar tva efter valj(),
+    # alltid: en grind som nojer sig med att hitta EN ruta slapper igenom den
+    # dagen den andra tappas.
+    rutor = re.findall(r'<(?:a|div)\b[^>]*\bclass="[^"]*\bt-pic\b[^"]*"', html)
+    if len(rutor) != 2:
+        raise SystemExit("%s: hjalten ska bara tva bildrutor, hittar %d - "
+                         "grinden kan inte prova en ruta som inte star dar"
+                         % (sida, len(rutor)))
     css = re.search(r"<style>(.*?)</style>", html, re.S)
     if not css:
         raise SystemExit("hittar ingen stilmall i " + sida)
@@ -868,8 +877,9 @@ def main(argv):
                 print("  %-14s ingen lank till det senaste dygnet" % "startsidan:")
             # HJALTEN BAR VERKEN. Stora rutan ar seriens senaste publicerade
             # verk och rullar av sig sjalv nar nasta dygn forankras; den mindre
-            # ar det NAST senaste. Finns bara ett verk tas den mindre bort -
-            # tva rutor med samma verk vore ett pastaende om tva verk - och
+            # ar det NAST senaste. Finns bara ett verk star ett kalibreringsverk
+            # ur pilotserien dar i stallet - tva rutor med samma verk vore ett
+            # pastaende om tva verk, och en tom ruta ar ingen hjalte - och
             # raden "first in the series" star kvar bara sa lange den ar sann.
             #
             # ETIKETTEN SAGER PREVIOUS, inte yesterday's: fran januari
@@ -877,7 +887,8 @@ def main(argv):
             # vore gardagens osant. Ordet star i kallfilen, skalet star har.
             fh = verkets_falt(data_root, senaste)
             ensam = len(publicerade) < 2
-            html = valj(html, sida, None if ensam else "tva-verk", ("tva-verk",))
+            html = valj(html, sida, "kalibrering" if ensam else "tva-verk",
+                        ("tva-verk", "kalibrering"))
             html = valj(html, sida, "forsta" if ensam else None, ("forsta",))
             varden = {"sida": verkets_sida(senaste),
                       "bild": "img/state_%s.png" % senaste,
@@ -900,7 +911,7 @@ def main(argv):
             html = fyll_mall(html, sida, varden)
             gate_obeskuret(html, sida)
             print("  %-14s %s, %s" % ("hjalten:", fh["state_id"],
-                                      "ensam i serien - andra rutan utelamnad" if ensam
+                                      "ensam i serien - kalibreringsverk i andra rutan" if ensam
                                       else "foregaende verk %s i andra rutan" % ff["state_id"]))
         if sida == "states.html":
             html = bygg_states(data_root, html, sida, publicerade)
