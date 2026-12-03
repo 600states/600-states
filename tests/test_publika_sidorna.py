@@ -281,3 +281,65 @@ def test_verket_satter_radhojden_och_beskars_aldrig():
     assert "cover" not in css, (
         "object-fit: cover beskar verket. En rad far aldrig jamnas genom att "
         "klippa bilden")
+
+
+# ======================================================================
+# EN HASH FAR INTE SATTA SIDANS BREDD
+# ======================================================================
+
+BRYTKLASSER = ("fig", "mono")
+
+
+def _regeln(txt, klass):
+    """Regelkroppen for .<klass>{...} i sidans stilmall, eller None."""
+    m = re.search(r"\.%s\{([^}]*)\}" % re.escape(klass), txt)
+    return m.group(1) if m else None
+
+
+def test_langa_strangar_far_inte_satta_min_content():
+    """Verkssidornas bildtexter bar 64-teckens hashar och merkle-rotter.
+
+    UPPMATT 2026-12-03 pa state-2026-335.html vid 390 px: textspalten ar ett
+    rutnatsspar, och ett auto-spar blir sa brett som dess bredaste innehalls
+    min-content kraver. En oavbruten strang pa 64 tecken satte sparet till
+    557,6 px i ett fonster pa 390 - och RUBRIKEN och alla syskon arvde
+    bredden. Sidan rullade 184 px i sidled pa telefon.
+
+    word-break: break-all racker INTE. Den bryter raden nar strangen ar for
+    bred for sparet, men raknar inte ner min-content, sa sparet blir brett
+    anda. Bara overflow-wrap: anywhere gor bada.
+
+    Provet laser klasserna, inte sidnamnen: en verkssida som tillkommer
+    omfattas utan att nagon behover minnas det.
+    """
+    sidor = sidor_med_fig = 0
+    saknas = []
+    for p in sorted(SIDOR.glob("state-*.html")):
+        txt = p.read_text(encoding="utf-8")
+        sidor += 1
+        for klass in BRYTKLASSER:
+            kropp = _regeln(txt, klass)
+            if kropp is None:
+                continue                      # klassen anvands inte pa sidan
+            if klass == "fig":
+                sidor_med_fig += 1
+            if "overflow-wrap:anywhere" not in kropp.replace(" ", ""):
+                saknas.append("%s: .%s saknar overflow-wrap:anywhere" % (p.name, klass))
+    assert sidor, "inga state-*.html i site/ - provet provar ingenting"
+    assert sidor_med_fig, (
+        "ingen verkssida bar .fig - antingen har bildtexterna bytt klass, och "
+        "da ska provet folja med, eller sa provar det ingenting")
+    assert not saknas, (
+        "en lang strang kan satta sidans bredd igen: " + " | ".join(saknas)
+        + " - uppmatt 2026-12-03 blev det 184 px vagrat overflod pa 390 px")
+
+
+def test_brytgrinden_kan_falla():
+    """En grind som bara setts slappa igenom ar en grind ingen sett."""
+    ren = ".fig{margin-top:1.5em;overflow-wrap:anywhere}"
+    utan = ".fig{margin-top:1.5em}"
+    bara_break_all = ".fig{word-break:break-all}"
+    assert "overflow-wrap:anywhere" in _regeln(ren, "fig").replace(" ", "")
+    assert "overflow-wrap:anywhere" not in _regeln(utan, "fig").replace(" ", "")
+    assert "overflow-wrap:anywhere" not in _regeln(bara_break_all, "fig").replace(" ", "")
+    assert _regeln("<p>ingen stilmall</p>", "fig") is None
