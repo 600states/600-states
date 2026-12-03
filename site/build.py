@@ -354,6 +354,18 @@ def verkets_sida(nyckel: str) -> str:
     return "state-%s.html" % nyckel.replace("_", "-")
 
 
+def kort_hash(sha: str) -> str:
+    """De tolv forsta tecknen, tre punkter, de sju sista.
+
+    HELA HASHEN STAR PA VERKSSIDAN. Listan behover en form som gar att kanna
+    igen mot den, inte en som gar att verifiera - en hash i full langd i en
+    faktarad ar en rad som bara ar en hash.
+    """
+    if len(sha) != 64:
+        raise SystemExit("manifesthashen ar inte 64 tecken: %r" % sha)
+    return sha[:12] + "…" + sha[-7:]
+
+
 def publicerade_dygn(data_root: Path) -> list:
     """Dygnsnycklar vars verk ar publicerade, i stigande ordning.
 
@@ -463,6 +475,11 @@ def dygnets_falt(data_root: Path, day: str, nyckel: str, dygn: str, distinkta: i
         "sha": io.open(sidecar, encoding="utf-8").read().split()[0],
         "distinkta": distinkta,
         "stamplad_at": stampel.get("at") or "",
+        # ANTALET KALENDRAR SOM TAL, bredvid den renderade strangen. states.html
+        # sager hur manga block verket ar bundet till, och att rakna dem ur
+        # strangen harunder hade gett sex: varje kalender bar ett &middot; och
+        # entiteten slutar pa semikolon. Talet kommer darfor fran listan.
+        "kalendrar": len(kal),
         # Blockhojd OCH merkle-rot per kalender, hela roten: den ska ga att
         # sla upp tecken for tecken i en blockutforskare.
         "forankring": "; ".join("block %s &middot; merkleroot %s"
@@ -487,9 +504,16 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     skriver ingen markup och ingen mening sjalvt, av samma skal som valj():
     det som bara finns i bygget gar inte att granska dar sidan skrivs.
 
-    GRINDEN RAKNAR POSTERNA pa den byggda sidan mot listan de kom ur. Ett verk
-    som tappats i ett reguljart uttryck ar ett verk som inte finns for den som
-    laser sidan, och serien ar da kortare pa sajten an i arkivet.
+    TRE FORMER, OCH ANTALET VALJER. Ett eller tva publicerade verk ger EN post
+    i tva spalter, med verket till vanster och hela dess bevisrad till hoger;
+    tre eller fler ger rutnatet, en post per verk. Antalet skrivs som attribut
+    pa listan och CSS valjer pa det - samma princip som hjalten, och ingen
+    :has(). Med tva verk far sidan dessutom en valjare, som skriptet bygger ur
+    sidans egen template och fyller ur payloaden harunder.
+
+    GRINDEN RAKNAR POSTERNA pa den byggda sidan mot det antal formen ska bara.
+    Ett verk som tappats i ett reguljart uttryck ar ett verk som inte finns for
+    den som laser sidan, och serien ar da kortare pa sajten an i arkivet.
     """
     # MALLEN HITTAS PA data-mall, POSTERNA RAKNAS PA class="work". Tva olika
     # markeringar med avsikt: kande grinden igen posterna pa samma strang som
@@ -499,7 +523,22 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     if not m:
         raise SystemExit("hittar ingen postmall i " + sida)
     mall = m.group(0).replace(" data-mall", "")
-    poster = []
+    # TVA TEXTER UR MALLEN, lasta en gang och aldrig skrivna har. Valjaren
+    # byter verk utan att sidan laddas om, sa bade alternativtexten och
+    # signaturraden maste folja med i payloaden - och bada ar meningar som ska
+    # ga att granska dar sidan skrivs, inte i bygget.
+    m_alt = re.search(r'\balt="([^"]*)"', mall)
+    if not m_alt:
+        raise SystemExit("postmallen i %s har ingen alternativtext" % sida)
+    lydelse = {}
+    for namn in ("signed", "unsigned"):
+        b = _block(mall, namn)
+        if not b:
+            raise SystemExit("postmallen i %s saknar data-when-%s - sidan kan "
+                             "inte langre saga det utfallet" % (sida, namn))
+        lydelse[namn] = re.sub(r"<[^>]+>", "", b.group(0)).strip()
+
+    poster, payload = [], []
     for nyckel in reversed(nycklar):
         # shortcut: kallfilen provas, inte den byggda sidan. Ett publicerat
         # dygn vars kallfil finns men vars sida inte byggdes (den kraver
@@ -510,21 +549,66 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
                              "listan skulle lanka till en 404"
                              % (nyckel, verkets_sida(nyckel)))
         f = verkets_falt(data_root, nyckel)
-        poster.append(fyll_mall(mall, sida, {
+        # Raden sager Anchored och raknar block. Ett dygn utan kalendrar kan
+        # inte na hit - publicerade_dygn() kraver minst en attestering - men
+        # raden skulle da pasta en forankring som inte finns, och det ska den
+        # inte kunna gora ens i en framtid dar kravet skrivs om.
+        if not f["kalendrar"]:
+            raise SystemExit("%s: %s har ingen forankring - raden skulle saga "
+                             "Anchored om ett dygn som inte ar forankrat"
+                             % (sida, f["state_id"]))
+        varden = {
             "sida": verkets_sida(nyckel),
             "bild": "img/state_%s.png" % nyckel,
             "id": f["state_id"],
             "dag": f["observerat"],
             "serie": f["series"],
             "index": f["index"],
-        }))
-    html = html[:m.start()] + "".join(poster) + html[m.end():]
+            "fonster": f["fonster"],
+            "golv": f["golv"],
+            "distinkta": f["distinkta"],
+            "manifest": kort_hash(f["sha"]),
+            "stamplad": f["stamplad_at"],
+            "block": f["kalendrar"],
+        }
+        poster.append(valj(fyll_mall(mall, sida, varden), sida,
+                           "signed" if f["signatur"] else "unsigned",
+                           ("signed", "unsigned")))
+        # Bara de platshallare alternativtexten faktiskt bar: fyll_mall()
+        # stannar bygget for ett varde utan plats, och den regeln ska galla
+        # mallen i sin helhet - inte attributet, som bara anvander tva.
+        alt = m_alt.group(1)
+        payload.append(dict(
+            varden,
+            alt=fyll_mall(alt, sida, {k: v for k, v in varden.items()
+                                      if ("{v-%s}" % k) in alt}),
+            signatur=lydelse["signed" if f["signatur"] else "unsigned"]))
+
+    # EN POST ELLER ALLA. Med ett eller tva verk star det senaste i listan och
+    # valjaren byter det; med tre eller fler star de alla, som i dag.
+    manga = len(nycklar) >= 3
+    ut = poster if manga else poster[:1]
+    html = html[:m.start()] + "".join(ut) + html[m.end():]
+    html, k = re.subn(r'(<ul class="works" data-n=")[^"]*(")',
+                      r"\g<1>%s\g<2>" % ("many" if manga else len(nycklar)),
+                      html, count=1)
+    if k != 1:
+        raise SystemExit("hittar ingen plats for antalet verk i " + sida)
+    # Payloaden bara nar valjaren finns: med ett verk finns inget att valja
+    # mellan, med tre eller fler star verken redan pa sidan.
+    if len(nycklar) == 2:
+        html, k = re.subn(r'(<script id="works-data" type="application/json">)[^<]*(</script>)',
+                          lambda mm: mm.group(1) + json.dumps(payload) + mm.group(2),
+                          html, count=1)
+        if k != 1:
+            raise SystemExit("hittar ingen plats for valjarens payload i " + sida)
     n = html.count('<li class="work"')
-    if n != len(nycklar):
-        raise SystemExit("%s bar %d poster men %d verk ar publicerade"
-                         % (sida, n, len(nycklar)))
-    print("  %-14s %d post%s, nyast forst: %s"
-          % ("states:", n, "" if n == 1 else "er", ", ".join(reversed(nycklar))))
+    if n != len(ut):
+        raise SystemExit("%s bar %d poster men formen ska bara %d"
+                         % (sida, n, len(ut)))
+    print("  %-14s %d post%s av %d verk, nyast forst: %s"
+          % ("states:", n, "" if n == 1 else "er", len(nycklar),
+             ", ".join(reversed(nycklar))))
     return html
 
 

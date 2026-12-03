@@ -53,7 +53,13 @@ img{display:block;max-width:100%}
 .t-act{background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 24px;font-size:var(--step-micro);text-decoration:none;transition:background .2s,color .2s}
 .t-act:hover{background:var(--accent);color:var(--accent-ink)}
 
-section,header.head{padding:clamp(56px,7vw,110px) var(--m) 0}
+/* ETT LUFTLAGER, INTE TRE. Rubrikens underkant, sektionens toppadding och
+   listans toppadding staplades och gav cirka 250 px tomrum mellan underraden
+   och forsta posten - en luft byggd for ett rutnat med femtio verk i, visad
+   med ett. Rubriken bar sin egen luft ovanfor; harifran och ner ar det ett
+   steg, och listan har inget eget. */
+header.head{padding:clamp(56px,7vw,110px) var(--m) 0}
+section{padding:clamp(18px,2vw,28px) var(--m) 0}
 .wrap{max-width:1680px;margin:0 auto}
 header.head h1{font-size:var(--step-head)}
 header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02em;color:var(--muted);max-width:40ch;margin-top:20px}
@@ -61,16 +67,48 @@ header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02
 /* EN SPALT PER VERK, och sparet ar 3:2 som verket. Listan vaxer med serien:
    rutnatet far darfor inte ha ett bestamt antal spalter, bara en minsta
    bredd att bryta vid. */
-.works{list-style:none;margin:0;padding:clamp(40px,5vw,72px) 0 clamp(80px,11vw,170px);display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.works{list-style:none;margin:0;padding:0 0 clamp(80px,11vw,170px);display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .work .pic{display:block;background:#0B0E12;aspect-ratio:3/2;overflow:hidden}
 /* height:auto, aldrig height:100%. Utan raden behaller bilden hojden ur sitt
    height-attribut medan bredden krymper, och verket star utdraget: uppmatt
    409x2057 i en ruta pa 409x273. Samma skal som pa startsidan. */
 .work .pic img{width:100%;height:auto}
-.work .sid{margin-top:14px;font-size:var(--step-lead);line-height:1;letter-spacing:-0.04em}
+.work .sid{font-size:var(--step-lead);line-height:1;letter-spacing:-0.04em}
 .work .sid a{text-decoration:none}
 .work .sid a:hover{color:var(--accent)}
 .work .meta{font-size:var(--step-micro);color:var(--dim);margin-top:6px}
+
+/* ANTALET STAR SOM ATTRIBUT PA LISTAN och CSS valjer pa det. Samma princip
+   som hjalten: bygget vet hur manga verk som finns och sager det i markupen,
+   sa formen behover varken :has() eller ett skript for att veta vilken den
+   ar. ETT eller TVA verk ger en post i tva spalter; TRE eller fler ger
+   rutnatet, som det star i dag. */
+.works[data-n="1"],.works[data-n="2"]{grid-template-columns:1fr}
+.works[data-n="1"] .work,.works[data-n="2"] .work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.2vw,60px);align-items:start}
+.works[data-n="1"] .sid,.works[data-n="2"] .sid{font-size:clamp(1.6rem,0.9rem + 2.2vw,2.6rem)}
+@media (max-width:820px){
+  .works[data-n="1"] .work,.works[data-n="2"] .work{grid-template-columns:1fr}
+}
+/* Faktaraderna och knappen hor till enspaltsformen. I rutnatet star posten
+   som den gor i dag: verket, numret och de tva raderna under det. */
+.works[data-n="many"] .side{margin-top:14px}
+.works[data-n="many"] .facts,.works[data-n="many"] .cta{display:none}
+
+/* Fem rader, etikett till vanster och varde till hoger, tatt packade. */
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 20px;margin:22px 0 0;font-size:var(--step-micro);line-height:1.35}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.94em;letter-spacing:0;overflow-wrap:anywhere}
+.cta{display:inline-block;margin-top:26px;background:var(--accent);color:var(--accent-ink);text-decoration:none;padding:13px 22px;font-size:var(--step-micro);transition:filter .2s}
+.cta:hover{filter:brightness(1.12)}
+
+/* VALJAREN: ingen ram, ingen platta, ingen knapp - texten och en pil. Pilen
+   ligger OVANPA valjaren utan att ta emot klick, sa den hor till samma
+   traffyta som texten i stallet for att vara en egen knapp bredvid. */
+.choose{display:inline-flex;align-items:baseline;gap:12px;position:relative;margin-bottom:clamp(20px,2.4vw,34px)}
+.choose-label{font-size:var(--step-micro);color:var(--dim)}
+.choose-pick{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;color:var(--ink);font:inherit;letter-spacing:inherit;margin:0;padding:0 22px 0 0;cursor:pointer}
+.choose-caret{position:absolute;right:2px;bottom:0.18em;font-size:0.62em;color:var(--dim);pointer-events:none}
 
 footer{padding:clamp(40px,5vw,80px) var(--m);background:var(--surface)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:baseline}
@@ -110,14 +148,47 @@ footer .fine{font-size:var(--step-micro);color:var(--dim)}
     <!-- EN POST, OCH BYGGET UPPREPAR DEN. Posten star har for att den ska ga
          att granska dar sidan skrivs; bygget fyller dess varden ur arkivet och
          raknar sedan posterna pa den byggda sidan mot listan de kom ur. -->
-    <ul class="works">
+    <!-- VALJAREN LIGGER I EN TEMPLATE och renderas darfor inte alls utan
+         skript: en valjare som inte kan valja ar trasig, och utan skript
+         visar sidan det senaste verket som den alltid gjort. Skriptet
+         klonar den har bara nar tva verk ar publicerade - med ett verk
+         finns inget att valja mellan, och med tre eller fler star alla
+         verken redan i rutnatet. -->
+    <template id="picker">
+      <div class="choose">
+        <span class="choose-label" id="choose-label">Choose STATE</span>
+        <select class="choose-pick" aria-labelledby="choose-label"></select>
+        <span class="choose-caret" aria-hidden="true">&#9662;</span>
+      </div>
+    </template>
+    <ul class="works" data-n="1">
       <li class="work" data-mall>
         <a class="pic" href="/{v-sida}"><img src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057" loading="lazy"></a>
-        <p class="sid"><a href="/{v-sida}">{v-id}</a></p>
-        <p class="meta">Observed day: {v-dag}, UTC</p>
-        <p class="meta">{v-serie} &middot; State {v-index}</p>
+        <div class="side">
+          <p class="sid"><a href="/{v-sida}" data-f="id">{v-id}</a></p>
+          <p class="meta">Observed day: <span data-f="dag">{v-dag}</span>, UTC</p>
+          <p class="meta"><span data-f="serie">{v-serie}</span> &middot; State <span data-f="index">{v-index}</span></p>
+          <!-- FEM RADER, alla kortformer av det verkssidan redan sager och
+               redan ar provad pa. Varje tal star i ett eget span: bygget
+               fyller det, och valjaren byter det utan att meningen runt
+               omkring ror sig. -->
+          <dl class="facts">
+            <dt>Evidence</dt><dd><span data-f="fonster">{v-fonster}</span> rows captured in the observation window &middot; floor <span data-f="golv">{v-golv}</span></dd>
+            <dt>Colours</dt><dd><span data-f="distinkta">{v-distinkta}</span> distinct across 600 tiles</dd>
+            <dt>Manifest</dt><dd class="mono" data-f="manifest">{v-manifest}</dd>
+            <dt>Timestamp</dt><dd>Anchored &middot; stamped <span data-f="stamplad">{v-stamplad}</span> &middot; <span data-f="block">{v-block}</span> Bitcoin blocks</dd>
+            <!-- Signaturen ar ett eget bevis i en egen post. Bada utfallen
+                 star har, och bygget valjer: en sida som bara bar det ena
+                 pastar det andra dygnets signatur den dag den saknas. -->
+            <dt>Signature</dt><dd data-f="signatur"><span data-when-signed>minisign, verified against the published key</span><span data-when-unsigned>No signature record exists for this day.</span></dd>
+          </dl>
+          <a class="cta" href="/{v-sida}">Open the work &rarr;</a>
+        </div>
       </li>
     </ul>
+    <!-- Verken som valjaren kan byta mellan, fyllda av bygget. Utan skript
+         laser ingen den har raden, och sidan star lika fullstandig anda. -->
+    <script id="works-data" type="application/json">[]</script>
   </div>
 </section>
 
@@ -128,6 +199,50 @@ footer .fine{font-size:var(--step-micro);color:var(--dim)}
     <p class="fine">The artwork is the Proof of State. The manifest is the Proof of Work.</p>
   </div>
 </footer>
+
+<script>
+/* VALJAREN, och ingenting annat. Sidan ar fardig utan den: bygget har redan
+   lagt det senaste verket i listan, och faller skriptet bort star sidan kvar
+   som den gjorde innan valjaren fanns. Darfor bygger skriptet valjaren i
+   stallet for att sidan bar den och skriptet far liv i den. */
+(function(){
+  "use strict";
+  var data = document.getElementById('works-data'),
+      mall = document.getElementById('picker'),
+      lista = document.querySelector('.works');
+  if(!(data && mall && mall.content && lista)) return;
+  var post = lista.querySelector('.work');
+  // Tva verk, varken fler eller farre: med ett finns inget att valja mellan,
+  // och med tre eller fler star alla verken redan i rutnatet.
+  if(!post || lista.getAttribute('data-n') !== '2') return;
+  var verk;
+  try { verk = JSON.parse(data.textContent); } catch(e){ return; }
+  if(!(verk && verk.length > 1)) return;
+
+  var nod = mall.content.cloneNode(true), valj = nod.querySelector('select');
+  for(var i = 0; i < verk.length; i++){
+    var o = document.createElement('option');
+    o.value = i;
+    o.textContent = verk[i].id + ' – ' + verk[i].dag;
+    valj.appendChild(o);
+  }
+  valj.addEventListener('change', function(){ visa(verk[+valj.value] || verk[0]); });
+  lista.parentNode.insertBefore(nod, lista);
+
+  // Vardena byts, aldrig meningarna runt dem: varje falt ar ett span som
+  // bygget redan fyllt ur arkivet, och skriptet skriver samma strang dit.
+  function visa(w){
+    var bild = post.querySelector('.pic img');
+    if(bild){ bild.src = w.bild; bild.alt = w.alt; }
+    var lankar = post.querySelectorAll('.pic, .sid a, .cta');
+    for(var i = 0; i < lankar.length; i++) lankar[i].setAttribute('href', '/' + w.sida);
+    for(var namn in w){
+      var n = post.querySelector('[data-f="' + namn + '"]');
+      if(n) n.textContent = w[namn];
+    }
+  }
+})();
+</script>
 
 </body>
 </html>
