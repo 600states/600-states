@@ -401,15 +401,12 @@ h2{font-size:var(--step-head)}
     <div class="t-split lift">
       <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
       <div class="tile t-count lift">
-        <p class="n" id="countdown">&mdash;</p>
-        <p class="l" id="countdown-l"
-           data-before="days until the first observation day."
-           data-on="The first observation day is today."
-           data-after="Observing since 1 December 2026.">Observing since 1 December 2026.</p>
+        <p class="n" id="countdown">{v-index}</p>
+        <p class="l" id="countdown-l">STATE {v-id} &mdash; observed {v-dag} UTC</p>
       </div>
     </div>
   </div>
-  <p class="board-cap">STATE <span data-hjalte-id>&mdash;</span>, observed <span data-hjalte-dag>&mdash;</span> UTC. <span data-when-forsta>The first work of the canonical series.</span></p>
+  <p class="board-cap"><span data-when-forsta>The first work of the canonical series.</span></p>
 </header>
 
 <section class="intro" id="about">
@@ -740,9 +737,12 @@ h2{font-size:var(--step-head)}
     tal.textContent = left;
     return true;
   }
-  var cd = document.getElementById('countdown');
+  // HJALTENS RUTA RAKNAR INGENTING. Den bar verkets ordningstal och identitet,
+  // bada fyllda av bygget ur det frysta manifestet, och ett skript som skrev
+  // over dem bytte ut ett matt varde mot ett raknat. Nedrakningen langre ner
+  // pa sidan rors inte - den raknar mot ett datum och har kvar sina tre
+  // lydelser i markupen.
   var ub = document.getElementById('untilBig');
-  if(sag('countdown', cd)){ countUp(cd, left); }
   if(sag('untilBig', ub)){ ub.setAttribute('data-to', left); }
   var seen = new IntersectionObserver(function(es){
     es.forEach(function(e){

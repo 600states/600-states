@@ -844,14 +844,24 @@ def main(argv):
             # en serie - och bildtextens mening om det forsta verket star kvar
             # bara sa lange den ar sann.
             fh = verkets_falt(data_root, senaste)
+            # GRIND: rutan i hjalten bar verkets ordningstal och identitet, och
+            # en ruta utan tal ar ett pastaende utan matning. Saknas vardet
+            # stannar bygget i stallet for att lagga ut en tom ruta - att den
+            # rutan stod tom en dag ar hela skalet till att den har grinden
+            # finns.
+            for vad, varde in (("ordningstalet", fh["index"]),
+                               ("identiteten", fh["state_id"]),
+                               ("observationsdygnet", fh["observerat"])):
+                if not str(varde).strip():
+                    raise SystemExit("hjalten kan inte fylla %s for %s - "
+                                     "arkivets falt ar tomt" % (vad, senaste))
             html = fyll_mall(html, sida, {
                 "sida": verkets_sida(senaste),
                 "bild": "img/state_%s.png" % senaste,
                 "id": fh["state_id"],
                 "dag": fh["observerat"],
+                "index": fh["index"],
             })
-            html = fyll(html, sida, "hjalte-id", fh["state_id"])
-            html = fyll(html, sida, "hjalte-dag", fh["observerat"])
             ensam = senaste == NYCKEL_335
             html = valj(html, sida, None if ensam else "tva-verk", ("tva-verk",))
             html = valj(html, sida, "forsta" if ensam else None, ("forsta",))
