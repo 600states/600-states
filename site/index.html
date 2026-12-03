@@ -263,6 +263,10 @@ h2{font-size:var(--step-head)}
 .readout dd{margin:0;font-weight:500}
 .readout dd a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .readout dd{overflow-wrap:anywhere}
+/* Bevishashen i lasrutan, 64 tecken. Samma regel ord for ord som verkssidorna
+   bar sina hashar i: tre sidor visar samma falt ur samma field.js, och tre
+   olika stackar hade varit tre olika svar pa vad en hash ser ut som. */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;letter-spacing:0;word-break:break-all;overflow-wrap:anywhere}
 .field-sec .src-note{margin-top:18px;font-size:var(--step-micro);line-height:1.45;color:var(--paper-muted);max-width:72ch}
 .field-cap{margin-top:24px;font-size:var(--step-small);color:var(--paper-muted);max-width:72ch}
 
@@ -524,6 +528,7 @@ h2{font-size:var(--step-head)}
           <dt>Observed</dt><dd>—</dd>
           <dt>Evidence</dt><dd>—</dd>
           <dt>Observation</dt><dd>—</dd>
+          <dt>Evidence</dt><dd class="mono">—</dd>
         </dl>
       </aside>
     </div>

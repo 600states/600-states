@@ -42,6 +42,24 @@ def manifest_for(state_dir: Path, day: str) -> Path:
     return found[-1]
 
 
+def pre_manifest_for(state_dir: Path, day: str) -> Path:
+    """Nyaste pre-manifestet for dygnet. Versionen globbas av samma skal som
+    ovan, och skalet ar harskarpare: sidan bygger datafiler for tre dygn som
+    star pa var sin version - 001 pa v3.1, 315 pa v3.3, 335 pa v3.4 - medan
+    sp.pre_manifest() ar hardkodad pa v3.4 och hade svarat nej for tva av dem."""
+    found = sorted(state_dir.glob("600_STATES_2026_%s_PRE_EMOTION_MANIFEST_v*.csv" % day))
+    if not found:
+        raise SystemExit("hittar inget pre-manifest i " + str(state_dir))
+    return found[-1]
+
+
+# Den svagaste bevisnivan, hamtad ur pool_evidence eget vokabular och inte
+# skriven en femte gang - FYND 003 uppstod just sa. BEVISNIVAER ar en stege
+# fran svagast till starkast, och bara den svagaste far sakna bevishash.
+INGET_BEVIS = pool_evidence.BEVISNIVAER[0]
+HEXHASH = re.compile(r"^[0-9a-f]{64}$")
+
+
 # Dygnet bakom talet pa 600 LABS. Ett annat dygn an faltets, sa talet kan inte
 # lasas ur data.js payload - det raknas ur dygnets eget manifest, pa samma falt.
 # Dygnet star ocksa i spannets namn i labs.html: andras konstanten harunder utan
@@ -510,6 +528,43 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     return html
 
 
+def bevishash(pre: dict, obs: str, ruta) -> str:
+    """Rutans bevishash ur pre-manifestet. Tom strang dar ingen sida kunde hashas.
+
+    EN HALVRIKTIG BEVISRAD AR VARRE AN INGEN, sa tre saker provas per rad:
+
+      raden hittas pa observation_id   och inte pa sin plats i filen. De tre
+                                       kallorna ligger i samma ordning i dag,
+                                       och en join pa ordningen hade tigit den
+                                       dagen de inte gor det.
+      formen                           64 hexadecimala tecken, eller tomt.
+                                       Ett avhugget varde ar inte ett bevis.
+      tomheten har ett skal            dar dygnet bar evidence_basis ska en tom
+                                       hash betyda NO_EVIDENCE, och NO_EVIDENCE
+                                       ska betyda tom hash. Bada hallen.
+
+    ATT TOMT ALLS AR TILLATET ar inte en uppmjukning. 27 av 600 rutor i 2026/335
+    och 35 av 600 i 2026/315 bar NO_EVIDENCE: ingen sida gick att hamta och
+    hasha, och boken sager det pa sin egen sida. Ett krav pa hash i varje rad
+    hade stannat bygget for ett dygn som redan ar kanoniskt och publicerat.
+    Dygn 001 star pa v3.1 och har ingen basis-kolumn - da provas formen, som ar
+    allt den filen lovar.
+    """
+    rad = pre.get(obs)
+    if rad is None:
+        raise SystemExit("ruta %s: observation_id %s finns inte i pre-manifestet - "
+                         "bevisraden skulle bli nagon annans" % (ruta, obs))
+    h = (rad.get("evidence_sha256") or "").strip()
+    if h and not HEXHASH.match(h):
+        raise SystemExit("ruta %s: evidence_sha256 ar inte 64 hexadecimala "
+                         "tecken: %r" % (ruta, h))
+    basis = rad.get("evidence_basis")
+    if basis is not None and (basis.strip() == INGET_BEVIS) != (h == ""):
+        raise SystemExit("ruta %s: evidence_basis sager %s men hashen ar %s"
+                         % (ruta, basis.strip(), "tom" if not h else "satt"))
+    return h
+
+
 def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
                day: str = FIELD_DAY, fil: str = "data.js",
                variabel: str = "STATE001") -> dict:
@@ -518,7 +573,12 @@ def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
     Kedjan nyhet -> observation -> emotion -> farg far aldrig kortas av, sa de
     tva kallorna joinas rad for rad och skriptet stannar hellre an skriver en
     halvriktig fil. En sida som pastar att varje ruta bar sitt eget bevis far
-    inte skeppa en ruta vars bevis har flyttat."""
+    inte skeppa en ruta vars bevis har flyttat.
+
+    TREDJE KALLAN ar pre-manifestet, och den joinas INTE pa radordningen utan
+    pa observation_id: den bar ett enda falt hit, evidence_sha256, och ett
+    bevis som pekar pa fel ruta vore varre an inget bevis. Falten se
+    bevishash()."""
     state_dir = data_root / "08_V3_STATES" / ("STATE_" + nyckel)
     site_json = state_dir / ("site_%s.json" % nyckel)
     if not site_json.exists():
@@ -528,9 +588,17 @@ def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
     site = site if isinstance(site, list) else (site.get("tiles") or list(site.values())[0])
     import csv
     manifest = list(csv.DictReader(io.open(manifest_for(state_dir, day), encoding="utf-8")))
+    pre = {}
+    for r in csv.DictReader(io.open(pre_manifest_for(state_dir, day),
+                                    encoding="utf-8", newline="")):
+        pre[r["observation_id"]] = r
 
     if not (len(site) == len(manifest) == 600):
         raise SystemExit("vantade 600 rader i bada kallorna, fick %d och %d" % (len(site), len(manifest)))
+    if len(pre) != 600:
+        raise SystemExit("vantade 600 unika observation_id i pre-manifestet, "
+                         "fick %d - en join pa id:t kraver att id:t ar ett id"
+                         % len(pre))
 
     tiles = []
     for a, b in zip(site, manifest):
@@ -548,6 +616,9 @@ def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
             round(float(b["confidence"]), 2),
             b["classification_note"].strip(),
             a["u"], a["d"], a["t"], a["cs"], a["o"],
+            # Sist, som index 13. De tretton fore star kvar i sin ordning:
+            # site/build.py och field.js laser dem pa plats, t[11] och t[12].
+            bevishash(pre, a["o"], a.get("i")),
         ])
 
     agreement = {}

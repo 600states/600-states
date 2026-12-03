@@ -138,7 +138,27 @@
       dds[6].textContent = t[10] + ' UTC';
       dds[7].textContent = EVIDENCE[t[11]] || t[11];
       dds[8].textContent = t[12];
+      // Bevishashen, 64 tecken for varje ruta som har en. Tankstrecket star kvar
+      // dar ingen sida gick att hamta och hasha - sidan hittar inte pa ett bevis.
+      dds[9].textContent = t[13] || '—';
       note.textContent = t[7];
+    }
+
+    // BOKENS QR-KODER PEKAR HIT. En kod per ruta hade kravt en sida per ruta;
+    // i stallet bar adressen rutan: state-2026-335.html#t480 ar ruta 480.
+    // Fragmentet skrivs bara nar en ruta VALJS - klick eller tangentbord - och
+    // aldrig vid hovring, dar rutan byter for varje pixel pekaren ror sig. Och
+    // alltid med replaceState: pushState hade lagt en historikpost per val.
+    function urAdressen(){
+      var m = /^#t(\d+)$/.exec(location.hash);
+      if(!m) return -1;
+      var n = +m[1];
+      return (n >= 1 && n <= data.tiles.length) ? n - 1 : -1;   // utanfor intervallet: tyst
+    }
+    function skrivAdressen(i){
+      if(!(window.history && history.replaceState)) return;
+      history.replaceState(null, '', i < 0 ? location.pathname + location.search
+                                           : '#t' + (i + 1));
     }
 
     function hit(e){
@@ -153,6 +173,7 @@
       locked = on;
       lockNote.hidden = !on;
       cv.style.cursor = on ? 'default' : 'pointer';
+      skrivAdressen(on ? cur : -1);
       paint();
     }
     cv.addEventListener('mousemove', function(e){
@@ -179,6 +200,8 @@
     });
 
     paint();
+    var start = urAdressen();
+    if(start >= 0){ show(start); hold(true); }
     var queue = function(){ if(!pending){ pending = true; requestAnimationFrame(function(){ paint(); }); } };
     if(window.ResizeObserver){
       // device-pixel-content-box also reports a devicePixelRatio change that leaves the CSS size alone:
