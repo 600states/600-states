@@ -27,7 +27,7 @@ godkant prov. A12 i lagesdokumentet ar den posten.
 ADRESSEN VAR TVA, OCH RATTADES. 137 commits bar archive@600states.com, 48 bar
 noreply@600states.com, och rattelsen skedde 2026-11-11. Namnet var detsamma i
 samtliga. Provet nedan kraver darfor inte att hela historiken ar ren - det
-kraver att INGEN commit efter rattelsen bar den gamla adressen. En grind som
+kraver att INGEN commit efter episoden bar den gamla adressen. En grind som
 krav de 48 vore en grind som bara gar att uppfylla genom att skriva om
 historiken, och historiken skrivs inte om.
 
@@ -52,8 +52,27 @@ sys.path.insert(0, str(ROT))
 import sign
 import statepaths as sp
 
-RATTELSEN = "2026-11-11"          # historikomskrivningen, se AGENTS.md
 GAMMAL_ADRESS = "noreply@600states.com"
+
+# GRANSEN AR EN COMMIT, INTE ETT DATUM.
+#
+# Forut stod har RATTELSEN = "2026-11-11" och proven anvande --since och
+# --until med den strangen. Ett naket datum har inget klockslag, och GIT
+# FYLLER DET UR SYSTEMKLOCKAN: --since=2026-11-11 betyder "11 november
+# klockan nu". Gransen vandrade alltsa ett helt dygn under dygnet. Uppmatt
+# 2026-12-04: kord 23:4x blev gransen 11 nov 23:4x och provet gront, kord
+# 00:1x blev den 11 nov 00:1x och samma prov rott - utan att en rad kod
+# eller en commit hade andrats. Samma glidning foljde TZ: med TZ satt las
+# klockan i UTC och svaret blev ett annat. Ett prov vars utfall beror pa nar
+# det kors mater ingenting.
+#
+# Gransen ar darfor commiten sjalv: 7c723381 ar den NYASTE commit som bar
+# den gamla adressen, och allt efter den ska vara rent. Hashen star ocksa i
+# docs/HISTORIK_OMSKRIVNING_2026-11-11.md rad 212, dar omskrivningen
+# kartlagts - den gar att slaga upp, och den kan varken vandra med klockan
+# eller med tidszonen.
+EPISODENS_SISTA = "7c723381"
+EPISODENS_COMMITS = 48            # AGENTS.md rad 744: 2026-11-06 .. 2026-11-11
 
 
 def git(*argv):
@@ -71,22 +90,50 @@ def test_sign_UID_ar_samma_strang_som_git_HEADs_forfattare():
         "strangar pa de tva publika stallen som ska bekrafta varandra.")
 
 
-def test_ingen_commit_efter_rattelsen_bar_den_gamla_adressen():
+def kraver_episodens_sista():
+    """7c723381 maste finnas. Saknas den FALLER provet - det hoppas inte over.
+
+    En grund klon och en omskriven historik ar precis de tva fall grinden
+    finns for. Ett overhoppat prov ser ut som ett godkant i en svitrad, och
+    en borttappad grans ar inget att vara tyst om.
+    """
+    r = subprocess.run(["git", "cat-file", "-e", EPISODENS_SISTA + "^{commit}"],
+                       cwd=ROT, capture_output=True, text=True)
+    assert r.returncode == 0, (
+        f"{EPISODENS_SISTA} finns inte i den har klonen. Den commiten ar "
+        f"gransen for adressepisoden, och utan den kan provet varken saga ja "
+        f"eller nej. Grund klon (git clone --depth), eller har historiken "
+        f"skrivits om? Historiken skrivs inte om.")
+
+
+def test_ingen_commit_efter_episoden_bar_den_gamla_adressen():
     """Historiken skrivs inte om - men den far inte glida tillbaka heller."""
-    ut = git("log", f"--since={RATTELSEN}", "--format=%H %ae")
-    fel = [r for r in ut.splitlines() if r.endswith(GAMMAL_ADRESS)]
+    kraver_episodens_sista()
+    ut = git("log", f"{EPISODENS_SISTA}..HEAD", "--format=%H %ae %ce")
+    fel = [r for r in ut.splitlines() if GAMMAL_ADRESS in r]
     assert not fel, (
-        f"{len(fel)} commit(s) efter {RATTELSEN} bar {GAMMAL_ADRESS}: "
+        f"{len(fel)} commit(s) efter {EPISODENS_SISTA} bar {GAMMAL_ADRESS}: "
         + ", ".join(r.split()[0][:8] for r in fel[:5]))
 
 
-def test_kontrollprov_historiken_BAR_den_gamla_adressen_fore_rattelsen():
+def test_kontrollprov_episoden_BAR_den_gamla_adressen():
     """Utan detta kan provet ovan inte skilja "ingen glidning" fran
-    "git svarar inte" eller "filtret matchar ingenting"."""
-    ut = git("log", f"--until={RATTELSEN}", "--format=%ae")
-    assert GAMMAL_ADRESS in ut, (
-        "den gamla adressen finns inte i historiken fore rattelsen - da mater "
-        "provet ovan inte det det tror sig mata.")
+    "git svarar inte" eller "filtret matchar ingenting".
+
+    Bada falten lases, forfattarens och committerns: en episod dar bara det
+    ena bytts ar inte stangd, och antalet hade da sagt ratt sak av fel skal.
+    """
+    kraver_episodens_sista()
+    rader = git("log", EPISODENS_SISTA, "--format=%ae %ce").splitlines()
+    bar = [r for r in rader if GAMMAL_ADRESS in r]
+    assert len(bar) == EPISODENS_COMMITS, (
+        f"episoden fram till {EPISODENS_SISTA} bar {len(bar)} commit(s) med "
+        f"{GAMMAL_ADRESS}, inte {EPISODENS_COMMITS} som AGENTS.md rad 744 "
+        f"sager. Antingen har historiken andrats, eller sa har dokumentet "
+        f"och historiken glidit isar.")
+    assert GAMMAL_ADRESS in git("log", "-1", EPISODENS_SISTA, "--format=%ae %ce"), (
+        f"{EPISODENS_SISTA} bar inte sjalv {GAMMAL_ADRESS} - da ar den inte "
+        f"episodens sista commit, och gransen pekar fel.")
 
 
 # ---------- en enda stavning i koden ----------
