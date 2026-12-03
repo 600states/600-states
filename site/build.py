@@ -88,6 +88,17 @@ NYCKEL_335 = sp.state_key(DAG_335)
 DYGN_335 = "%03d" % sp.ordinal(DAG_335)
 SIDA_335 = "state-2026-335.html"
 
+# ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Regeln galler
+# bade startsidan och states.html, och darfor star talet HAR och ingen
+# annanstans: skrivet i var sidas stilmall vore det samma matt pa tva stallen,
+# och tva matt som ska vara ett glider isar den dag bara det ena andras -
+# FYND 004:s form, den har gangen i CSS.
+#
+# Priset ar att talet bara gar att granska i bygget och inte dar sidan skrivs.
+# Det priset bars av provet, som haller de byggda sidornas :root mot kallans
+# enda forekomst - inte av att flytta filen.
+VERK_TAK = "50vh"
+
 
 def distinkta_farger(data_root: Path, day: str, katalog: str) -> int:
     """Distinkta hexvarden i ett dygns konsensusmanifest."""
@@ -188,6 +199,22 @@ def fyll(html: str, sida: str, namn: str, varde) -> str:
                       lambda m: m.group(1) + str(varde) + m.group(2), html, count=1)
     if n != 1:
         raise SystemExit("hittar ingen plats for %s i %s" % (namn, sida))
+    return html
+
+
+def fyll_css(html: str, sida: str, namn: str, varde: str) -> str:
+    """En egenskap i sidans :root, satt av bygget. Samma arende som fyll().
+
+    Ett span gar inte att stoppa in i en stilmall, sa platsen ar egenskapen
+    sjalv: sidan deklarerar den med ett vardelost varde, och bygget skriver
+    det riktiga. Saknas deklarationen stannar bygget - en sida som tappat
+    den skulle rakna med en egenskap som inte finns, och i CSS ar det inget
+    fel utan en tyst nolla.
+    """
+    html, n = re.subn(r"(--%s:)[^;]*(;)" % namn,
+                      lambda m: m.group(1) + varde + m.group(2), html, count=1)
+    if n != 1:
+        raise SystemExit("hittar ingen plats for --%s i %s" % (namn, sida))
     return html
 
 
@@ -504,12 +531,12 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     skriver ingen markup och ingen mening sjalvt, av samma skal som valj():
     det som bara finns i bygget gar inte att granska dar sidan skrivs.
 
-    TRE FORMER, OCH ANTALET VALJER. Ett eller tva publicerade verk ger EN post
-    i tva spalter, med verket till vanster och hela dess bevisrad till hoger;
-    tre eller fler ger rutnatet, en post per verk. Antalet skrivs som attribut
-    pa listan och CSS valjer pa det - samma princip som hjalten, och ingen
-    :has(). Med tva verk far sidan dessutom en valjare, som skriptet bygger ur
-    sidans egen template och fyller ur payloaden harunder.
+    ALLA VERK STAR I LISTAN, alltid. Sidans egen ingress sager att den bar
+    varje publicerat verk, och ett skript som hamtar in resten gor meningen
+    osann for den som laser utan skript. Tva former: ett eller tva verk ger
+    poster i tva spalter, verket till vanster och hela dess bevisrad till
+    hoger; tre eller fler ger rutnatet. Antalet skrivs som attribut pa listan
+    och CSS valjer pa det - samma princip som hjalten, och ingen :has().
 
     GRINDEN RAKNAR POSTERNA pa den byggda sidan mot det antal formen ska bara.
     Ett verk som tappats i ett reguljart uttryck ar ett verk som inte finns for
@@ -523,22 +550,8 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     if not m:
         raise SystemExit("hittar ingen postmall i " + sida)
     mall = m.group(0).replace(" data-mall", "")
-    # TVA TEXTER UR MALLEN, lasta en gang och aldrig skrivna har. Valjaren
-    # byter verk utan att sidan laddas om, sa bade alternativtexten och
-    # signaturraden maste folja med i payloaden - och bada ar meningar som ska
-    # ga att granska dar sidan skrivs, inte i bygget.
-    m_alt = re.search(r'\balt="([^"]*)"', mall)
-    if not m_alt:
-        raise SystemExit("postmallen i %s har ingen alternativtext" % sida)
-    lydelse = {}
-    for namn in ("signed", "unsigned"):
-        b = _block(mall, namn)
-        if not b:
-            raise SystemExit("postmallen i %s saknar data-when-%s - sidan kan "
-                             "inte langre saga det utfallet" % (sida, namn))
-        lydelse[namn] = re.sub(r"<[^>]+>", "", b.group(0)).strip()
 
-    poster, payload = [], []
+    poster = []
     for nyckel in reversed(nycklar):
         # shortcut: kallfilen provas, inte den byggda sidan. Ett publicerat
         # dygn vars kallfil finns men vars sida inte byggdes (den kraver
@@ -559,6 +572,10 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
                              % (sida, f["state_id"]))
         varden = {
             "sida": verkets_sida(nyckel),
+            # Ankaret ar sidans namn utan andelse: valjaren hoppar hit, och
+            # adressen till posten i listan blir da verkssidans adress med
+            # ett nummertecken framfor - en sak att komma ihag, inte tva.
+            "ankare": verkets_sida(nyckel)[:-len(".html")],
             "bild": "img/state_%s.png" % nyckel,
             "id": f["state_id"],
             "dag": f["observerat"],
@@ -574,38 +591,31 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
         poster.append(valj(fyll_mall(mall, sida, varden), sida,
                            "signed" if f["signatur"] else "unsigned",
                            ("signed", "unsigned")))
-        # Bara de platshallare alternativtexten faktiskt bar: fyll_mall()
-        # stannar bygget for ett varde utan plats, och den regeln ska galla
-        # mallen i sin helhet - inte attributet, som bara anvander tva.
-        alt = m_alt.group(1)
-        payload.append(dict(
-            varden,
-            alt=fyll_mall(alt, sida, {k: v for k, v in varden.items()
-                                      if ("{v-%s}" % k) in alt}),
-            signatur=lydelse["signed" if f["signatur"] else "unsigned"]))
 
-    # EN POST ELLER ALLA. Med ett eller tva verk star det senaste i listan och
-    # valjaren byter det; med tre eller fler star de alla, som i dag.
+    if not poster:
+        raise SystemExit("%s: inga publicerade verk - sidan sager att den bar "
+                         "varje verk i serien" % sida)
+    # BARA DET NYASTE VERKETS BILD LADDAS DIREKT. Mallen bar loading="lazy" pa
+    # varje bild - listan vaxer med ett verk om dygnet - och den forsta posten
+    # far den struken: det verket star i fonstret nar sidan oppnas, och en lat
+    # laddad bild som redan syns kommer alltid senare an den behovde.
+    poster[0], k = re.subn(r'(<img\b[^>]*?) loading="lazy"', r"\1",
+                           poster[0], count=1)
+    if k != 1:
+        raise SystemExit('postmallen i %s har ingen loading="lazy" att stryka '
+                         "- da laddas hela serien direkt" % sida)
+
     manga = len(nycklar) >= 3
-    ut = poster if manga else poster[:1]
-    html = html[:m.start()] + "".join(ut) + html[m.end():]
+    html = html[:m.start()] + "".join(poster) + html[m.end():]
     html, k = re.subn(r'(<ul class="works" data-n=")[^"]*(")',
                       r"\g<1>%s\g<2>" % ("many" if manga else len(nycklar)),
                       html, count=1)
     if k != 1:
         raise SystemExit("hittar ingen plats for antalet verk i " + sida)
-    # Payloaden bara nar valjaren finns: med ett verk finns inget att valja
-    # mellan, med tre eller fler star verken redan pa sidan.
-    if len(nycklar) == 2:
-        html, k = re.subn(r'(<script id="works-data" type="application/json">)[^<]*(</script>)',
-                          lambda mm: mm.group(1) + json.dumps(payload) + mm.group(2),
-                          html, count=1)
-        if k != 1:
-            raise SystemExit("hittar ingen plats for valjarens payload i " + sida)
     n = html.count('<li class="work"')
-    if n != len(ut):
-        raise SystemExit("%s bar %d poster men formen ska bara %d"
-                         % (sida, n, len(ut)))
+    if n != len(nycklar):
+        raise SystemExit("%s bar %d poster men serien ar %d verk lang"
+                         % (sida, n, len(nycklar)))
     print("  %-14s %d post%s av %d verk, nyast forst: %s"
           % ("states:", n, "" if n == 1 else "er", len(nycklar),
              ", ".join(reversed(nycklar))))
@@ -986,6 +996,11 @@ def main(argv):
         html, n = re.subn(r'(<meta name="build" content=")[^"]*(">)', r"\g<1>" + stamp + r"\g<2>", html, count=1)
         if n != 1:
             raise SystemExit("hittar ingen byggstampel i " + sida)
+        # HALVHOJDSREGELN, pa de tva sidor som visar ett verk i full storlek.
+        # Talet star i VERK_TAK och fylls in har; verkssidorna visar faltet i
+        # en canvas med sin egen logik och ror inte regeln.
+        if sida in ("index.html", "states.html"):
+            html = fyll_css(html, sida, "verk-tak", VERK_TAK)
         if sida == "index.html":
             n = rakna_tester()
             html, k = re.subn(r"(<span data-tests>)[^<]*(</span>)",

@@ -24,6 +24,15 @@
   --gap:8px;
   --m:clamp(16px,2.2vw,32px);
   --axis:42%;
+  /* ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Talet star
+     en gang, i site/build.py, och fylls in har vid bygget - samma regel bar
+     states.html, och ett matt skrivet i tva stilmallar ar tva matt. Vardet
+     harunder ar vardelost med avsikt: byggs sidan inte syns det. */
+  --verk-tak:0;
+  /* Allt ovanfor verket. Hjalten ligger direkt under toppraden, som ar
+     60 px hog med var(--gap) over och under sig. UPPMATT i den byggda
+     sidan, avrundat uppat till jamnt tiotal: 76 px vid 1920x1080, alltsa 80. */
+  --chrome:80px;
   --step-small:clamp(1rem,0.97rem + 0.12vw,1.0625rem);
   --step-micro:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
   --step-body:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
@@ -174,6 +183,39 @@ section[id]{scroll-margin-top:76px}
    3:2, ett fruset forhallande, sa rutan matas ur bilden. */
 .t-pic{aspect-ratio:3/2}
 .t-pic img{width:100%;height:auto}
+/* HALVHOJDSREGELN, och verket mitt i den luft den lamnar. Rutan behaller sin
+   3:2 och sin plats i rutnatet - hela hjaltens matta geometri hanger pa det -
+   men verket inuti far aldrig bli hogre an halva fonstret. Nar taket biter
+   blir rutan storre an verket, och utan centreringen hade verket suttit
+   uppklistrat i overkanten med all luft under sig.
+   .art ar verkets egen ruta, och den bar plattan: bildtexten hor till verket
+   och ska folja det nar det krymper, inte sta kvar i rutans horn.
+
+   SPAREN AR 1fr, OCH CENTRERINGEN STAR PA place-items. Med innehallsmatta
+   spar blir rutans spar lika stort som verket, och da mater verkets
+   max-height:100% sig mot sig sjalvt: uppmatt blastes kalibreringsverket upp
+   till 810x540 i en ruta pa 495x330 och klipptes av .tile. Ett helt spar ar
+   ett matt som inte beror pa det som star i det. */
+.t-pic{display:grid;grid-template:1fr/1fr;place-items:center}
+/* SAMMA TRE TAK SOM states.html, men stallda pa BREDDEN. Hjaltens ruta har
+   en bestamd bredd ur rutnatets kolumn, medan dess hojd kommer ur
+   aspect-ratio - och mot en sadan hojd loser Chromium inte max-height:100%.
+   Uppmatt: med taket pa hojden stod kalibreringsverket 810x540 i en ruta pa
+   495x330 och klipptes. Breddformen ar samma tre tak gangrade med 3/2, pa
+   den axel som faktiskt ar bestamd. */
+.t-pic .art{position:relative;display:block;aspect-ratio:30/20;width:min(100%, calc(var(--verk-tak) * 1.5), calc((100vh - var(--chrome)) * 1.5), 62vw);height:auto}
+.t-pic .art img{width:100%;height:auto}
+/* Den nedre rutan bar ett verk den ocksa, men den ar en fjardedel av
+   rutnatet och nar aldrig taket. Regeln galler anda: en ruta som ar
+   undantagen i dag ar en ruta som ingen tanker pa den dag den vaxer. */
+/* MOBILEN, samma brytpunkt och samma skal som states.html: taket galler inte
+   dar. UPPMATT vid 390x844 utan den har regeln: bredtaket 62vw band verket
+   till 241,8 x 161,2 px i en ruta pa 374 x 249,3, med 44 px svart over och
+   under det. Pa en telefon ar rutan redan smal, och ett verk som lamnar
+   luft i den ar inte halva fonstret - det ar en mindre bild. */
+@media (max-width:860px){
+  .t-pic .art{height:auto;width:100%}
+}
 /* ETIKETTEN STAR I RUTAN, NERE TILL VANSTER, och tacker ett horn - inte ett
    band tvars over faltet. Ett band vore en komponerad bild av verket, och
    det ar just vad projektet sager att det inte gor. Plattan ar opak nog att
@@ -424,17 +466,21 @@ h2{font-size:var(--step-head)}
       <p class="t-sub">A daily data artwork. One UTC day, 600 news observations, one irreversible field of colour.</p>
     </div>
     <a class="tile t-pic shutter" id="shutter" href="/{v-sida}">
-      <img fetchpriority="high" src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057">
-      <span class="plate">
-        <span class="k">{v-dag}<span data-when-forsta> &mdash; first in the series</span></span>
-        <span class="v">STATE {v-id} <span aria-hidden="true">&rarr;</span></span>
+      <span class="art">
+        <img fetchpriority="high" src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057">
+        <span class="plate">
+          <span class="k">{v-dag}<span data-when-forsta> &mdash; first in the series</span></span>
+          <span class="v">STATE {v-id} <span aria-hidden="true">&rarr;</span></span>
+        </span>
       </span>
     </a>
     <a class="tile t-pic second lift" data-when-tva-verk href="/{v-prev-sida}">
-      <img src="{v-prev-bild}" alt="STATE {v-prev-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-prev-dag} UTC." width="3087" height="2057" loading="lazy">
-      <span class="plate">
-        <span class="k">Previous state</span>
-        <span class="v">STATE {v-prev-id} <span aria-hidden="true">&rarr;</span></span>
+      <span class="art">
+        <img src="{v-prev-bild}" alt="STATE {v-prev-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-prev-dag} UTC." width="3087" height="2057" loading="lazy">
+        <span class="plate">
+          <span class="k">Previous state</span>
+          <span class="v">STATE {v-prev-id} <span aria-hidden="true">&rarr;</span></span>
+        </span>
       </span>
     </a>
     <!-- SA LANGE SERIEN HAR ETT ENDA VERK star ett kalibreringsverk ur
@@ -445,10 +491,12 @@ h2{font-size:var(--step-head)}
       <!-- Samma bild, samma beskrivning. Alt-texten ar ordagrant den showcase
            ger state_002.png; rutans status star i plattan nedanfor och lases
            med bilden, sa alt-texten behover inte upprepa den. -->
-      <img src="img/state_002.png" alt="Rendered field of 600 colours, 2 January 2026." width="3087" height="2057" loading="lazy">
-      <span class="plate">
-        <span class="k">Pilot series</span>
-        <span class="v">Calibration work &mdash; not a State</span>
+      <span class="art">
+        <img src="img/state_002.png" alt="Rendered field of 600 colours, 2 January 2026." width="3087" height="2057" loading="lazy">
+        <span class="plate">
+          <span class="k">Pilot series</span>
+          <span class="v">Calibration work &mdash; not a State</span>
+        </span>
       </span>
     </div>
     <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
