@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATES &middot; 600 STATES</title>
+<meta name="description" content="Every published work in the canonical series, newest first.">
+<link rel="canonical" href="https://600states.com/states.html">
+<meta name="build" content="dev">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --surface:#16121a; --ink:#ffffff; --muted:#dbd5dd; --dim:#a79fa9;
+  --accent:#e8c354; --accent-ink:#0a0a0b;
+  --gap:8px;
+  --m:clamp(16px,2.2vw,32px);
+  --axis:42%;
+  --step-micro:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
+  --step-body:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
+  --step-lead:clamp(1.3rem,1.1rem + 0.9vw,2rem);
+  --step-head:clamp(2.2rem,1.2rem + 4.2vw,5.2rem);
+}
+:root:not([data-theme="light"]){color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:var(--step-body);line-height:1.45;letter-spacing:-0.005em;
+  font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2{font-weight:500;letter-spacing:-0.05em;line-height:0.9;margin:0}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.topbar-wrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:var(--gap) var(--gap) 0}
+.tile{background:var(--surface);overflow:hidden;position:relative}
+.topbar{display:grid;gap:var(--gap);grid-template-columns:60px 1fr auto;height:60px}
+.t-logo{background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:500;font-size:18px;letter-spacing:-0.05em;text-decoration:none}
+.t-nav{display:flex;align-items:center;gap:28px;padding-left:var(--axis);font-size:var(--step-micro)}
+.t-nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.t-nav a:hover{color:var(--ink)}
+.t-nav a[aria-current]{color:var(--accent)}
+.t-act{background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 24px;font-size:var(--step-micro);text-decoration:none;transition:background .2s,color .2s}
+.t-act:hover{background:var(--accent);color:var(--accent-ink)}
+
+section,header.head{padding:clamp(56px,7vw,110px) var(--m) 0}
+.wrap{max-width:1680px;margin:0 auto}
+header.head h1{font-size:var(--step-head)}
+header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02em;color:var(--muted);max-width:40ch;margin-top:20px}
+
+/* EN SPALT PER VERK, och sparet ar 3:2 som verket. Listan vaxer med serien:
+   rutnatet far darfor inte ha ett bestamt antal spalter, bara en minsta
+   bredd att bryta vid. */
+.works{list-style:none;margin:0;padding:clamp(40px,5vw,72px) 0 clamp(80px,11vw,170px);display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.work .pic{display:block;background:#0B0E12;aspect-ratio:3/2;overflow:hidden}
+/* height:auto, aldrig height:100%. Utan raden behaller bilden hojden ur sitt
+   height-attribut medan bredden krymper, och verket star utdraget: uppmatt
+   409x2057 i en ruta pa 409x273. Samma skal som pa startsidan. */
+.work .pic img{width:100%;height:auto}
+.work .sid{margin-top:14px;font-size:var(--step-lead);line-height:1;letter-spacing:-0.04em}
+.work .sid a{text-decoration:none}
+.work .sid a:hover{color:var(--accent)}
+.work .meta{font-size:var(--step-micro);color:var(--dim);margin-top:6px}
+
+footer{padding:clamp(40px,5vw,80px) var(--m);background:var(--surface)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:baseline}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .repo{font-size:var(--step-micro);color:var(--dim)}
+footer .repo a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer .repo a:hover{color:var(--ink)}
+footer .fine{font-size:var(--step-micro);color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="topbar-wrap">
+  <div class="topbar">
+    <a class="tile t-logo" href="/" aria-label="600 STATES, home">600</a>
+    <nav class="tile t-nav" aria-label="Main">
+      <a href="/states.html" aria-current="page">States</a>
+      <a href="/#about">About</a>
+      <a href="/#method">Method</a>
+      <a href="/#field">The field</a>
+      <a href="/#first">Day one</a>
+      <a href="/labs.html">Labs</a>
+    </nav>
+    <a class="tile t-act" href="mailto:archive@600states.com?subject=600%20STATES">Write to the archive</a>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap">
+    <h1>STATES</h1>
+    <p class="sub">Every published work in the canonical series, newest first.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <!-- EN POST, OCH BYGGET UPPREPAR DEN. Posten star har for att den ska ga
+         att granska dar sidan skrivs; bygget fyller dess varden ur arkivet och
+         raknar sedan posterna pa den byggda sidan mot listan de kom ur. -->
+    <ul class="works">
+      <li class="work" data-mall>
+        <a class="pic" href="/{v-sida}"><img src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057" loading="lazy"></a>
+        <p class="sid"><a href="/{v-sida}">{v-id}</a></p>
+        <p class="meta">Observed day: {v-dag}, UTC</p>
+        <p class="meta">{v-serie} &middot; State {v-index}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">&larr; 600 STATES</a></p>
+    <p class="repo">Source: <a href="https://github.com/600states/600-states">github.com/600states/600-states</a></p>
+    <p class="fine">The artwork is the Proof of State. The manifest is the Proof of Work.</p>
+  </div>
+</footer>
+
+</body>
+</html>

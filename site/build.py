@@ -12,7 +12,7 @@ Malmappen blir exakt det som ska ligga i public_html. Ingenting annat.
 """
 import html as html_mod
 import io, json, os, re, shutil, subprocess, sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -112,11 +112,15 @@ def render_for(state_dir: Path, day: str) -> Path:
 def _block(html: str, namn: str):
     """Ett element markt data-when-<namn>, med sin indragning.
 
-    Fyra taggar racker, och de ar de fyra sidan faktiskt bar ett
-    pastaende i: ett stycke, ett block, en mening inne i ett stycke och
-    en punkt i en lista. Ett anspraak som star mitt i en mening ska inte
-    behova en egen rubrik for att ga att valja bort."""
-    return re.search(r"[ \t]*<(p|div|span|li)\b[^>]*\bdata-when-%s\b[^>]*>.*?</\1>\n?"
+    Fem taggar racker, och de ar de fem sidan faktiskt bar ett pastaende
+    i: ett stycke, ett block, en mening inne i ett stycke, en punkt i en
+    lista och en lank till ett verk. Ett anspraak som star mitt i en
+    mening ska inte behova en egen rubrik for att ga att valja bort.
+
+    Lanken kom till med hjaltens andra ruta: det verket ar ett pastaende
+    om att serien har mer an ett verk, och den dagen det ar seriens enda
+    ar rutan samma dubblering som sidan annars faller pa."""
+    return re.search(r"[ \t]*<(p|div|span|li|a)\b[^>]*\bdata-when-%s\b[^>]*>.*?</\1>\n?"
                      % namn, html, re.S)
 
 
@@ -167,6 +171,34 @@ def fyll(html: str, sida: str, namn: str, varde) -> str:
     if n != 1:
         raise SystemExit("hittar ingen plats for %s i %s" % (namn, sida))
     return html
+
+
+def fyll_mall(text: str, sida: str, varden: dict) -> str:
+    """Fyll {v-namn} i kallfilens text med arkivets varden.
+
+    SAMMA ARENDE SOM fyll(): meningen star i kallfilen och bygget satter
+    bara vardena. Spannet racker inte overallt - en adress, en bildfil och
+    en alternativtext ar attribut, inte text, och ett span gar inte att
+    stoppa in i ett attribut. Prefixet v- gor platshallaren omojlig att
+    forvaxla med en klammerparentes i sidans CSS eller skript, sa grinden
+    nedan kan leta efter kvarglomda platshallare utan falska traffar.
+
+    Saknas en platshallare stannar bygget: ett varde utan plats ar ett
+    varde sidan inte langre visar, och det ska inte ga att tappa tyst.
+    """
+    for namn, varde in varden.items():
+        bit = "{v-%s}" % namn
+        if bit not in text:
+            raise SystemExit("hittar ingen plats for %s i %s" % (bit, sida))
+        text = text.replace(bit, html_mod.escape(str(varde), quote=True))
+    return text
+
+
+def gate_inga_platshallare(html: str, sida: str) -> None:
+    """Ingen {v-namn} far ligga kvar. En platshallare ute ar ett tomt tal."""
+    kvar = sorted(set(re.findall(r"\{v-[a-z-]+\}", html)))
+    if kvar:
+        raise SystemExit("%s bar kvar ofyllda platshallare: %s" % (sida, kvar))
 
 
 def luckans_logg(dygn: str) -> str:
@@ -246,6 +278,70 @@ def dygnet_finns(data_root: Path, day: str, nyckel: str, dygn: str) -> bool:
             and (st / ("site_%s.json" % nyckel)).exists())
 
 
+# SERIENS DYGN I ARKIVET. Kalibreringsdygnen heter STATE_001 och faller
+# utanfor med avsikt: de ar inte seriedygn och bar inga verk.
+SERIEDYGN = re.compile(r"^STATE_(\d{4})_(\d{3})$")
+
+
+def dygn_ur_nyckel(nyckel: str) -> str:
+    """2026_335 -> 20261201. Motsatsen till sp.state_key(), och provad mot den."""
+    ar, ordningstal = nyckel.split("_")
+    day = (date(int(ar), 1, 1) + timedelta(days=int(ordningstal) - 1)).strftime("%Y%m%d")
+    if sp.state_key(day) != nyckel:
+        raise SystemExit("nyckeln %s och dygnet %s gar isar - ordningstalet "
+                         "raknas olika pa tva stallen" % (nyckel, day))
+    return day
+
+
+def verkets_sida(nyckel: str) -> str:
+    """2026_335 -> state-2026-335.html. Adressen verket redan ligger pa."""
+    return "state-%s.html" % nyckel.replace("_", "-")
+
+
+def publicerade_dygn(data_root: Path) -> list:
+    """Dygnsnycklar vars verk ar publicerade, i stigande ordning.
+
+    FYRA KRAV, OCH ALLA FYRA:
+
+      pre-manifestet            dygnet har kort
+      fargmanifestet            fargen ar raknad
+      sha256 pa emotions-       dygnet ar fryst, och hashen ar den som
+      manifestet                stampeln och signaturen intygar
+      TIMESTAMP.json vars       verket ligger i minst en kalender. Ett dygn
+      forankring.kalendrar      som pa sin hojd ar stamplat ar inte
+      ar en lista med minst     publicerat: stampeln ar ett lofte om
+      ett element               forankring, forankringen ar beviset.
+
+    Faller nagot av de fyra ar dygnet inte publicerat. Det finns ingen flagga
+    som slar av kravet och ingen annan vag fram: den har listan ar det enda
+    stalle sidan far veta av vilka verk som finns.
+
+    VERSIONEN GLOBBAS, som i dygnet_finns() och manifest_for(). sp.color_manifest()
+    star hardkodad pa v3.4 och svarar nej for 2026_315, som ar v3.3 rakt igenom -
+    och da hade ett dygn fallit pa en stavning i ett filnamn i stallet for pa sin
+    forankring. Kravet galler bevisen, inte versionsnumret de bar.
+    """
+    ut = []
+    for st in sorted((data_root / "08_V3_STATES").iterdir()):
+        if not SERIEDYGN.match(st.name):
+            continue
+        nyckel = st.name[len("STATE_"):]
+        krav = ("600_STATES_%s_PRE_EMOTION_MANIFEST_v*.csv",
+                "600_STATES_%s_EMOTION_COLOR_MANIFEST_v*_CONSENSUS.csv",
+                "600_STATES_%s_EMOTION_MANIFEST_v*_CONSENSUS.csv.sha256")
+        if not all(sorted(st.glob(m % nyckel)) for m in krav):
+            continue
+        post = sp.timestamp_record(data_root, dygn_ur_nyckel(nyckel))
+        if not post.exists():
+            continue
+        kal = (json.loads(io.open(post, encoding="utf-8").read())
+               .get("forankring") or {}).get("kalendrar")
+        if not isinstance(kal, list) or not kal:
+            continue
+        ut.append(nyckel)
+    return ut
+
+
 def dygnets_falt(data_root: Path, day: str, nyckel: str, dygn: str, distinkta: int) -> dict:
     """Sidans tal och tillstand, ur arkivets egna filer. Inget skrivs for hand.
 
@@ -317,6 +413,63 @@ def dygnets_falt(data_root: Path, day: str, nyckel: str, dygn: str, distinkta: i
                                 % (k["block_height"], k["merkle_root"]) for k in kal),
         "signatur": html_mod.escape(signatur),
     }
+
+
+def verkets_falt(data_root: Path, nyckel: str) -> dict:
+    """dygnets_falt() for en nyckel. Dygnet och ordningstalet raknas ur nyckeln
+    i stallet for att skrivas en gang till."""
+    day = dygn_ur_nyckel(nyckel)
+    dygn = "%03d" % sp.ordinal(day)
+    return dygnets_falt(data_root, day, nyckel, dygn,
+                        distinkta_farger(data_root, dygn, "STATE_" + nyckel))
+
+
+def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
+    """En post per publicerat verk, nyast forst, ur sidans egen mall.
+
+    MALLEN STAR I KALLFILEN. Bygget upprepar den och fyller dess varden; det
+    skriver ingen markup och ingen mening sjalvt, av samma skal som valj():
+    det som bara finns i bygget gar inte att granska dar sidan skrivs.
+
+    GRINDEN RAKNAR POSTERNA pa den byggda sidan mot listan de kom ur. Ett verk
+    som tappats i ett reguljart uttryck ar ett verk som inte finns for den som
+    laser sidan, och serien ar da kortare pa sajten an i arkivet.
+    """
+    # MALLEN HITTAS PA data-mall, POSTERNA RAKNAS PA class="work". Tva olika
+    # markeringar med avsikt: kande grinden igen posterna pa samma strang som
+    # mallen hittades med kunde den aldrig rakna fel, och en grind som inte kan
+    # stoppa ett bygge ar ett onskemal.
+    m = re.search(r"[ \t]*<li\b[^>]*\bdata-mall\b[^>]*>.*?</li>\n", html, re.S)
+    if not m:
+        raise SystemExit("hittar ingen postmall i " + sida)
+    mall = m.group(0).replace(" data-mall", "")
+    poster = []
+    for nyckel in reversed(nycklar):
+        # shortcut: kallfilen provas, inte den byggda sidan. Ett publicerat
+        # dygn vars kallfil finns men vars sida inte byggdes (den kraver
+        # dessutom site_<nyckel>.json) skulle fortfarande lankas. Uppgradera
+        # nar sidorna byggs ur en lista i stallet for ur en konstant per dygn.
+        if not (HERE / verkets_sida(nyckel)).exists():
+            raise SystemExit("det publicerade verket %s har ingen sida %s - "
+                             "listan skulle lanka till en 404"
+                             % (nyckel, verkets_sida(nyckel)))
+        f = verkets_falt(data_root, nyckel)
+        poster.append(fyll_mall(mall, sida, {
+            "sida": verkets_sida(nyckel),
+            "bild": "img/state_%s.png" % nyckel,
+            "id": f["state_id"],
+            "dag": f["observerat"],
+            "serie": f["series"],
+            "index": f["index"],
+        }))
+    html = html[:m.start()] + "".join(poster) + html[m.end():]
+    n = html.count('<li class="work"')
+    if n != len(nycklar):
+        raise SystemExit("%s bar %d poster men %d verk ar publicerade"
+                         % (sida, n, len(nycklar)))
+    print("  %-14s %d post%s, nyast forst: %s"
+          % ("states:", n, "" if n == 1 else "er", ", ".join(reversed(nycklar))))
+    return html
 
 
 def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
@@ -622,10 +775,20 @@ def main(argv):
         print("  %-14s %s finns inte i arkivet an - %s byggs inte, och"
               " startsidans lank till den tas bort i samma bygge"
               % ("NOTERA:", sp.state_id(DAG_335), SIDA_335))
+    # VILKA VERK SOM FINNS, en gang och pa ett stalle. Hjalten och states.html
+    # laser samma lista: tva rakningar av samma serie vore FYND 004 i verksform.
+    publicerade = publicerade_dygn(data_root)
+    if not publicerade:
+        raise SystemExit("inga publicerade verk i arkivet - hjalten och "
+                         "states.html har ingenting att visa")
+    senaste = publicerade[-1]
+    print("  %-14s %d verk, senast %s" % ("publicerade:", len(publicerade),
+                                          sp.state_id(dygn_ur_nyckel(senaste))))
+
     # Varje sida stamplas, och en sida utan stampel faller bygget: en sida som
     # inte gar att binda till en version ar inte sparbar, och det ar hela
     # skalet till att stampeln finns.
-    for sida in ["index.html", "labs.html", SIDA_315] + ([SIDA_335] if bygg_335 else []):
+    for sida in ["index.html", "states.html", "labs.html", SIDA_315] + ([SIDA_335] if bygg_335 else []):
         html = io.open(HERE / sida, encoding="utf-8").read()
         html, n = re.subn(r'(<meta name="build" content=")[^"]*(">)', r"\g<1>" + stamp + r"\g<2>", html, count=1)
         if n != 1:
@@ -674,6 +837,29 @@ def main(argv):
                 print("  %-14s lank till %s" % ("startsidan:", falt_335["state_id"]))
             else:
                 print("  %-14s ingen lank till det senaste dygnet" % "startsidan:")
+            # HJALTEN BAR VERKEN. Forsta rutan ar seriens senaste publicerade
+            # verk och rullar av sig sjalv nar nasta dygn forankras; andra
+            # rutan ar seriens forsta verk och star still. Ar de samma dygn tas
+            # den andra bort - tva rutor med samma verk ar en dubblering, inte
+            # en serie - och bildtextens mening om det forsta verket star kvar
+            # bara sa lange den ar sann.
+            fh = verkets_falt(data_root, senaste)
+            html = fyll_mall(html, sida, {
+                "sida": verkets_sida(senaste),
+                "bild": "img/state_%s.png" % senaste,
+                "id": fh["state_id"],
+                "dag": fh["observerat"],
+            })
+            html = fyll(html, sida, "hjalte-id", fh["state_id"])
+            html = fyll(html, sida, "hjalte-dag", fh["observerat"])
+            ensam = senaste == NYCKEL_335
+            html = valj(html, sida, None if ensam else "tva-verk", ("tva-verk",))
+            html = valj(html, sida, "forsta" if ensam else None, ("forsta",))
+            print("  %-14s %s, %s" % ("hjalten:", fh["state_id"],
+                                      "ensam i serien - andra rutan utelamnad" if ensam
+                                      else "seriens forsta star kvar som andra ruta"))
+        if sida == "states.html":
+            html = bygg_states(data_root, html, sida, publicerade)
         if sida == SIDA_315:
             r = reproducerar(data_root, NYCKEL_315, DYGN_315)
             html, k = re.subn(r"(<span data-repro-2026-%s>)[^<]*(</span>)" % DYGN_315,
@@ -727,6 +913,7 @@ def main(argv):
                   % ("farger:", d, LABS_DAY))
             kap = gate_hjaltens_rakning(html)
             print("  %-14s %d kapitel, hjaltens rakning stammer" % ("grind:", kap))
+        gate_inga_platshallare(html, sida)
         # newline="\n": utan den oversatter Python \n till CRLF pa Windows, och
         # med core.autocrlf=true i arbetstradet blev den utrullade filens bytes
         # beroende av vilken maskin som byggde. Servern ar Unix och det som
@@ -768,6 +955,18 @@ def main(argv):
     if bygg_335:
         src = render_for(data_root / "08_V3_STATES" / ("STATE_" + NYCKEL_335), DYGN_335)
         dst = out / "img" / ("state_%s.png" % NYCKEL_335)
+        shutil.copyfile(src, dst)
+        print("  img/%s  %7d bytes" % (dst.name, dst.stat().st_size))
+
+    # VERKEN I HJALTEN OCH PA states.html. 335 ligger redan i mappen nar dess
+    # sida byggdes; ovriga publicerade dygn far sin rendering har, sa ingen
+    # post och ingen hjalteruta pekar pa en bild som inte laddades upp.
+    for nyckel in publicerade:
+        if bygg_335 and nyckel == NYCKEL_335:
+            continue
+        dst = out / "img" / ("state_%s.png" % nyckel)
+        src = render_for(data_root / "08_V3_STATES" / ("STATE_" + nyckel),
+                         "%03d" % sp.ordinal(dygn_ur_nyckel(nyckel)))
         shutil.copyfile(src, dst)
         print("  img/%s  %7d bytes" % (dst.name, dst.stat().st_size))
 

@@ -168,6 +168,10 @@ section[id]{scroll-margin-top:76px}
 .t-pic{aspect-ratio:3/2}
 .t-pic img{width:100%;height:auto}
 .t-split{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr}
+/* ETT VERK I HJALTEN. Rutnatet ar tva spalter och tva rader; ar serien an sa
+   lang ett enda verk tas den andra rutan bort och sparet nere till hoger blir
+   en lucka. Da tar delen under verket hela raden i stallet. */
+.grid2:not(:has(.second)) .t-split{grid-column:1 / -1}
 .t-say{background:var(--surface);padding:24px;font-size:clamp(1.05rem,1.4vw,1.5rem);line-height:1.25;letter-spacing:-0.02em}
 .t-count{background:var(--accent);color:var(--accent-ink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .t-count .n{font-size:clamp(3rem,7vw,7rem);font-weight:500;letter-spacing:-0.06em;line-height:0.85}
@@ -371,6 +375,7 @@ h2{font-size:var(--step-head)}
   <div class="topbar">
     <a class="tile t-logo lift" href="/" aria-label="600 STATES, home">600</a>
     <nav class="tile t-nav lift" aria-label="Main">
+      <a href="/states.html">States</a>
       <a href="#about">About</a>
       <a href="#method">Method</a>
       <a href="#field">The field</a>
@@ -387,12 +392,12 @@ h2{font-size:var(--step-head)}
       <h1>600<br>STATES</h1>
       <p class="t-sub">A daily data artwork. One UTC day, 600 news observations, one irreversible field of colour.</p>
     </div>
-    <div class="tile t-pic shutter" id="shutter">
-      <img fetchpriority="high" src="img/state_002.png" alt="A calibration work from the pilot series, not a State: 600 solid colour squares in a 30 by 20 grid." width="3087" height="2057">
-    </div>
-    <div class="tile t-pic second lift">
-      <img src="img/state_003.png" alt="A second calibration work from the pilot series, not a State: 600 colours from another observed day." width="3087" height="2057" loading="lazy">
-    </div>
+    <a class="tile t-pic shutter" id="shutter" href="/{v-sida}">
+      <img fetchpriority="high" src="{v-bild}" alt="STATE {v-id}: 600 solid colour squares in a 30 by 20 grid, one for each observation of {v-dag} UTC." width="3087" height="2057">
+    </a>
+    <a class="tile t-pic second lift" data-when-tva-verk href="/state-2026-335.html">
+      <img src="img/state_2026_335.png" alt="The first work of the canonical series: 600 solid colour squares in a 30 by 20 grid." width="3087" height="2057" loading="lazy">
+    </a>
     <div class="t-split lift">
       <p class="tile t-say lift">Once the day&rsquo;s manifest is frozen, the image that follows from it is fixed. Nothing is composed, and nothing is adjusted.</p>
       <div class="tile t-count lift">
@@ -404,7 +409,7 @@ h2{font-size:var(--step-head)}
       </div>
     </div>
   </div>
-  <p class="board-cap">Calibration works from the pilot series, not States. The canonical series begins 1 December 2026.</p>
+  <p class="board-cap">STATE <span data-hjalte-id>&mdash;</span>, observed <span data-hjalte-dag>&mdash;</span> UTC. <span data-when-forsta>The first work of the canonical series.</span></p>
 </header>
 
 <section class="intro" id="about">
