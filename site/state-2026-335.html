@@ -89,6 +89,14 @@ section{border-top:1px solid #231f27}
    utanfor kanten. Uppmatt fore: scrollWidth 574, elva element utanfor. */
 .fig{margin-top:1.5em;font-size:var(--step-small);color:var(--dim);overflow-wrap:anywhere}
 .fig b{color:var(--ink)}
+/* Bokuppslagen: sidor ur en PDF. Rutsidorna ar vita mot en mork sida och
+   titelsidan ar sjalv mork, sa alla bladen far en ram som visar kanten.
+   De ligger i en kolumn: tva sidor bredvid varandra blir 360 px breda var
+   och da gar rutsidans datafalt inte att lasa. */
+.blad{margin-top:1.6em}
+.blad img{width:100%;height:auto;border:1px solid rgba(255,255,255,0.14)}
+.blad p{margin-top:0.6em;font-size:var(--step-micro);line-height:1.45;color:var(--dim)}
+.blad b{color:var(--ink);font-weight:500}
 /* Hashen och merkle-rotterna ar 64 tecken som ska ga att jamfora tecken
    for tecken mot en blockutforskare. Proportionell text gor det till en
    olasbar strang; monospace och radbrytning var som helst ar vad de ar.
@@ -265,6 +273,44 @@ footer p + p{margin-top:10px}
           <dt>Observation</dt><dd>&mdash;</dd>
         </dl>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap block">
+    <h2>The book</h2>
+    <div class="body">
+      <p>The book. Every State has one. It is generated from the same frozen manifest the image is rendered from, by a program that cannot say anything the manifest does not &mdash; 611 pages for this day, one page per tile. These are its pages. It is not printed yet.</p>
+
+      <div class="blad">
+        <img src="img/book_2026_335_p001.png" alt="Page 1 of the book: the title page, reading 600 STATES, 2026/335, 1 December 2026." width="1191" height="851" loading="lazy">
+        <p><b>Page 1.</b> The title page.</p>
+      </div>
+
+      <div class="blad">
+        <img src="img/book_2026_335_p004.png" alt="Page 4 of the book: How to read a page, explaining the number, the colour, the grid position and the fields." width="1191" height="851" loading="lazy">
+        <p><b>Page 4.</b> How to read a page, so that a tile page can be read without a caption.</p>
+      </div>
+
+      <!-- BILDTEXTEN NAMNGER VALET, samma skal som pa 2026/315: ett val anges
+           och doljs aldrig. Skillnaden ar vad valet bestar i. Dar valdes
+           sidan, har foljer den av en regel - forsta rutan av sexhundra - och
+           en regel gar att kontrollera av vem som helst utan att fraga oss.
+           Darfor sager bildtexten vilken regeln ar, inte bara att ett val
+           gjorts. -->
+      <div class="blad">
+        <img src="img/book_2026_335_p006.png" alt="Page 6 of the book: tile 1, its colour, its position in the grid, the data fields, the source URL and a QR code." width="1191" height="851" loading="lazy">
+        <p><b>Page 6, tile 1 of 600.</b> The page shown is the first tile of six hundred &mdash; chosen by a rule anyone can check, not by us. The other 599 tile pages have the same form. <b>The QR code still points at the publisher&rsquo;s article</b> and is changed before the first printed book &mdash; the code above is the one the page carries today.</p>
+      </div>
+
+      <div class="blad">
+        <img src="img/book_2026_335_p606.png" alt="Page 606 of the book: the colour index, listing every tile number and its hex value." width="1191" height="851" loading="lazy">
+        <p><b>Page 606.</b> The colour index. Every tile and the colour its reading became &mdash; the part that makes it plain the book is generated and not written.</p>
+      </div>
+
+      <p class="fig"><b>The book is not printed.</b> These are screen renderings of a PDF. Paper, binding and dimensions are decided, not carried out.</p>
+      <p class="fig"><b>Nothing here can be bought.</b></p>
     </div>
   </div>
 </section>
