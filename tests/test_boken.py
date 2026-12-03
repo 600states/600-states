@@ -332,3 +332,103 @@ def test_omslaget_ar_regular_inte_extralight(boken):
     assert titel, "ingen 40-punktstext pa titelsidan"
     namn = {ch["fontname"].split("+")[-1] for ch in titel}
     assert namn == {"DejaVuSans"}, f"titeln ar satt i {namn}, ska vara regular"
+
+
+# ======================================================================
+# QR-ADRESSEN - en tryckt kod gar inte att ratta efter tryckning
+# ======================================================================
+
+BOKEN = Path(__file__).resolve().parent.parent / "tools" / "bygg_bok.py"
+
+
+def _bok():
+    """Modulen, eller ett overhoppat prov. reportlab ligger i
+    deploy/requirements-bok.txt och inte i kedjans miljo, sa de har proven
+    faller ut forst dar boken faktiskt byggs."""
+    return pytest.importorskip("bygg_bok", reason="bokens miljo saknas har")
+
+
+def test_qr_adressen_harleds_ur_verket_och_rutan():
+    """QR-koden pekade till 2026-12-03 pa utgivarens artikel. Nu pekar den
+    pa rutan i arkivet: /state-2026-335.html#t480.
+
+    ADRESSEN HARLEDS, den lases inte ur manifestet. Manifestets URL-kolumn
+    bar utgivarens artikel och hor hemma i texten bredvid koden - boken ska
+    saga varifran observationen kommer, och koden ska ta lasaren till rutan.
+    Tva olika saker, och bada behovs.
+    """
+    b = _bok()
+    assert b.ruta_url("2026/335", 480) == \
+        "https://600states.com/state-2026-335.html#t480"
+    assert b.ruta_url("2026/335", 1) == \
+        "https://600states.com/state-2026-335.html#t1"
+    assert b.ruta_url("2026/335", 600) == \
+        "https://600states.com/state-2026-335.html#t600"
+    assert b.ruta_url("2027/001", 1) == \
+        "https://600states.com/state-2027-001.html#t1"
+
+
+def test_qr_grinden_kan_falla():
+    """En grind som bara setts slappa igenom ar en grind ingen sett.
+
+    Och den har maste falla fore tryckningen: en QR-kod pa papper som
+    kodar fel adress gar inte att ratta efterat. Sex former, alla
+    avvisade, och ETT felsatt - SystemExit - sa att ett tile_index som
+    inte ar ett tal stannar bygget pa samma satt som ett utanfor 1..600.
+    """
+    b = _bok()
+    for state_id, ruta in (("2026/335", 0),        # under intervallet
+                           ("2026/335", 601),      # over
+                           ("2026/335", 1000),
+                           ("2026/335", "abc"),    # inte ett tal
+                           ("226/335", 1),         # tresiffrigt ar
+                           ("2026/35", 1),         # tvasiffrigt dygn
+                           ("2026-335", 1)):       # utan snedstreck
+        with pytest.raises(SystemExit):
+            b.ruta_url(state_id, ruta)
+
+
+def test_domanen_star_pa_ett_stalle():
+    """En tryckt QR ar ett lofte om evig drift. Domanen ar det enda i
+    adressen som inte far andras, och ett varde som skrivs pa tva stallen
+    blir forr eller senare tva varden."""
+    import ast
+    trad = ast.parse(BOKEN.read_text(encoding="utf-8"))
+
+    # DOCSTRINGS RAKNAS INTE. En docstring som visar adressen som exempel ar
+    # dokumentation, och bildtexten "this tile at 600states.com" ar publik
+    # text som rakar bara domannamnet. Varken den ena eller den andra bygger
+    # en adress. Det provet letar efter ar VARDET - en strangliteral som bar
+    # protokollet och domanen - och det far finnas pa exakt ett stalle.
+    doc = set()
+    for nod in ast.walk(trad):
+        if isinstance(nod, (ast.Module, ast.FunctionDef, ast.ClassDef)):
+            d = ast.get_docstring(nod, clean=False)
+            if d is not None:
+                doc.add(id(nod.body[0].value))
+
+    varden = [n for n in ast.walk(trad)
+              if isinstance(n, ast.Constant) and isinstance(n.value, str)
+              and "https://600states.com" in n.value and id(n) not in doc]
+
+    assert len(varden) == 1, (
+        "adressens doman star som varde pa %d stallen i bygg_bok.py, rad %s "
+        "- ett varde som skrivs pa tva stallen blir forr eller senare tva "
+        "varden" % (len(varden), [n.lineno for n in varden]))
+    assert varden[0].value == "https://600states.com", (
+        "domanen star inte ensam utan som en del av %r - da gar den inte att "
+        "byta pa ett stalle" % varden[0].value)
+
+
+def test_utgivarens_url_star_kvar_i_texten():
+    """Koden slutade peka pa kallan 2026-12-03. Texten bredvid den gor det
+    fortfarande, och ska gora det: boken maste saga varifran observationen
+    kommer aven nar koden tar lasaren nagon annanstans."""
+    txt = BOKEN.read_text(encoding="utf-8")
+    rader = [r for r in txt.split("\n")
+             if "representative_url" in r and not r.lstrip().startswith("#")]
+    assert len(rader) == 1, (
+        "manifestets URL-kolumn lases pa %d stallen, vantade ett - texten "
+        "bredvid koden: %s" % (len(rader), " | ".join(r.strip()[:60] for r in rader)))
+    assert "qr_bild" not in rader[0], (
+        "QR-koden kodar fortfarande utgivarens adress: " + rader[0].strip())
