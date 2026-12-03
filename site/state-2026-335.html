@@ -80,12 +80,21 @@ section{border-top:1px solid #231f27}
 .block .body{max-width:68ch;color:var(--muted)}
 .block .body b{color:var(--ink);font-weight:500}
 .lnk{color:var(--accent);text-underline-offset:3px}
-.fig{margin-top:1.5em;font-size:var(--step-small);color:var(--dim)}
+/* overflow-wrap:anywhere OCH INTE break-word. Bada bryter en lang strang som
+   annars skulle svamma over, men bara anywhere raknar ner elementets
+   min-content - och det ar min-content som satter bredden har. Textspalten
+   ar ett rutnatsspar, och ett auto-spar blir sa brett som sitt bredaste
+   innehall kraver: en merkle-rot pa 64 tecken utan brytregel gjorde sparet
+   558 px i ett fonster pa 390. Syskonen arvde bredden, sa aven rubriken stod
+   utanfor kanten. Uppmatt fore: scrollWidth 574, elva element utanfor. */
+.fig{margin-top:1.5em;font-size:var(--step-small);color:var(--dim);overflow-wrap:anywhere}
 .fig b{color:var(--ink)}
 /* Hashen och merkle-rotterna ar 64 tecken som ska ga att jamfora tecken
    for tecken mot en blockutforskare. Proportionell text gor det till en
-   olasbar strang; monospace och radbrytning var som helst ar vad de ar. */
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;letter-spacing:0;word-break:break-all}
+   olasbar strang; monospace och radbrytning var som helst ar vad de ar.
+   word-break bryter raden, overflow-wrap:anywhere raknar dessutom ner
+   min-content - det forsta syns, det andra satter spalten. */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;letter-spacing:0;word-break:break-all;overflow-wrap:anywhere}
 
 /* Verket. Platt, i sin egen geometri, pa samma yta som startsidans falt - och
    lasrutan ar startsidans, hamtad ur field.js och inte kopierad hit. */

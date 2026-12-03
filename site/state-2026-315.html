@@ -80,7 +80,12 @@ section{border-top:1px solid #231f27}
 .block .body{max-width:68ch;color:var(--muted)}
 .block .body b{color:var(--ink);font-weight:500}
 .lnk{color:var(--accent);text-underline-offset:3px}
-.fig{margin-top:1.5em;font-size:var(--step-small);color:var(--dim)}
+/* overflow-wrap:anywhere OCH INTE break-word. Bara anywhere raknar ner
+   elementets min-content, och textspalten ar ett rutnatsspar som blir sa
+   brett som sitt bredaste innehall kraver. Dygnet har i dag ingen hash i
+   sin bildtext, sa sidan svammar inte over - regeln star har for att
+   lydelsen kan bli en annan, inte for att laga nagot som gor det i dag. */
+.fig{margin-top:1.5em;font-size:var(--step-small);color:var(--dim);overflow-wrap:anywhere}
 /* Bokuppslagen: sidor ur en PDF. Rutsidorna ar vita mot en mork sida och
    titelsidan ar sjalv mork, sa alla bladen far en ram som visar kanten.
    De ligger i en kolumn: tva sidor bredvid varandra blir 360 px breda var
