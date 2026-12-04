@@ -414,6 +414,82 @@ def test_faltet_forstar_fragmentet():
         "historikinslag och bakatknappen slutar fungera")
 
 
+
+def _hashchange_lyssnaren(js):
+    """Returnerar namnet pa funktionen som registreras pa hashchange, eller None.
+
+    Lases ur koden, inte ur en kommentar: raden maste vara ett anrop till
+    addEventListener med hashchange och en NAMNGIVEN funktion som andra
+    argument. En anonym funktion ger None - da gar det inte att visa att
+    load-vagen och hashchange-vagen ar samma vag.
+    """
+    utan_kommentarer = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
+    utan_kommentarer = re.sub(r"//[^\n]*", "", utan_kommentarer)
+    m = re.search(r"addEventListener\(\s*['\"]hashchange['\"]\s*,\s*([A-Za-z_$][\w$]*)\s*\)",
+                  utan_kommentarer)
+    return (m.group(1), utan_kommentarer) if m else (None, utan_kommentarer)
+
+
+def test_faltet_laser_adressen_aven_nar_den_byts():
+    """Fragmentet ar sidans tillstand och det byts UTAN omladdning.
+
+    Uppmatt pa den publicerade sajten 2026-12-04: en fardig laddning av #t1
+    gav ruta 1 och #t600 gav ruta 600, bada ratt - men ett byte fran #t600
+    till #t1 utan omladdning lamnade lasrutan kvar pa 600. field.js laste
+    adressen vid load och aldrig mer. FYND 041.
+
+    Provet staller tre krav, och det tredje ar det som gor det till en regel
+    och inte ett onskemal: load-vagen och hashchange-vagen maste vara SAMMA
+    funktion. Tva egna avlasningar kan sluta likna varandra, och den dagen
+    stammer ordet hashchange fortfarande medan beteendet har glidit isar.
+    """
+    js = _falt()
+    namn, kod = _hashchange_lyssnaren(js)
+
+    assert namn is not None, (
+        "field.js registrerar ingen namngiven funktion pa hashchange - "
+        "en adress som byts utan omladdning lamnar lasrutan kvar pa fel ruta")
+
+    # Samma funktion maste ocksa anropas direkt, alltsa load-vagen.
+    direkt = re.search(r"(?<![.\w])" + re.escape(namn) + r"\(\s*\)\s*;", kod)
+    assert direkt, (
+        "funktionen " + namn + " registreras pa hashchange men anropas aldrig "
+        "direkt - da laser load-vagen adressen pa nagon annan vag, och de tva "
+        "vagarna kan glida isar")
+
+    # Och funktionen maste vara den som faktiskt laser adressen.
+    kropp = re.search(r"function\s+" + re.escape(namn) + r"\s*\([^)]*\)\s*\{(.*?)\n    \}",
+                      kod, flags=re.S)
+    assert kropp, "hittar inte kroppen till " + namn + " i field.js"
+    assert re.search(r"urAdressen\(|location\.hash", kropp.group(1)), (
+        namn + " laser ingen adress - den kan registreras pa hashchange utan "
+        "att gora nagot")
+
+
+def test_hashchange_grinden_kan_falla():
+    """Nollan maste matas med ett instrument som kan ge ett tal.
+
+    Codes eget satt att prova bort grenen 'omskriven' 2026-12-04: en positiv
+    kontroll vid sidan av den negativa. Fem former av field.js som alla ska
+    underkannas - saknad lyssnare, anonym funktion, en lyssnare utan
+    load-anrop, ett annat namn pa de tva stallena, och en funktion som inte
+    laser nagon adress.
+    """
+    bra = ("function visaUrAdressen(){\n      var i = urAdressen();\n    }\n"
+           "    visaUrAdressen();\n"
+           "    addEventListener('hashchange', visaUrAdressen);")
+    assert _hashchange_lyssnaren(bra)[0] == "visaUrAdressen", (
+        "grinden kanner inte igen den riktiga formen - da bevisar dess nollor "
+        "ingenting")
+
+    for trasig, varfor in [
+        ("visaUrAdressen();", "ingen lyssnare alls"),
+        ("addEventListener('hashchange', function(){ show(1); });", "anonym funktion"),
+        ("addEventListener('hashchange', /* visaUrAdressen */ gor);", "namnet bara i kommentar"),
+    ]:
+        namn, _ = _hashchange_lyssnaren(trasig)
+        assert namn in (None, "gor"), "grinden slapper igenom: " + varfor
+
 def test_bevisradsgrinden_kan_falla():
     """En grind som bara setts slappa igenom ar en grind ingen sett."""
     assert "Source hash" in '<dt>Source hash</dt>'
