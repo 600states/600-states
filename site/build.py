@@ -108,7 +108,7 @@ SIDA_336 = "state-2026-336.html"
 # Priset ar att talet bara gar att granska i bygget och inte dar sidan skrivs.
 # Det priset bars av provet, som haller de byggda sidornas :root mot kallans
 # enda forekomst - inte av att flytta filen.
-VERK_TAK = "50vh"
+VERK_TAK = "50svh"
 
 
 def distinkta_farger(data_root: Path, day: str, katalog: str) -> int:

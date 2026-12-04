@@ -97,10 +97,10 @@ header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02
    fonsterkanten. Nu ar hojden det bundna och bredden foljer formen.
    TRE TAK, och det minsta vinner:
      --verk-tak              halva fonstret, regeln sjalv
-     100vh - --chrome        det som faktiskt ar kvar under allt ovanfor
+     100svh - --chrome        det som faktiskt ar kvar under allt ovanfor
      62vw / 1.5             ett bredtak, sa verket inte tranger undan fakta
                              pa en bred och lag skarm */
-.works[data-n="1"] .art,.works[data-n="2"] .art{aspect-ratio:30/20;height:min(var(--verk-tak), calc(100vh - var(--chrome)), calc(62vw / 1.5));width:auto}
+.works[data-n="1"] .art,.works[data-n="2"] .art{aspect-ratio:30/20;height:min(var(--verk-tak), calc(100svh - var(--chrome)), calc(62vw / 1.5));width:auto}
 /* Faktaspalten far inte bli bredare an verket nar halvhojdsregeln kapar det:
    en smal bild bredvid en bred textspalt ar en skev post. */
 .works[data-n="1"] .side,.works[data-n="2"] .side{max-width:560px}
