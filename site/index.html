@@ -218,20 +218,24 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    3:2, ett fruset forhallande, sa rutan matas ur bilden. */
 .t-pic{aspect-ratio:3/2}
 .t-pic img{width:100%;height:auto}
-/* HALVHOJDSREGELN, och verket mitt i den luft den lamnar. Rutan behaller sin
+/* HALVHOJDSREGELN, och verket mot rutans overkant. Rutan behaller sin
    3:2 och sin plats i rutnatet - hela hjaltens matta geometri hanger pa det -
    men verket inuti far aldrig bli hogre an halva fonstret. Nar taket biter
-   blir rutan storre an verket, och utan centreringen hade verket suttit
-   uppklistrat i overkanten med all luft under sig.
+   blir rutan storre an verket, och luften lamnas da samlad under det.
+   CENTRERAT I HOJDLED VAR FEL, uppmatt vid 1920x894: rutan 463,45 px hog,
+   .art 447, alltsa 8,22 px luft over och 8,23 under. Atta pixlar ser ut som
+   en missad justering och inte som ett val. Overkanterna ska folja varandra
+   - verkets mot .t-name:s - och det gor de bara vid start. Sidled star kvar
+   pa center: dar ar luften 12,34 pa vardera sidan och symmetrin lasbar.
    .art ar verkets egen ruta, och den bar plattan: bildtexten hor till verket
    och ska folja det nar det krymper, inte sta kvar i rutans horn.
 
-   SPAREN AR 1fr, OCH CENTRERINGEN STAR PA place-items. Med innehallsmatta
+   SPAREN AR 1fr, och det beror inte pa justeringen. Med innehallsmatta
    spar blir rutans spar lika stort som verket, och da mater verkets
    max-height:100% sig mot sig sjalvt: uppmatt blastes kalibreringsverket upp
    till 810x540 i en ruta pa 495x330 och klipptes av .tile. Ett helt spar ar
    ett matt som inte beror pa det som star i det. */
-.t-pic{display:grid;grid-template:1fr/1fr;place-items:center}
+.t-pic{display:grid;grid-template:1fr/1fr;place-items:start center}
 /* SAMMA TRE TAK SOM states.html, men stallda pa BREDDEN. Hjaltens ruta har
    en bestamd bredd ur rutnatets kolumn, medan dess hojd kommer ur
    aspect-ratio - och mot en sadan hojd loser Chromium inte max-height:100%.
