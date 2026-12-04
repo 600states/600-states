@@ -182,7 +182,7 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    los ut w: w = (18H - 5g)/11. Da ryms hela hjalten i forsta skarmen genom
    att SPALTERNA smalnar - verket behaller sin form och ingenting skars bort.
    Uppmatt vid 1366x768: w 991 px, verket 575x383, foregaende 325x217. */
-.grid2{display:grid;gap:var(--gap);grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;min-height:0;max-width:calc(((100svh - 160px) * 18 - var(--gap) * 5) / 11);margin-inline:auto;width:100%}
+.grid2{display:grid;gap:var(--gap);grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;min-height:0;max-width:min(calc(((100svh - 160px) * 18 - var(--gap) * 5) / 11),calc((var(--verk-tak) * 18 + var(--gap) * 5) / 7));margin-inline:auto;width:100%}
 /* Spannen star i rutornas EGNA regler dar de redan finns, och bara de tva
    som saknar en egen regel far en har. Tva regler med samma valjare later
    den ena se ut som hela sanningen om rutan. */
@@ -247,7 +247,11 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    uppmatt blastes kalibreringsverket upp till 810x540 i en ruta pa 495x330
    och klipptes av .tile. Breddformen ar samma tre tak gangrade med 3/2, pa
    den axel som faktiskt ar bestamd. */
-.t-pic{width:min(100%, calc(var(--verk-tak) * 1.5), calc((100vh - var(--chrome)) * 1.5), 62vw)}
+/* HALVHOJDSREGELN STAR PA RUTNATET, INTE PA RUTAN. Stod den har smalnade
+   rutan inuti sitt spar och lamnade 24,67 px (1920x894) tomma i sparets
+   hogra ande - andra raden fyllde bredden, forsta inte, och rutnatets
+   hogerkant blev ojamn. Uppmatt pa den publicerade sajten 2026-12-04.
+   Tva tak som raknar olika ger alltid ett glapp nagonstans. */
 .t-pic .art{position:relative;display:block;aspect-ratio:30/20;width:100%;height:auto}
 .t-pic .art img{width:100%;height:auto}
 /* Den nedre rutan bar ett verk den ocksa, men den ar en fjardedel av
@@ -260,9 +264,6 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    luft i den ar inte halva fonstret - det ar en mindre bild. Undantaget star
    pa RUTAN nu, av samma skal som taket: taget ur .art skulle 62vw i stallet
    krympa rutan sjalv och lamna sidan bredvid den tom. */
-@media (max-width:860px){
-  .t-pic{width:100%}
-}
 /* ETIKETTEN STAR I RUTAN, NERE TILL VANSTER, och tacker ett horn - inte ett
    band tvars over faltet. Ett band vore en komponerad bild av verket, och
    det ar just vad projektet sager att det inte gor. Plattan ar opak nog att
