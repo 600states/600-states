@@ -218,31 +218,37 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    3:2, ett fruset forhallande, sa rutan matas ur bilden. */
 .t-pic{aspect-ratio:3/2}
 .t-pic img{width:100%;height:auto}
-/* HALVHOJDSREGELN, och verket mot rutans overkant. Rutan behaller sin
-   3:2 och sin plats i rutnatet - hela hjaltens matta geometri hanger pa det -
-   men verket inuti far aldrig bli hogre an halva fonstret. Nar taket biter
-   blir rutan storre an verket, och luften lamnas da samlad under det.
-   CENTRERAT I HOJDLED VAR FEL, uppmatt vid 1920x894: rutan 463,45 px hog,
-   .art 447, alltsa 8,22 px luft over och 8,23 under. Atta pixlar ser ut som
-   en missad justering och inte som ett val. Overkanterna ska folja varandra
-   - verkets mot .t-name:s - och det gor de bara vid start. Sidled star kvar
-   pa center: dar ar luften 12,34 pa vardera sidan och symmetrin lasbar.
-   .art ar verkets egen ruta, och den bar plattan: bildtexten hor till verket
-   och ska folja det nar det krymper, inte sta kvar i rutans horn.
+/* HALVHOJDSREGELN STAR PA RUTAN, inte pa verket inuti den. decfac0 lade
+   taket pa .art och lat rutan behalla sin storlek ur rutnatet: verket
+   krympte inuti och mellanrummet blev en svart ram. Uppmatt vid 1920x894
+   var ramen 24,69 px bred och 16,45 hog. En justering FLYTTAR en sadan ram,
+   den tar inte bort den - det var allt place-items gjorde, och den raden ar
+   borta harifran. Rutan sjalv bar taket nu, .art fyller rutan och bilden
+   fyller .art, som fore decfac0.
+   Nar taket biter krymper RUTAN. Raden blir da lagre och den vita rutan
+   foljer med, for de star i samma grid-rad - det ar avsikten.
+   LUFTEN FLYTTAR UT, och det ar avgjort: rutan blir smalare an sitt spar
+   och den overblivna bredden ligger i sparets hogra ande i stallet for inne
+   i rutan som svart ram. Uppmatt 24,67 px vid 1920x894, 62,67 vid 1920x1080
+   och 25,84 vid 1440x900; andra raden star kvar flush, sa rutnatets
+   hogerkant blir ojamn pa de bredderna.
+   RUTAN LIGGER I SPARETS VANSTERKANT, och det foljer av width: ett
+   rutnatsbarn med bestamd bredd stracker sig inte, utan stalls vid sparets
+   start. Ingen margin och ingen justify-self behovs - och ingen ska laggas
+   till, for da hamnar luften mellan de tva rutorna. Uppmatt ar avstandet
+   fran vita rutans hogerkant till bildrutans vansterkant exakt 8 px, alltsa
+   --gap, pa alla tre datorbredderna, och rutans vansterkant star 0 fran
+   sparets.
+   .art ar verkets egen ruta och bar plattan: bildtexten hor till verket och
+   ska folja det, inte sta kvar i ett horn som verket lamnat.
 
-   SPAREN AR 1fr, och det beror inte pa justeringen. Med innehallsmatta
-   spar blir rutans spar lika stort som verket, och da mater verkets
-   max-height:100% sig mot sig sjalvt: uppmatt blastes kalibreringsverket upp
-   till 810x540 i en ruta pa 495x330 och klipptes av .tile. Ett helt spar ar
-   ett matt som inte beror pa det som star i det. */
-.t-pic{display:grid;grid-template:1fr/1fr;place-items:start center}
-/* SAMMA TRE TAK SOM states.html, men stallda pa BREDDEN. Hjaltens ruta har
-   en bestamd bredd ur rutnatets kolumn, medan dess hojd kommer ur
-   aspect-ratio - och mot en sadan hojd loser Chromium inte max-height:100%.
-   Uppmatt: med taket pa hojden stod kalibreringsverket 810x540 i en ruta pa
-   495x330 och klipptes. Breddformen ar samma tre tak gangrade med 3/2, pa
+   TRE TAK SOM states.html, men stallda pa BREDDEN. Rutans hojd kommer ur
+   aspect-ratio, och mot en sadan hojd loser Chromium inte max-height:100%:
+   uppmatt blastes kalibreringsverket upp till 810x540 i en ruta pa 495x330
+   och klipptes av .tile. Breddformen ar samma tre tak gangrade med 3/2, pa
    den axel som faktiskt ar bestamd. */
-.t-pic .art{position:relative;display:block;aspect-ratio:30/20;width:min(100%, calc(var(--verk-tak) * 1.5), calc((100vh - var(--chrome)) * 1.5), 62vw);height:auto}
+.t-pic{width:min(100%, calc(var(--verk-tak) * 1.5), calc((100vh - var(--chrome)) * 1.5), 62vw)}
+.t-pic .art{position:relative;display:block;aspect-ratio:30/20;width:100%;height:auto}
 .t-pic .art img{width:100%;height:auto}
 /* Den nedre rutan bar ett verk den ocksa, men den ar en fjardedel av
    rutnatet och nar aldrig taket. Regeln galler anda: en ruta som ar
@@ -251,9 +257,11 @@ section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    dar. UPPMATT vid 390x844 utan den har regeln: bredtaket 62vw band verket
    till 241,8 x 161,2 px i en ruta pa 374 x 249,3, med 44 px svart over och
    under det. Pa en telefon ar rutan redan smal, och ett verk som lamnar
-   luft i den ar inte halva fonstret - det ar en mindre bild. */
+   luft i den ar inte halva fonstret - det ar en mindre bild. Undantaget star
+   pa RUTAN nu, av samma skal som taket: taget ur .art skulle 62vw i stallet
+   krympa rutan sjalv och lamna sidan bredvid den tom. */
 @media (max-width:860px){
-  .t-pic .art{height:auto;width:100%}
+  .t-pic{width:100%}
 }
 /* ETIKETTEN STAR I RUTAN, NERE TILL VANSTER, och tacker ett horn - inte ett
    band tvars over faltet. Ett band vore en komponerad bild av verket, och
