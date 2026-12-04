@@ -439,7 +439,12 @@ def rutsida(c, pre, farg, state_id, datum, sidnr):
     c.drawString(hx, hashy, "evidence sha256")
     c.setFont("M", 6.2)
     c.setFillColor(SVART)
-    sha = pre["evidence_sha256"] or ""
+    # SAMMA ORD SOM SAJTEN, inte ett eget. Dar ingen sida gick att hamta och
+    # hasha stod har forut en tom rad, och en tom rad sager inte om vardet
+    # saknas eller om sidan ar trasig - uppslagets egen formulering under
+    # "evidence basis". field.js rad 149 skriver "not captured" i samma falt,
+    # och tva ord for samma sak ar FYND 004:s form i tryck.
+    sha = pre["evidence_sha256"] or "not captured"
     for i in range(0, max(len(sha), 1), 32):
         c.drawString(hx + 21 * mm, hashy - (i // 32) * 7.4, sha[i:i + 32])
 
@@ -790,9 +795,11 @@ def bygg(ut, nyckel="2026_315"):
                  "NO_EVIDENCE: no page could be hashed, and the page says "
                  "so."),
         ("rubrik", "The code"),
-        ("brod", "Points at the source as published. If the publisher has "
-                 "removed the article, the hash on the page is what remains, "
-                 "and it is still enough to show what was read."),
+        ("brod", "Opens this tile's place on the work page, where the same "
+                 "record stands: the source address, the hash, and what the "
+                 "three readings said. If the publisher removes the article, "
+                 "the hash printed here, where one was taken, is what "
+                 "remains, and it is still enough to show what was read."),
     ], state_id, n, spalter=2)
 
     n += 1
