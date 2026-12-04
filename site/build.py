@@ -88,6 +88,17 @@ NYCKEL_335 = sp.state_key(DAG_335)
 DYGN_335 = "%03d" % sp.ordinal(DAG_335)
 SIDA_335 = "state-2026-335.html"
 
+# SERIENS ANDRA DYGN, samma form: en kallfil, tre konstanter och en datafil.
+# Slingan drojer fortfarande - tva dygn ar inte en handfull att generalisera
+# ur. Det som DAREMOT inte fick dubbleras ar ifyllningen: de trettio raderna
+# som valjer sidans block och fyller dess tal star nu i fyll_verkssidan() och
+# lases av bada sidorna. Tva kopior av dem vore FYND 004 i byggform, och den
+# dagen bara den ena ratades hade en av sidorna fyllts med gammal logik.
+DAG_336 = "20261202"
+NYCKEL_336 = sp.state_key(DAG_336)
+DYGN_336 = "%03d" % sp.ordinal(DAG_336)
+SIDA_336 = "state-2026-336.html"
+
 # ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Regeln galler
 # bade startsidan och states.html, och darfor star talet HAR och ingen
 # annanstans: skrivet i var sidas stilmall vore det samma matt pa tva stallen,
@@ -344,6 +355,51 @@ def gate_obeskuret(html: str, sida: str) -> None:
             raise SystemExit("%s: regeln \"%s\" satter object-fit:cover pa en "
                              "verksbild - den fyller rutan genom att skara bort "
                              "verkets kanter" % (sida, s))
+
+
+def fyll_verkssidan(html: str, sida: str, f: dict) -> str:
+    """Ett verks egen sida: valjer sina block och fyller sina tal ur arkivet.
+
+    EN IFYLLNING, INTE EN PER DYGN. Raderna stod forut inne i grenen for
+    2026/335. Nar seriens andra dygn fick sin sida fanns tva vagar: kopiera
+    dem, eller lyfta ut dem. En kopia ar tva definitioner av vad en verkssida
+    ar, och de hade glidit isar den dag bara den ena ratades - FYND 004:s
+    form, den har gangen i bygget. Sidorna ar likadana for att de fylls av
+    samma funktion, inte for att nagon holl dem lika.
+    """
+    # Sidan valjer sina texter ur arkivets falt och fyller sina tal.
+    html = valj(html, sida, "canonical" if f["series"] == "CANONICAL"
+                else "unqualified", ("canonical", "unqualified"))
+    # ETT BEVISLAGE, INTE TRE. step_site slapper inget dygn till sidan
+    # utan forankrad stampel (gate_forankrad_stampel), sa de tva ovriga
+    # lapparna kunde aldrig renderas. valj() star kvar for att den
+    # stannar bygget om blocket forsvinner. FYND 030.
+    html = valj(html, sida, "anchored", ("anchored",))
+    html = valj(html, sida, "signed" if f["signatur"] else "unsigned",
+                ("signed", "unsigned"))
+    for namn, nyckel in (("state-id", "state_id"), ("observed", "observerat"),
+                         ("window", "fonster"), ("floor", "golv"),
+                         ("sha", "sha"), ("distinct", "distinkta")):
+        html = fyll(html, sida, namn, f[nyckel])
+    if f["series"] == "CANONICAL":
+        html = fyll(html, sida, "index", f["index"])
+    html = fyll(html, sida, "stamp-at", f["stamplad_at"])
+    html = fyll(html, sida, "anchor", f["forankring"])
+    if f["signatur"]:
+        html = fyll(html, sida, "signature", f["signatur"])
+    # TVA GRINDAR SOM FANGAR DET JAG GLOMMER. Ett kvarlamnat block ar
+    # tva utfall pa en sida; ett tomt span ar ett pastaende utan tal.
+    # Bada faller bygget i stallet for att ligga ute.
+    kvar = sorted(set(re.findall(r"data-when-[a-z]+", html)))
+    if kvar:
+        raise SystemExit("%s bar kvar ovalda block: %s" % (sida, kvar))
+    kvar = sorted(set(re.findall(r"<span data-[a-z-]+>&mdash;</span>", html)))
+    if kvar:
+        raise SystemExit("%s bar tomma span: %s" % (sida, kvar))
+    print("  %-14s %s, forankrad: %s, signatur: %s"
+          % ("sidan:", f["series"], "ja" if f["forankring"] else "nej",
+             "ja" if f["signatur"] else "nej"))
+    return html
 
 
 def gate_inga_platshallare(html: str, sida: str) -> None:
@@ -1047,6 +1103,21 @@ def main(argv):
         print("  %-14s %s finns inte i arkivet an - %s byggs inte, och"
               " startsidans lank till den tas bort i samma bygge"
               % ("NOTERA:", sp.state_id(DAG_335), SIDA_335))
+    # Seriens andra dygn, samma form. Saknas det byggs dess sida inte, och
+    # ingenting pa de ovriga sidorna pekar pa den: states.html raknar sina
+    # poster ur arkivet, och grinden pa verkets sida stannar bygget om ett
+    # publicerat verk saknar sin sida.
+    bygg_336 = dygnet_finns(data_root, DAG_336, NYCKEL_336, DYGN_336)
+    falt_336 = None
+    if bygg_336:
+        talen_336 = build_data(data_root, out, NYCKEL_336, DYGN_336,
+                               "data_2026_336.js", "STATE2026336")
+        falt_336 = dygnets_falt(data_root, DAG_336, NYCKEL_336, DYGN_336,
+                                talen_336["distinct"])
+        print("  %-14s %s, %s" % ("dygnet:", falt_336["state_id"], falt_336["series"]))
+    else:
+        print("  %-14s %s finns inte i arkivet an - %s byggs inte"
+              % ("NOTERA:", sp.state_id(DAG_336), SIDA_336))
     # VILKA VERK SOM FINNS, en gang och pa ett stalle. Hjalten och states.html
     # laser samma lista: tva rakningar av samma serie vore FYND 004 i verksform.
     publicerade = publicerade_dygn(data_root)
@@ -1065,7 +1136,9 @@ def main(argv):
     # av samma grindar dar det star som dar det hamnar.
     meny_kalla = io.open(HERE / "index.html", encoding="utf-8").read()
 
-    for sida in ["index.html", "states.html", "labs.html", SIDA_315] + ([SIDA_335] if bygg_335 else []):
+    for sida in (["index.html", "states.html", "labs.html", SIDA_315]
+                 + ([SIDA_335] if bygg_335 else [])
+                 + ([SIDA_336] if bygg_336 else [])):
         html = io.open(HERE / sida, encoding="utf-8").read()
         html = satt_meny(html, sida, meny_kalla)
         html, n = re.subn(r'(<meta name="build" content=")[^"]*(">)', r"\g<1>" + stamp + r"\g<2>", html, count=1)
@@ -1169,39 +1242,9 @@ def main(argv):
             print("  %-14s %d av 600 rutor reproducerar ur protokollet, dygn 2026/%s"
                   % ("farg:", r, DYGN_315))
         if sida == SIDA_335:
-            f = falt_335
-            # Sidan valjer sina texter ur arkivets falt och fyller sina tal.
-            html = valj(html, sida, "canonical" if f["series"] == "CANONICAL"
-                        else "unqualified", ("canonical", "unqualified"))
-            # ETT BEVISLAGE, INTE TRE. step_site slapper inget dygn till sidan
-            # utan forankrad stampel (gate_forankrad_stampel), sa de tva ovriga
-            # lapparna kunde aldrig renderas. valj() star kvar for att den
-            # stannar bygget om blocket forsvinner. FYND 030.
-            html = valj(html, sida, "anchored", ("anchored",))
-            html = valj(html, sida, "signed" if f["signatur"] else "unsigned",
-                        ("signed", "unsigned"))
-            for namn, nyckel in (("state-id", "state_id"), ("observed", "observerat"),
-                                 ("window", "fonster"), ("floor", "golv"),
-                                 ("sha", "sha"), ("distinct", "distinkta")):
-                html = fyll(html, sida, namn, f[nyckel])
-            if f["series"] == "CANONICAL":
-                html = fyll(html, sida, "index", f["index"])
-            html = fyll(html, sida, "stamp-at", f["stamplad_at"])
-            html = fyll(html, sida, "anchor", f["forankring"])
-            if f["signatur"]:
-                html = fyll(html, sida, "signature", f["signatur"])
-            # TVA GRINDAR SOM FANGAR DET JAG GLOMMER. Ett kvarlamnat block ar
-            # tva utfall pa en sida; ett tomt span ar ett pastaende utan tal.
-            # Bada faller bygget i stallet for att ligga ute.
-            kvar = sorted(set(re.findall(r"data-when-[a-z]+", html)))
-            if kvar:
-                raise SystemExit("%s bar kvar ovalda block: %s" % (sida, kvar))
-            kvar = sorted(set(re.findall(r"<span data-[a-z-]+>&mdash;</span>", html)))
-            if kvar:
-                raise SystemExit("%s bar tomma span: %s" % (sida, kvar))
-            print("  %-14s %s, forankrad: %s, signatur: %s"
-                  % ("sidan:", f["series"], "ja" if f["forankring"] else "nej",
-                     "ja" if f["signatur"] else "nej"))
+            html = fyll_verkssidan(html, sida, falt_335)
+        if sida == SIDA_336:
+            html = fyll_verkssidan(html, sida, falt_336)
         if sida == "labs.html":
             d = distinkta_farger(data_root, LABS_DAY, LABS_DIR)
             html, k = re.subn(r"(<span data-distinct-2026-%s>)[^<]*(</span>)" % LABS_DAY,
