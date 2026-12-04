@@ -47,9 +47,27 @@ def _giltigt(oid):
     rad["observation_id"] = oid
     return json.dumps([rad], ensure_ascii=False)
 
-def _extra_data(oid):
-    """Felformen exakt som den intraffade: giltig JSON foljd av extra text."""
-    return _giltigt(oid) + "\n\nNote: the above reflects my reading.\n"
+def _trasigt_svar(oid):
+    """Ett svar som inte gar att lasa, oavsett hur parsern letar.
+
+    HETTE _extra_data OCH VAR "giltig JSON foljd av extra text" - den form som
+    faktiskt intraffade nar filen skrevs 2026-11-11. Den formen ar inte trasig
+    langre: parsern laser sedan 2026-12-04 den sista giltiga arrayen i svaret,
+    sa en array med prosa efter gar rakt igenom. Fixturen producerade da inget
+    fel att aterhamta sig fran, och sju prov i den har filen foll pa att
+    atervunna blev 0.
+
+    Proven mater fortfarande ratt sak - FYND 012, att ett omforsok raknas som
+    lakt och inte som ett haveri. De behovde bara ett haveri som ar ett haveri.
+
+    Den nya formen ar ett avhugget svar: giltig text som tar slut mitt i. Den
+    uppstar nar ett svar nar max_tokens, den gar inte att avkoda fran nagon
+    position, och den kan inte bli lasbar av att parsern letar battre.
+    Uppmatt pa fixturen: JSONDecodeError "Expecting value: line 1 column
+    500 (char 499)". De tolv borttagna tecknen ar hela det sista vardet
+    plus bada avslutningarna, sa snittet hamnar efter kolonet - inte
+    inne i strangen, som jag forst skrev."""
+    return _giltigt(oid)[:-12]
 
 
 class _Batches:
@@ -74,7 +92,7 @@ class _Batches:
                 custom_id = cid
                 class result:
                     type = "succeeded"
-                    message = _Msg(_extra_data(oid) if trasig else _giltigt(oid))
+                    message = _Msg(_trasigt_svar(oid) if trasig else _giltigt(oid))
             ut.append(R())
         return ut
 
@@ -159,12 +177,21 @@ def test_misslyckat_forsok_lamnar_lika_mycket_spar_som_ett_lyckat(tmp_path, monk
     """Projektets egen regel. Utan svaret gar ett parsefel inte att undersoka -
     vi forlorade ett den 11 november for att omforsoket skrev over det."""
     _, _, _, rap = _kor(tmp_path, monkeypatch, {"pass1_obs002": (1,)})
+    obs2 = _obs(2)["observation_id"]
     namn = {p.name for p in rap.glob("*")}
     assert "pass1_obs002.txt" in namn, "det lyckade svaret ska sta under sitt namn"
     spar = [n for n in namn if "obs002" in n and "MISSLYCKAT" in n]
     assert spar, f"det misslyckade forsoket saknar spar: {sorted(namn)}"
     assert "rond1" in spar[0], "rondnumret ska sta i namnet"
-    assert "Note: the above" in (rap / spar[0]).read_text(encoding="utf-8")
+    # Sparet ska vara RASVARET, oandrat - inte en sammanfattning av felet.
+    # Provade forut pa fixturens egen text "Note: the above"; den formen ar
+    # inte trasig langre (se _trasigt_svar). Det som galler oavsett form ar
+    # att det sparade ar exakt det som kom, alltsa olasbart pa samma satt.
+    rasvar = (rap / spar[0]).read_text(encoding="utf-8")
+    assert rasvar == _trasigt_svar(obs2), (
+        "sparet ar inte rasvaret - ett parsefel gar da inte att undersoka")
+    with pytest.raises(ValueError):
+        json.loads(rasvar)
 
 
 def test_tva_fallna_ronder_for_samma_rad_tar_inte_varandra(tmp_path, monkeypatch):

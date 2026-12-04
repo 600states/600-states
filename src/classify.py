@@ -647,8 +647,29 @@ def derive(s):
 def parse(msg, inp=None):
     """Text till rader, plus antalet strukna emissionsartefakter.
 
-    Ingen forlatande parsning: JSON-regeln ar oforandrad. Darefter tre steg som
-    alla ar protokollets egna, fore validate():
+    SISTA GILTIGA ARRAYEN LASES, inte den forsta. Modellen svarar ibland med en
+    array, en rad text dar den rattar sig sjalv, och darefter en ny array.
+    OUTPUT_RULE pa rad 159 sager redan "Return ONLY a JSON array" och lyds inte,
+    och prompten kan inte andras: dess sha256 ar last mot exekveringsspecen.
+    json.loads foll da pa "Extra data" och kastade ett komplett svar. Uppmatt pa
+    2026/337: tre begaranden foll nio ganger av nio - tre ronder, tre pass - och
+    i alla tre filerna holl den sista arrayen hela formen: ett objekt, exakt
+    ratt observation_id, atta toppnycklar enligt OUTPUT_RULE och sexton under
+    scores. Omskick gav samma utfall varje gang, sa det var inget slumpfel.
+
+    REGELN AR PRINCIPIELL och galler varje svar. Den provar INTE om id:t ser
+    fel ut eller om texten emellan liknar en rattelse: id:t stavades fel pa tva
+    olika satt i de tre passen - en kortare variant och en dar A7 blivit A9 -
+    sa det finns inget monster i felet att bygga pa. Den letar inte heller pa
+    en bestamd rad: den forsta matningen pekade ut rad 4 medan svaret lag pa
+    rad 5, for filen saknar avslutande radbrytning och wc -l raknade fel.
+    raw_decode bryr sig inte om var i texten vardet star, och det ar halva
+    skalet att valja den.
+
+    INGENTING ANNAT AR UPPMJUKAT. Ett svar med exakt en array ger samma rader
+    som forut, och finns ingen giltig lista alls faller svaret pa samma undantag
+    och med samma bokforing som fore andringen. Darefter tre steg som alla ar
+    protokollets egna, fore validate():
 
     OVERSKOTT KASTAS OCH RAKNAS. UNDERSKOTT FALLER.
 
@@ -676,7 +697,19 @@ def parse(msg, inp=None):
     stated_primary och stated_secondary; faltens varden kommer ur scores. Se
     derive()."""
     txt = re.sub(r"^```(?:json)?|```$", "", raw_text(msg).strip(), flags=re.M).strip()
-    rows = json.loads(txt)
+    # Varje stalle dar en lista KAN borja provas, och den sista som gar att
+    # avkoda vinner. Ett misslyckat forsok lamnar rows orord, sa en lost "["
+    # i prosan efter svaret kastar inte det som redan lasts.
+    avkodare, rows, i = json.JSONDecoder(), None, txt.find("[")
+    while i >= 0:
+        try:
+            rows, slut = avkodare.raw_decode(txt, i)
+        except ValueError:
+            slut = i + 1
+        i = txt.find("[", slut)
+    # Ingen lista nagonstans: samma undantag, samma bokforing som forut.
+    if rows is None:
+        rows = json.loads(txt)
     V, artefakter = set(EMOTION_STATES), 0
     for r in rows:
         if not isinstance(r, dict):
