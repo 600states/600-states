@@ -207,9 +207,24 @@
       if(!locked) hold(true);
     });
 
+    // ADRESSEN LASES VID LOAD OCH VID VARJE HASHCHANGE, pa samma vag. Fragmentet
+    // ar sidans tillstand, och det byts utan omladdning: en lank fran #t600 till
+    // #t1, en inskriven adress, bakatknappen. Lastes det bara en gang stod
+    // lasrutan kvar pa den ruta sidan oppnades med. Egna avlasningar pa tva
+    // stallen hade kunnat sluta likna varandra, sa det ar en funktion.
+    // skrivAdressen() anvander replaceState och vacker darfor ingen hashchange:
+    // ett klick i faltet kan inte komma tillbaka hit som en adressandring.
+    // En adress utan ruta gor ingenting, precis som vid load: urAdressen() ger
+    // -1 bade for inget fragment och for ett utanfor intervallet, och det ska
+    // vara tyst - inte slappa en ruta nagon just last.
+    function visaUrAdressen(){
+      var i = urAdressen();
+      if(i >= 0){ show(i); hold(true); }
+    }
+
     paint();
-    var start = urAdressen();
-    if(start >= 0){ show(start); hold(true); }
+    visaUrAdressen();
+    addEventListener('hashchange', visaUrAdressen);
     var queue = function(){ if(!pending){ pending = true; requestAnimationFrame(function(){ paint(); }); } };
     if(window.ResizeObserver){
       // device-pixel-content-box also reports a devicePixelRatio change that leaves the CSS size alone:
