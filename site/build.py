@@ -75,29 +75,21 @@ SIDA_315 = "state-2026-315.html"
 NYCKEL_315 = "2026_315"
 DYGN_315 = "315"
 
-# SERIENS FORSTA DYGN far en egen sida, byggd som 315:s: en kallfil, tre
-# konstanter har och en datafil. Ingen mall, ingen arkivlista och ingen
-# slinga - generaliseringen gors nar det finns en handfull dygn att
-# generalisera ur, inte pa ett.
+# SERIENS DYGN. Raderna harunder stod forut som tva block med fyra konstanter
+# var, och kommentaren lovade en slinga den dag det fanns en handfull dygn att
+# generalisera ur. Nu ar de tre, och ett tredje block vore tolv rader som bara
+# skiljer sig i ett tal.
 #
-# DYGNET STAR EN GANG. Nyckeln och ordningstalet raknas ur det med samma
-# funktioner som kedjan bygger sina filnamn med; tre stavningar av samma
-# dygn vore FYND 004 i datumform.
-DAG_335 = "20261201"
-NYCKEL_335 = sp.state_key(DAG_335)
-DYGN_335 = "%03d" % sp.ordinal(DAG_335)
-SIDA_335 = "state-2026-335.html"
-
-# SERIENS ANDRA DYGN, samma form: en kallfil, tre konstanter och en datafil.
-# Slingan drojer fortfarande - tva dygn ar inte en handfull att generalisera
-# ur. Det som DAREMOT inte fick dubbleras ar ifyllningen: de trettio raderna
-# som valjer sidans block och fyller dess tal star nu i fyll_verkssidan() och
-# lases av bada sidorna. Tva kopior av dem vore FYND 004 i byggform, och den
-# dagen bara den ena ratades hade en av sidorna fyllts med gammal logik.
-DAG_336 = "20261202"
-NYCKEL_336 = sp.state_key(DAG_336)
-DYGN_336 = "%03d" % sp.ordinal(DAG_336)
-SIDA_336 = "state-2026-336.html"
+# DYGNET STAR EN GANG PER POST. Nyckeln och ordningstalet raknas ur det med
+# samma funktioner som kedjan bygger sina filnamn med, och sidnamnet ur
+# nyckeln med verkets_sida() dar listan anvands. Flera stavningar av samma
+# dygn vore FYND 004 i datumform - det ar samma skal som forut, nu for tre.
+#
+# 315 STAR UTANFOR OCH SKA GORA DET. Kalibreringsverket ar inget seriedygn:
+# listan styr vilka sidor som byggs och vilket dygn startsidan lankar till,
+# och dar hor det inte hemma.
+SERIEN = [{"dag": d, "nyckel": sp.state_key(d), "dygn": "%03d" % sp.ordinal(d)}
+          for d in ("20261201", "20261202", "20261203")]
 
 # ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Regeln galler
 # bade startsidan och states.html, och darfor star talet HAR och ingen
@@ -1086,38 +1078,33 @@ def main(argv):
     # Kalibreringsverkets egen datafil, samma funktion och samma kontroller.
     # En andra vag hit vore en andra definition av vad en ruta ar.
     build_data(data_root, out, NYCKEL_315, DYGN_315, "data_2026_315.js", "STATE2026315")
-    # Seriens forsta dygn. Finns det inte an byggs sidan inte, och startsidans
-    # lank till den tas bort i samma bygge - en lank till en sida som inte
-    # laddades upp ar en 404 pa en sajt vars hela tes ar sparbarhet.
-    bygg_335 = dygnet_finns(data_root, DAG_335, NYCKEL_335, DYGN_335)
-    falt_335 = None
-    if bygg_335:
-        talen_335 = build_data(data_root, out, NYCKEL_335, DYGN_335,
-                               "data_2026_335.js", "STATE2026335")
+    # SERIENS DYGN, ett varv per post. Saknas ett dygn byggs dess sida inte,
+    # och ingenting pekar pa den: states.html raknar sina poster ur arkivet,
+    # och grinden pa verkets sida stannar bygget om ett publicerat verk saknar
+    # sin sida. Saknas seriens FORSTA dygn tas dessutom startsidans lank bort i
+    # samma bygge - en lank till en sida som inte laddades upp ar en 404 pa en
+    # sajt vars hela tes ar sparbarhet.
+    #
+    # Posterna kopieras hit med sitt sidnamn. Bygget skriver bygg och falt pa
+    # kopiorna; SERIEN sjalv ar oforandrad efter ett bygge, sa tva bygg i samma
+    # process inte kan se varandras varden.
+    serien = [dict(d, sida=verkets_sida(d["nyckel"])) for d in SERIEN]
+    for d in serien:
+        d["bygg"] = dygnet_finns(data_root, d["dag"], d["nyckel"], d["dygn"])
+        d["falt"] = None
+        if not d["bygg"]:
+            print("  %-14s %s finns inte i arkivet an - %s byggs inte"
+                  % ("NOTERA:", sp.state_id(d["dag"]), d["sida"]))
+            continue
+        talen_d = build_data(data_root, out, d["nyckel"], d["dygn"],
+                             "data_%s.js" % d["nyckel"],
+                             "STATE" + d["nyckel"].replace("_", ""))
         # Talet kommer ur payloaden, dar det redan raknats. En andra rakning
         # over samma manifest vore samma varde pa tva stallen - FYND 004.
-        falt_335 = dygnets_falt(data_root, DAG_335, NYCKEL_335, DYGN_335,
-                                talen_335["distinct"])
-        print("  %-14s %s, %s" % ("dygnet:", falt_335["state_id"], falt_335["series"]))
-    else:
-        print("  %-14s %s finns inte i arkivet an - %s byggs inte, och"
-              " startsidans lank till den tas bort i samma bygge"
-              % ("NOTERA:", sp.state_id(DAG_335), SIDA_335))
-    # Seriens andra dygn, samma form. Saknas det byggs dess sida inte, och
-    # ingenting pa de ovriga sidorna pekar pa den: states.html raknar sina
-    # poster ur arkivet, och grinden pa verkets sida stannar bygget om ett
-    # publicerat verk saknar sin sida.
-    bygg_336 = dygnet_finns(data_root, DAG_336, NYCKEL_336, DYGN_336)
-    falt_336 = None
-    if bygg_336:
-        talen_336 = build_data(data_root, out, NYCKEL_336, DYGN_336,
-                               "data_2026_336.js", "STATE2026336")
-        falt_336 = dygnets_falt(data_root, DAG_336, NYCKEL_336, DYGN_336,
-                                talen_336["distinct"])
-        print("  %-14s %s, %s" % ("dygnet:", falt_336["state_id"], falt_336["series"]))
-    else:
-        print("  %-14s %s finns inte i arkivet an - %s byggs inte"
-              % ("NOTERA:", sp.state_id(DAG_336), SIDA_336))
+        d["falt"] = dygnets_falt(data_root, d["dag"], d["nyckel"], d["dygn"],
+                                 talen_d["distinct"])
+        print("  %-14s %s, %s" % ("dygnet:", d["falt"]["state_id"], d["falt"]["series"]))
+    forsta = serien[0]
     # VILKA VERK SOM FINNS, en gang och pa ett stalle. Hjalten och states.html
     # laser samma lista: tva rakningar av samma serie vore FYND 004 i verksform.
     publicerade = publicerade_dygn(data_root)
@@ -1137,8 +1124,7 @@ def main(argv):
     meny_kalla = io.open(HERE / "index.html", encoding="utf-8").read()
 
     for sida in (["index.html", "states.html", "labs.html", SIDA_315]
-                 + ([SIDA_335] if bygg_335 else [])
-                 + ([SIDA_336] if bygg_336 else [])):
+                 + [d["sida"] for d in serien if d["bygg"]]):
         html = io.open(HERE / sida, encoding="utf-8").read()
         html = satt_meny(html, sida, meny_kalla)
         html, n = re.subn(r'(<meta name="build" content=")[^"]*(">)', r"\g<1>" + stamp + r"\g<2>", html, count=1)
@@ -1184,13 +1170,13 @@ def main(argv):
                   % ("urladress:", slug, talen["n"], FIELD_DAY))
             # EN LANK, INTE EN LISTA. Finns dygnet inte tas stycket bort helt:
             # hellre ingen lank an en lank till ingenting.
-            html = valj(html, sida, "latest" if bygg_335 else None, ("latest",))
+            html = valj(html, sida, "latest" if forsta["bygg"] else None, ("latest",))
             html = gate_obruten_produktion(data_root, html, sida)
-            if bygg_335:
-                html = fyll(html, sida, "latest-id", falt_335["state_id"])
-                if ('href="/%s"' % SIDA_335) not in html:
-                    raise SystemExit("startsidans lank pekar inte pa " + SIDA_335)
-                print("  %-14s lank till %s" % ("startsidan:", falt_335["state_id"]))
+            if forsta["bygg"]:
+                html = fyll(html, sida, "latest-id", forsta["falt"]["state_id"])
+                if ('href="/%s"' % forsta["sida"]) not in html:
+                    raise SystemExit("startsidans lank pekar inte pa " + forsta["sida"])
+                print("  %-14s lank till %s" % ("startsidan:", forsta["falt"]["state_id"]))
             else:
                 print("  %-14s ingen lank till det senaste dygnet" % "startsidan:")
             # HJALTEN BAR VERKEN. Stora rutan ar seriens senaste publicerade
@@ -1241,10 +1227,9 @@ def main(argv):
                 raise SystemExit("hittar ingen plats for reproduktionstalet i " + sida)
             print("  %-14s %d av 600 rutor reproducerar ur protokollet, dygn 2026/%s"
                   % ("farg:", r, DYGN_315))
-        if sida == SIDA_335:
-            html = fyll_verkssidan(html, sida, falt_335)
-        if sida == SIDA_336:
-            html = fyll_verkssidan(html, sida, falt_336)
+        verk = next((d for d in serien if d["sida"] == sida), None)
+        if verk:
+            html = fyll_verkssidan(html, sida, verk["falt"])
         if sida == "labs.html":
             d = distinkta_farger(data_root, LABS_DAY, LABS_DIR)
             html, k = re.subn(r"(<span data-distinct-2026-%s>)[^<]*(</span>)" % LABS_DAY,
@@ -1295,17 +1280,20 @@ def main(argv):
     shutil.copyfile(src, dst)
     print("  img/%s  %7d bytes" % (dst.name, dst.stat().st_size))
 
-    if bygg_335:
-        src = render_for(data_root / "08_V3_STATES" / ("STATE_" + NYCKEL_335), DYGN_335)
-        dst = out / "img" / ("state_%s.png" % NYCKEL_335)
-        shutil.copyfile(src, dst)
-        print("  img/%s  %7d bytes" % (dst.name, dst.stat().st_size))
+    for d in serien:
+        if d["bygg"]:
+            src = render_for(data_root / "08_V3_STATES" / ("STATE_" + d["nyckel"]),
+                             d["dygn"])
+            dst = out / "img" / ("state_%s.png" % d["nyckel"])
+            shutil.copyfile(src, dst)
+            print("  img/%s  %7d bytes" % (dst.name, dst.stat().st_size))
 
-    # VERKEN I HJALTEN OCH PA states.html. 335 ligger redan i mappen nar dess
-    # sida byggdes; ovriga publicerade dygn far sin rendering har, sa ingen
-    # post och ingen hjalteruta pekar pa en bild som inte laddades upp.
+    # VERKEN I HJALTEN OCH PA states.html. Seriens byggda dygn ligger redan i
+    # mappen; ovriga publicerade dygn far sin rendering har, sa ingen post och
+    # ingen hjalteruta pekar pa en bild som inte laddades upp.
+    gjorda = {d["nyckel"] for d in serien if d["bygg"]}
     for nyckel in publicerade:
-        if bygg_335 and nyckel == NYCKEL_335:
+        if nyckel in gjorda:
             continue
         dst = out / "img" / ("state_%s.png" % nyckel)
         src = render_for(data_root / "08_V3_STATES" / ("STATE_" + nyckel),
