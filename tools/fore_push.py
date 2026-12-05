@@ -18,7 +18,9 @@ docs/HISTORIK_OMSKRIVNING_2026-11-11.md):
    kontroll som faller pa ordet faller pa sin egen regelbok.
 4. Tillatlistan star pa INNEHALL, inte pa filnamn. En post ar (monster, exakt
    traffad text, skal). Ett filnamn vitlistat en gang ar vitlistat aven den dag
-   filen innehaller nagot annat.
+   filen innehaller nagot annat. Undantaget, och det enda, star vid TILLATET:
+   en filnamnspost galler ETT monster och inte filen, sa de ovriga faller
+   fortfarande i samma fil.
 
 Ordlistan - namn, organisationer och de kommersiella villkoren - ligger i
 dataarkivet och aldrig i repot. En lista over vad som ska doljas ar sjalv ett
@@ -116,6 +118,25 @@ TILLATET = [
      "pushad commit och SKRIVS INTE BORT: NAS:ens uppdateringssteg kor git pull "
      "--ff-only, och en force-push bryter korning A sex dagar fore start. Posten ar "
      "pinnad till en oforanderlig blob och en rad, sa den kan inte vaxa."),
+
+    # VAD kan till sist vara ett FILNAMNSMONSTER: ("fil", regex). Formen ar
+    # bredare an de tre andra - den tacker filer som annu inte finns - och den
+    # star darfor pa ETT monster, inte pa filen. Det ar skillnaden mot punkt 4
+    # i docstringen: ett filnamn vitlistas aldrig, en KATEGORI vitlistas i
+    # filer vars namn bar arkivets egen form. Posten provas efter huvudloopen,
+    # eftersom namn_av_sha ar komplett forst da.
+    ("kommersiell strategi", ("fil", r"^600_STATES_\d{4}_\d{3}_.*\.csv$"),
+     "site/evidence/: dygnens manifest och pre-manifest, arkivets egna bytes. "
+     "Orden star i OBSERVERADE nyheter - vad som hande i varlden det dygnet - "
+     "och inte i nagon text projektet skrivit om pris. VARKEN ORDEN ELLER "
+     "EXEMPLEN STAVAS UT HAR: de star i ordlistan, och en motivering som bar "
+     "dem faller under sin egen grind. Varldens ord i arkivdata, inte vara. "
+     "En textpost vore ordet och alltsa for "
+     "brett, av samma skal som royalty-posten ger; en radpost vore 46 rader; en "
+     "stallepost vore blob plus radnummer, och varje nytt verk ger nya blobbar, "
+     "alltsa ett femtontal nya poster varje dygn for alltid. Posten galler "
+     "ENDAST kommersiell strategi: privat namn, e-post, lokal sokvag och "
+     "arbetsgivare faller fortfarande i de har filerna."),
 
     # DEJAVUS EGEN LICENSTEXT, atta rader. POSTERNA AR STALLEN OCH INTE
     # TEXTER: en textpost hade skrivit ut adresserna och licensmeningarna
@@ -261,6 +282,24 @@ def main(repo):
             fall.append((monsternamn, sha, typ, radnr, traffad, rad.strip(), var))
     sekunder = time.time() - t0
 
+    # FILNAMNSPOSTERNA provas HAR och inte i loopen: en blob kan lasas fore
+    # sitt trad, sa namn_av_sha ar komplett forst nu. Bara den kategori posten
+    # star pa slapps igenom - ovriga monster faller i samma fil.
+    filposter = [(p, t) for p, t, _ in TILLATET
+                 if isinstance(t, tuple) and t[0] == "fil"]
+    kvar = []
+    for fallet in fall:
+        monsternamn, sha = fallet[0], fallet[1]
+        filnamn = namn_av_sha.get(sha, "")
+        nyckel = next(((p, t) for p, t in filposter
+                       if p == monsternamn and re.match(t[1], filnamn)), None)
+        if nyckel:
+            tillatna += 1
+            anvanda[nyckel] = anvanda.get(nyckel, 0) + 1
+        else:
+            kvar.append(fallet)
+    fall = kvar
+
     for monsternamn, sha, typ, radnr, traffad, rad, var in fall:
         var = var or namn_av_sha.get(sha, "")
         print("FALL  {:<20} {} {}  rad {}".format(monsternamn, typ, sha[:10], radnr))
@@ -276,7 +315,12 @@ def main(repo):
     # ligga kvar och vitlista en strang som ingen minns varfor den stod dar.
     print("{} traffar tillatna av tillatlistans {} poster:".format(tillatna, len(TILLATET)))
     for p, t, skal in TILLATET:
-        vad = t if isinstance(t, str) else "blob {} rad {}".format(t[0][:10], t[1])
+        if isinstance(t, str):
+            vad = t
+        elif t[0] == "fil":
+            vad = "filnamn " + t[1]
+        else:
+            vad = "blob {} rad {}".format(t[0][:10], t[1])
         print("      {:>4} x  {} | {}\n            {}".format(
             anvanda.get((p, t), 0), p, vad, skal))
     if ordfel:
