@@ -58,7 +58,14 @@ def test_monstret_traffar_inte_nagot_annat():
                  "600states.pub", "MATNINGAR.md", "LICENSE",
                  "600_STATES_2026_337_TIMESTAMP.json",
                  "600_STATES_2026_337_SIGNATURE.json",
-                 "600_STATES_Color_Protocol_v0.4_GOLDEN_MASTER_FROZEN.json"):
+                 "600_STATES_Color_Protocol_v0.4_GOLDEN_MASTER_FROZEN.json",
+        # KALLREGISTRET AR EN .csv SOM BORJAR PA 600_STATES. Ett monster
+        # som vidgades till alla CSV-filer skulle svepa in det, och da
+        # vore en lokal sokvag eller ett namn i det frysta kallregistret
+        # tillatet. Funnen av Code vid falsifieringen 2026-12-05, dar min
+        # negativa lista inte bar en enda .csv och provet darfor inte kunde
+        # falla pa ett CSV-brett monster.
+        "600_STATES_Source_Registry_v2.0_FROZEN.csv"):
         assert not re.match(monster, namn), (
             f"monstret traffar {namn}, som inte ar en bevis-CSV")
 
