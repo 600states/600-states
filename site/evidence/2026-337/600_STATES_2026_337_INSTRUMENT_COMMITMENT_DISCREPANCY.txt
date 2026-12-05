@@ -1,0 +1,78 @@
+600 STATES - STATE 2026/337
+Instrument commitment discrepancy
+
+The series-start commitment was written and timestamped on 1 December 2026,
+before this day was acquired. It names the instrument as commit
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+STATE 2026/337 was acquired and selected on commit
+
+    006a04b1b0842383cf086ba9c89beccdaad46883
+
+and the clone it will be classified from stands on commit
+
+    0ec257ca60c65824a08abb47d6bad4a425e52942
+
+The clone was moved forward on 4 December 2026, after selection and before
+classification, to build the book for STATE 2026/335. This day therefore
+runs on two commits. The git tree hashes of src/, protocols/, deploy/ and
+config.py are identical in a6b7ada, 006a04b and 0ec257c, and no commit
+since 8c1f01c has touched them. No code path that selects observations,
+classifies them, assigns colour or renders the image differs between the
+commitment and either commit this day runs on.
+
+The distance between the commitment and 0ec257c lies in site/, tests/ and
+tools/ only:
+
+    site/    11 files
+    tests/    6 files
+    tools/    2 files    bygg_bok.py, fore_radering.py
+
+How the commits were read:
+
+0ec257c was read with git, on 4 December 2026 at 16:31 UTC, in a one-off
+container from the chain's image with the clone mounted read-only.
+git rev-parse HEAD gave the commit above, .git/refs/heads/main names the
+same commit, and git status reported no modified and no untracked files.
+The question the note for STATE 2026/336 left open - whether the files on
+disk still match the recorded commit - is answered for this day, at that
+moment. It is not answered for the moment classification starts. The commit
+classification runs on is recorded in the day's own run journal, not here.
+
+006a04b was read from the log of run A, 4 December 2026, 00:05 UTC, which
+records the pull from 8c1f01c to 006a04b and git log -1 giving 006a04b. The
+selection files were written at 07:05 UTC. The clone was still on 006a04b
+when it was next moved, at 14:37 UTC.
+
+How this day is run:
+
+Classification for STATE 2026/337 is run by the operator over SSH with
+docker compose run - the route the run order itself prescribes. The
+deviation recorded as finding 038, steps run in one-off containers defined
+outside the chain's own compose file, is not carried into this step. That
+is a difference from STATE 2026/335 and STATE 2026/336, whose classification
+ran in such containers. This note makes that statement for classification
+only.
+
+STATE 2026/336 ran the colour step before stamping. The run order places
+stamping and signing directly after the freeze (section 3.4) and colour
+after them (section 3.5). STATE 2026/337 is run in the run order's sequence:
+consensus and freeze, stamping and signing, then colour.
+
+Known defects carried into this day deliberately:
+
+Measurement point 11, the key-present flag, is rewritten by every step that
+writes to the measurement record, so after stamping it will describe the
+stamping step and not the classification. src/ is unchanged since STATE
+2026/335, where the flag ended up false although the paid requests ran with
+the key present. The same will happen here. The fix is not built, and the
+day is run anyway rather than held.
+
+Commitments are still to bind a tree hash over src/, protocols/, deploy/ and
+config.py rather than the repository head. That mechanism is not built.
+Had it been, the commitment would hold for both commits this day runs on,
+and this note would not be needed.
+
+The commitment is left exactly as written and timestamped. It is not
+reissued. A commitment rewritten after the day exists is not a commitment.

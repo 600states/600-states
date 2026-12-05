@@ -1,0 +1,77 @@
+600 STATES - STATE 2026/337
+Instrument commitment discrepancy - addendum 1
+
+This addendum is written to the side of the note
+
+    600_STATES_2026_337_INSTRUMENT_COMMITMENT_DISCREPANCY.txt
+    sha256 6b85ef4fa024323202b657c63e0d07048b1d4ca903c3085ccd09f849d909b604
+
+That note is left exactly as written. Its sha256 was measured unchanged
+when this addendum was written. A commitment rewritten after the fact is
+not a commitment, so what changed is stated here instead.
+
+What changed:
+
+The response parser in src/classify.py was changed after classification
+of this day had begun. The earliest file classification wrote to the
+archive is dated 4 December 2026, 16:42:29 UTC. The last files written by
+the old parser are dated 16:46:47 UTC. The change was made outside this
+machine; at 19:08 UTC on 4 December the clone here still stood on
+
+    0ec257ca60c65824a08abb47d6bad4a425e52942
+
+with no modified files. The commit that carries the change, and when it
+runs, are recorded in the day's run journal, not here.
+
+Before: the parser ran json.loads on the whole response. Anything after
+the first JSON value made it fail.
+
+After: the parser reads the last valid JSON array in the response.
+
+Why:
+
+Three requests failed nine times out of nine - three passes, three rounds
+- on the same observation. In each saved response the model wrote an
+array, then a line correcting itself, then a second, corrected array. The
+complete answer was in the response and was discarded. The prompt could
+not be changed instead: its sha256,
+
+    7928a2c0ca720f48b2d4a1a834031c50237a9cb63577b72a1f16ed0de798a8a9
+
+is locked by the frozen execution specification, and classify.py checks
+the prompt against it before it runs.
+
+What is not re-read:
+
+The 1 797 responses already parsed are not parsed again. Their rows are
+on disk and are read as they are.
+
+What was measured, and what was not:
+
+The condition was that nothing already read may come out differently. It
+was measured on the 5 raw responses this archive keeps: the three failed
+requests above, and two earlier failures that later succeeded on resend.
+In none of the 5 does the new rule fail where the old one succeeded. In 4
+the old rule fails and the new one returns one row with the supplied
+observation_id.
+
+For the other 1 797 the condition is derived, not measured. The archive
+does not keep the raw response for a request that succeeded - only the
+parsed row. The derivation: each of those responses passed the old rule,
+so each was a single JSON array with nothing after it but a code fence or
+whitespace; none of their rows contains a "[" in any text field; the new
+rule, applied to the same text, therefore finds the same array. That rests
+on the stored rows, not on the raw text.
+
+One of the 5, FAILED_pass2_batch05_obs19.txt, passes json.loads on the
+whole text and is still filed as failed. The parser does more than
+json.loads, and this response failed on something else. Why has not been
+investigated.
+
+A side effect, stated deliberately:
+
+The new rule is also more forgiving of a second form: a valid array
+followed by prose. The old parser failed on that; the new one reads the
+array. That was not the purpose of the change, but it follows from the
+rule, and the rule was chosen as a principle rather than as a patch for
+one wording of one response.

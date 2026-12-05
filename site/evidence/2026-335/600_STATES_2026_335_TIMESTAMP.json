@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-02T10:27:17Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-03T11:06:39Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 3,
+   "utskrift": "Got 1 attestation(s) from https://btc.calendar.catallaxy.com\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_335/600_STATES_2026_335_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261201",
+ "state_id": "2026/335",
+ "manifest": "600_STATES_2026_335_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "e56e76ea39ce12d59f0b13870701d4d57c7d05b0391223afa457df36882fddb5",
+ "stampel": {
+  "ots": "600_STATES_2026_335_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "70c6b4e14558a3a88c130aa848133a1ebcd3bf84794e2c73fa754df1940cbb9a",
+  "klient": "v0.8.0",
+  "at": "2026-12-02T10:27:17Z"
+ },
+ "forankring": {
+  "at": "2026-12-03T11:06:39Z",
+  "ots_sha256": "034e3824a43ccb5b0f20d1905006ae8a7790fafd688f283363b3f2125d81dea4",
+  "kalendrar": [
+   {
+    "block_height": 978461,
+    "merkle_root": "79da0382ce290902ee59018dbf6fb6d638f621cbdff428c57c6bb697ffdd3af9"
+   },
+   {
+    "block_height": 978480,
+    "merkle_root": "54f023a1d593f2d88a869fe9326dffe51d6837a5bf9f074344bd01e5365ebb15"
+   },
+   {
+    "block_height": 978495,
+    "merkle_root": "e2a2f4d736217b0313e2a9845fd1f754ca504aeea9979fc0da1cde9e89898932"
+   }
+  ]
+ }
+}

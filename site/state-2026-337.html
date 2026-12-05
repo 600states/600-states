@@ -112,6 +112,10 @@ section{border-top:1px solid #231f27}
    word-break bryter raden, overflow-wrap:anywhere raknar dessutom ner
    min-content - det forsta syns, det andra satter spalten. */
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;letter-spacing:0;word-break:break-all;overflow-wrap:anywhere}
+.ev{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.ev li{display:grid;gap:2px}
+.ev .evd{color:var(--paper-muted);font-size:var(--step-micro)}
+.ev a{word-break:break-all}
 
 /* Verket. Platt, i sin egen geometri, pa samma yta som startsidans falt - och
    lasrutan ar startsidans, hamtad ur field.js och inte kopierad hit. */
@@ -246,6 +250,29 @@ footer p + p{margin-top:10px}
       <p class="fig" data-when-signed><b>Signed.</b> The manifest hash carries a minisign signature, verified by the chain against the published public key at the moment it was written: <span data-signature>&mdash;</span>.</p>
       <p class="fig" data-when-unsigned><b>Not signed.</b> No signature record exists for this day. The hash stands on the timestamp and on the archive, not on our key.</p>
       <p>This field carries <b><span data-distinct>&mdash;</span> distinct colours</b> across its 600 tiles, counted by the build from the frozen manifest.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap block">
+    <h2>Check it yourself</h2>
+    <div class="body">
+      <p>Every file the checks above rest on is published here, unchanged, under a permanent address. Nothing in this list is generated for the page &mdash; these are the archive&rsquo;s own files.</p>
+      <ul class="ev">
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv">600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv</a><span class="evd">The frozen manifest: 600 rows, one per observation, as the three passes agreed them. Everything on this page is counted from it.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256">600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256</a><span class="evd">Its SHA-256. This is the hash the timestamp and the signature are taken over.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots">600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots</a><span class="evd">The OpenTimestamps proof for that hash, in its upgraded form.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256.minisig">600_STATES_2026_337_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256.minisig</a><span class="evd">The minisign signature over the .sha256 file.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_PRE_EMOTION_MANIFEST_v3.4.csv">600_STATES_2026_337_PRE_EMOTION_MANIFEST_v3.4.csv</a><span class="evd">The same 600 observations before classification: what went in, beside what came out.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_TIMESTAMP.json">600_STATES_2026_337_TIMESTAMP.json</a><span class="evd">The stamping record: both steps, their exit codes, and each calendar&rsquo;s block height and merkle root.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_SIGNATURE.json">600_STATES_2026_337_SIGNATURE.json</a><span class="evd">The signing record: what was signed, with which key, and the trusted comment it carries.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_v3.4_CONSENSUS.png.sha256">600_STATES_2026_337_v3.4_CONSENSUS.png.sha256</a><span class="evd">The SHA-256 of the rendered work, so the image itself can be checked.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_INSTRUMENT_COMMITMENT_DISCREPANCY.txt">600_STATES_2026_337_INSTRUMENT_COMMITMENT_DISCREPANCY.txt</a><span class="evd">Where the running instrument stood apart from the committed one that day, and what could not be measured.</span></li>
+        <li><a class="mono" href="evidence/2026-337/600_STATES_2026_337_INSTRUMENT_COMMITMENT_DISCREPANCY_ADDENDUM_1.txt">600_STATES_2026_337_INSTRUMENT_COMMITMENT_DISCREPANCY_ADDENDUM_1.txt</a><span class="evd">What changed in the instrument after this day&rsquo;s classification had begun, written beside the note above rather than into it.</span></li>
+        <li><a class="mono" href="evidence/600states.pub">600states.pub</a><span class="evd">The minisign public key the signature verifies against. The same key for every day.</span></li>
+      </ul>
+      <p>Hash the manifest and compare it to the <span class="mono">.sha256</span>. Verify the signature with minisign against the public key. Upgrade and verify the <span class="mono">.ots</span> with any OpenTimestamps client, and look the block heights up in any explorer.</p>
     </div>
   </div>
 </section>

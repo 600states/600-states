@@ -1,0 +1,53 @@
+600 STATES - STATE 2026/336
+Instrument commitment discrepancy
+
+The series-start commitment was written and timestamped on 1 December 2026,
+before this day was acquired. It names the instrument as commit
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+STATE 2026/336 was acquired and selected on commit
+
+    8c1f01c657bccdce46075a2131c5a6c6a3c470ab
+
+This is the commit STATE 2026/335 also ran on. The distance between the
+commitment and the running instrument is therefore the one already measured
+for that day, and it holds here unchanged:
+
+    site/index.html                    6 lines changed
+    site/labs.html                     3 lines changed
+    tests/test_lasordningen.py       125 lines added
+    tests/test_publika_pastaenden.py  13 lines changed
+
+The git tree hashes of src/, protocols/, deploy/ and config.py are identical
+in both commits. No code path that selects observations, classifies them,
+assigns colour or renders the image differs.
+
+The steps after selection - classification, colour and rendering - had not
+run when this note was written. The commit they run on is recorded in the
+day's own run journal, not here.
+
+The commitment is left exactly as written and timestamped. It is not reissued.
+A commitment rewritten after the day exists is not a commitment.
+
+What was not measured here, and could not be:
+
+git is not installed on the machine that runs the chain. The commit above was
+read from .git/refs/heads/main. That file records what was last checked out.
+It does not record whether the files on disk still match it. For STATE
+2026/335 that second question was answered in another clone where git is
+present; for this day it was not answered at all. A working tree that had
+drifted from its recorded commit would not be visible to this note.
+
+A second known defect is carried into this day deliberately. Measurement
+point 11, the key-present flag, is rewritten by every step that writes to the
+measurement record, so after stamping it will describe the stamping step and
+not the classification. For STATE 2026/335 it ended up false although the
+1 800 paid requests had run with the key present. The same will happen here.
+The defect is recorded, the fix is not built, and the day is run anyway
+rather than held.
+
+Decision carried forward from STATE 2026/335, still not built: commitments
+are to bind a tree hash over src/, protocols/, deploy/ and config.py rather
+than the repository head. That mechanism would also have closed the first gap
+above.

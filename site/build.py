@@ -1265,6 +1265,14 @@ def main(argv):
     print("  %-14s %7d bytes  -> /labs.html" %
           ("labs/index.html", (out / "labs" / "index.html").stat().st_size))
 
+    # BEVISPAKETEN. Hela tradet kopieras som det ar: filerna ar arkivets egna,
+    # frysta vid forankringen, och bygget ska varken rora dem eller valja bland
+    # dem. Verkssidornas "Check it yourself" lankar hit, och ett bygge som
+    # glomde dem vore en sida som pastar en kontroll ingen kan gora.
+    shutil.copytree(HERE / "evidence", out / "evidence", dirs_exist_ok=True)
+    print("  %-14s %d filer" % ("evidence/",
+          len([p for p in (out / "evidence").rglob("*") if p.is_file()])))
+
     # Faltet och lasrutan: en fil, last av bada sidorna. Se site/field.js.
     shutil.copyfile(HERE / "field.js", out / "field.js")
     print("  %-14s %7d bytes" % ("field.js", (out / "field.js").stat().st_size))
