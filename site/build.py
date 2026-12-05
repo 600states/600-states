@@ -1080,10 +1080,10 @@ def main(argv):
     build_data(data_root, out, NYCKEL_315, DYGN_315, "data_2026_315.js", "STATE2026315")
     # SERIENS DYGN, ett varv per post. Saknas ett dygn byggs dess sida inte,
     # och ingenting pekar pa den: states.html raknar sina poster ur arkivet,
-    # och grinden pa verkets sida stannar bygget om ett publicerat verk saknar
-    # sin sida. Saknas seriens FORSTA dygn tas dessutom startsidans lank bort i
-    # samma bygge - en lank till en sida som inte laddades upp ar en 404 pa en
-    # sajt vars hela tes ar sparbarhet.
+    # startsidans fot lanker till det senaste PUBLICERADE verket, och grinden
+    # pa verkets sida stannar bygget om ett publicerat verk saknar sin sida.
+    # En lank till en sida som inte laddades upp vore en 404 pa en sajt vars
+    # hela tes ar sparbarhet.
     #
     # Posterna kopieras hit med sitt sidnamn. Bygget skriver bygg och falt pa
     # kopiorna; SERIEN sjalv ar oforandrad efter ett bygge, sa tva bygg i samma
@@ -1104,7 +1104,6 @@ def main(argv):
         d["falt"] = dygnets_falt(data_root, d["dag"], d["nyckel"], d["dygn"],
                                  talen_d["distinct"])
         print("  %-14s %s, %s" % ("dygnet:", d["falt"]["state_id"], d["falt"]["series"]))
-    forsta = serien[0]
     # VILKA VERK SOM FINNS, en gang och pa ett stalle. Hjalten och states.html
     # laser samma lista: tva rakningar av samma serie vore FYND 004 i verksform.
     publicerade = publicerade_dygn(data_root)
@@ -1168,17 +1167,26 @@ def main(argv):
                 raise SystemExit("hittar ingen plats for slugandelen i " + sida)
             print("  %-14s %d av %d rutor lasta ur webbadressen (S), dygn %s"
                   % ("urladress:", slug, talen["n"], FIELD_DAY))
-            # EN LANK, INTE EN LISTA. Finns dygnet inte tas stycket bort helt:
-            # hellre ingen lank an en lank till ingenting.
-            html = valj(html, sida, "latest" if forsta["bygg"] else None, ("latest",))
+            # EN LANK, INTE EN LISTA, OCH DEN PEKAR PA DET SENASTE VERKET.
+            # Forut pekade den pa seriens forsta dygn med adressen skriven i
+            # kallfilen: foten sade "the most recent day ... 2026/335" medan
+            # hjalten en rad hogre visade 2026/336. Tva pastaenden om samma sak
+            # som inte bada kunde vara sanna - FYND 030:s form, publikt i ett
+            # dygn. Bada laser nu senaste, och adressen fylls av bygget pa
+            # samma satt som hjaltens rutor.
+            #
+            # Stycket star alltid: publicerade ar tom-kontrollerat ovan, sa det
+            # finns alltid ett senaste verk, och grinden pa verkets sida har
+            # redan stannat bygget om det verket saknar sin sida.
+            fh = verkets_falt(data_root, senaste)
+            senaste_sida = verkets_sida(senaste)
+            html = valj(html, sida, "latest", ("latest",))
             html = gate_obruten_produktion(data_root, html, sida)
-            if forsta["bygg"]:
-                html = fyll(html, sida, "latest-id", forsta["falt"]["state_id"])
-                if ('href="/%s"' % forsta["sida"]) not in html:
-                    raise SystemExit("startsidans lank pekar inte pa " + forsta["sida"])
-                print("  %-14s lank till %s" % ("startsidan:", forsta["falt"]["state_id"]))
-            else:
-                print("  %-14s ingen lank till det senaste dygnet" % "startsidan:")
+            html = fyll(html, sida, "latest-id", fh["state_id"])
+            html = fyll_mall(html, sida, {"latest-sida": senaste_sida})
+            if ('href="/%s"' % senaste_sida) not in html:
+                raise SystemExit("startsidans lank pekar inte pa " + senaste_sida)
+            print("  %-14s lank till %s" % ("startsidan:", fh["state_id"]))
             # HJALTEN BAR VERKEN. Stora rutan ar seriens senaste publicerade
             # verk och rullar av sig sjalv nar nasta dygn forankras; den mindre
             # ar det NAST senaste. Finns bara ett verk star ett kalibreringsverk
@@ -1189,7 +1197,7 @@ def main(argv):
             # ETIKETTEN SAGER PREVIOUS, inte yesterday's: fran januari
             # publiceras verken en manad efter sitt observationsdygn, och da
             # vore gardagens osant. Ordet star i kallfilen, skalet star har.
-            fh = verkets_falt(data_root, senaste)
+            # fh ar redan last ovan, till foten - samma verk, samma falt.
             ensam = len(publicerade) < 2
             html = valj(html, sida, "kalibrering" if ensam else "tva-verk",
                         ("tva-verk", "kalibrering"))
