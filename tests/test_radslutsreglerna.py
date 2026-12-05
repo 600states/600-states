@@ -96,14 +96,39 @@ def test_ordningen_i_filen_satter_skyddet_sist():
 def test_ingen_sparad_kallfil_bar_crlf_i_indexet():
     """eol=lf styr utcheckningen; det har provar vad som faktiskt ligger
     LAGRAT. En commit med CRLF i indexet gor repot plattformsberoende igen."""
+    # site/evidence/ ar INTE kallfiler. Det ar arkivets egna bytes, och tre
+    # av dem hashar till en .sha256 som ligger i ett Bitcoinblock.
+    # Normaliseras de till LF i lagringen skriver nasta utcheckning LF ocksa
+    # har, och det publicerade manifestet hashar da inte langre till sin
+    # forankrade summa - samma fel som bevisavsnittet skrevs for att ratta,
+    # en niva ned. De lyder darfor samma regel som protocols/: -text i
+    # .gitattributes, och undantagna har. Funnen av Code vid git add
+    # 2026-12-05.
     fel = []
     for rad in git("ls-files", "--eol", "--", "src", "site", "tests").splitlines():
         if not rad.strip():
             continue
         delar = rad.split(None, 3)
-        if len(delar) == 4 and delar[0] == "i/crlf":
+        if len(delar) == 4 and delar[0] == "i/crlf" and not delar[3].startswith("site/evidence/"):
             fel.append(delar[3])
     assert not fel, "dessa filer bar CRLF i indexet: " + ", ".join(fel)
+
+
+def test_bevisfilerna_normaliseras_inte():
+    """Undantaget ovan ar ett hal om ingen provar att det TACKS av en regel.
+
+    Varje fil under site/evidence/ ska bara attributet -text, alltsa vara
+    undantagen fran eol=lf. Saknas raden i .gitattributes skrivs manifestens
+    bytes om vid nasta utcheckning, och de hashar inte langre till sin egen
+    .sha256 - den summa som ligger forankrad i blockkedjan.
+    """
+    rader = [r for r in git("ls-files", "--eol", "--", "site/evidence").splitlines()
+             if r.strip()]
+    assert rader, "inga filer under site/evidence - provet har inget att prova"
+    utan = [r.split(None, 3)[3] for r in rader
+            if "attr/-text" not in r and "attr/text=auto" in r]
+    assert not utan, ("dessa bevisfiler ar inte undantagna fran "
+                      "radslutsnormaliseringen: " + ", ".join(utan))
 
 
 def test_kontrollprov_matningen_hittar_crlf_nar_det_finns():

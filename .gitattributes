@@ -16,6 +16,15 @@ protocols/** -text
 # den publicerade, och minisign laser filen rad for rad.
 600states.pub -text
 
+# Bevispaketen pa verkssidorna ar arkivets egna bytes, inte kallfiler. Samma
+# skal som ovan, och harskarpare: tre av dem - dygnens konsensusmanifest - ar
+# CRLF och hashar till en .sha256 som ligger forankrad i ett Bitcoinblock.
+# text=auto gav varningen "CRLF will be replaced by LF the next time Git
+# touches it" vid incheckningen 2026-12-05, och eol=lf styr utcheckningen: utan
+# den har raden skriver nasta utcheckning LF aven pa Windows, och det
+# publicerade manifestet hashar inte langre till sin egen summa.
+site/evidence/** -text
+
 # Typsnitten i tools/fonts/ ar binara filer vars bytes bestammer bokens
 # sha256. SIST I FILEN: sista traffen vinner, och raden far inte hamna
 # fore den generella regeln - se tests/test_radslutsreglerna.py.
