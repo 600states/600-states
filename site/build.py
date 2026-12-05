@@ -1183,9 +1183,11 @@ def main(argv):
             html = valj(html, sida, "latest", ("latest",))
             html = gate_obruten_produktion(data_root, html, sida)
             html = fyll(html, sida, "latest-id", fh["state_id"])
+            # Ingen kontroll av adressen har: den skulle jamfora bygget med sig
+            # sjalvt nu nar raden ovanfor skriver in den. Skyddet ligger i
+            # fyll_mall(), som stannar bygget om platshallaren saknas i kallan,
+            # och i gate_inga_platshallare(), som fangar en ofylld.
             html = fyll_mall(html, sida, {"latest-sida": senaste_sida})
-            if ('href="/%s"' % senaste_sida) not in html:
-                raise SystemExit("startsidans lank pekar inte pa " + senaste_sida)
             print("  %-14s lank till %s" % ("startsidan:", fh["state_id"]))
             # HJALTEN BAR VERKEN. Stora rutan ar seriens senaste publicerade
             # verk och rullar av sig sjalv nar nasta dygn forankras; den mindre
