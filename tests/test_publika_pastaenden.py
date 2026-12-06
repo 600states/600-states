@@ -48,6 +48,7 @@ sys.path.insert(0, str(ROT))
 
 KALLAN = ROT / "site"
 DIST = KALLAN / "dist"
+BOKEN = ROT / "tools" / "bygg_bok.py"
 
 # En rad per tillbakadragen formulering ur MESSAGE_BANK 0.1. Skalet star i
 # docstringen ovan och i 0.1; har star bara det som kan falla.
@@ -103,6 +104,14 @@ MONSTER = (
     (">the first state<",
      'MESSAGE_BANK 0.1, 2026-12-01: aven som ren etikett - en navlank som '
      'heter "The first State" pastar att det finns en. Skriv "Day one".'),
+
+    # --- 2026-12-06: boken in i grinden ---------------------------
+    ("published the same day",
+     'MESSAGE_BANK 0.1: "its manifest hashed and published the same day" '
+     '- manifestet fryses och hashas NAR DYGNET STANGT, och ingenting '
+     'publiceras dagligen. Samma pastaende togs bort fran sajten '
+     '2026-11-22, FYND 018. Skriv "rendered deterministically from the '
+     'frozen manifest. The same manifest always gives the same image."'),
 )
 
 
@@ -115,6 +124,18 @@ def normalisera(text: str) -> str:
     for den rad som faktiskt gommde sig.
     """
     return re.sub(r"\s+", " ", htmllib.unescape(unquote(text))).lower()
+
+
+def normalisera_kallkod(text: str) -> str:
+    """Python skarvar langa strangar over flera rader. Mellan fragmenten
+    star ett citattecken, en radbrytning och ett citattecken till, och en
+    mening delad dar ar osynlig for ett monster skrivet som en mening.
+    Citattecknen bort forst, sedan samma normalisering som for HTML.
+
+    Utan det har steget provar testet nedan ingenting alls for de tva
+    pastaenden som faktiskt star skarvade i generatorn.
+    """
+    return normalisera(re.sub(r"[\"']", "", text))
 
 
 def brott_i(text: str):
@@ -162,6 +183,33 @@ def test_ingen_tillbakadragen_formulering_i_bygget():
                        "python site/build.py\n" + "\n".join(brott))
 
 
+def test_ingen_tillbakadragen_formulering_i_bokens_generator():
+    """Boken ar publik text och gar till TRYCK.
+
+    MESSAGE_BANK avsnitt 0: grinden tacker varje yta en lasare nar, och
+    0.7 behandlar boken sarskilt. Provet laste site/ och site/dist och
+    aldrig generatorn. Tre tillbakadragna formuleringar stod i PDF:en som
+    byggdes 2026-12-06, en av dem rattad bort fran sajten fem dagar
+    tidigare. Upptackten var en slump - generatorn lastes av ett annat
+    skal. En regel som inte kan falla en korning ar ett onskemal.
+    """
+    assert BOKEN.exists(), "tools/bygg_bok.py saknas - provet provar ingenting"
+    traff = brott_i(normalisera_kallkod(BOKEN.read_text(encoding="utf-8")))
+    assert not traff, ("tillbakadragen formulering i bokens generator:\n  "
+                       + "\n  ".join("%s: %s" % (m, s) for m, s in traff))
+
+
+def test_strangskarven_gommer_ingenting():
+    """DETTA AR SKALET TILL normalisera_kallkod. Sa har star meningen i
+    generatorn, och sa har ser den ut for ett vanligt monster."""
+    skarvad = ('"of the monitored global news flow, reviewed for qualifying "\n'
+               '     "information states.", white),')
+    assert not brott_i(skarvad), \
+        "skarven var ingen skarv - provet provar fel sak"
+    assert brott_i(normalisera_kallkod(skarvad)), \
+        "skarvad mening slipper forbi grinden"
+
+
 # --- att grinden kan falla, och inte faller pa fel sak ------------------
 
 def test_procentkodningen_gommer_ingenting():
@@ -206,7 +254,12 @@ def test_grinden_faller_inte_pa_nagot_annat():
                 "A settled question is not reopened by asking",
                 "Begins 1 December 2026",
                 "The 335th is the first that can be",
-                "The 336th will be next"):
+                "The 336th will be next",
+                # 2026-12-06: bokens beslutade lydelser.
+                "rendered deterministically from the frozen manifest. "
+                "The same manifest always gives the same image.",
+                "A calibration work. Not a State, and it will not become one.",
+                ):
         assert not brott_i(ren), "falskt positiv: " + ren
 
 
@@ -229,7 +282,11 @@ def test_varje_monster_kan_falla():
                "the first state, 2026/335":
                    "The first State, 2026/335, is observed on 1 December 2026",
                ">the first state<": '<a href="#first">The first State</a>',
-               "opening notice": "Get the opening notice"}
+               "opening notice": "Get the opening notice",
+               # 2026-12-06: boken. Strangen ar den som faktiskt stod i
+               # tools/bygg_bok.py och som grinden fallde pa.
+               "published the same day":
+                   "its manifest hashed and published the same day"}
     assert set(exempel) == {m for m, _ in MONSTER}, (
         "MONSTER och exempellistan har glidit isar - varje monster ska ha "
         "en strang som visar att det kan falla")

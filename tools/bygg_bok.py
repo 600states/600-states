@@ -63,8 +63,15 @@ from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROT))
+sys.path.insert(0, str(ROT / "src"))
 
 import config  # noqa: E402
+
+# SERIESTARTEN STAR EN GANG, I KEDJAN. Omslaget behover veta om verket ar ett
+# seriedygn eller ett kalibreringsverk, och i_serien() ar jamforelsen kedjan
+# redan gor. Ett eget datum har vore samma tal pa tva stallen - FYND 004 - och
+# det glider isar den dag bara det ena andras.
+from pool_evidence import i_serien  # noqa: E402
 
 from reportlab import rl_config  # noqa: E402
 from reportlab.lib.colors import Color, HexColor, white  # noqa: E402
@@ -500,6 +507,15 @@ def titelsida(c, state_id, datum):
     c.drawString(x0, 70 * mm, datum)
     c.setFont("S", 7.5)
     c.setFillColor(GRA_LJUS)
+    # KALIBRERINGSVERKET MARKS PA OMSLAGET. Sajtens egen lydelse, ordagrant,
+    # och alltsa redan genom claims gate. Raden markerar VERKET och inte dagen.
+    # Dygnet harleds ur state_id, samma kalla som det frysta datumet ovan, och
+    # gransen ar kedjans i_serien() - inte ett datum skrivet har.
+    # Graden och fargen ar bottenradens egna, satta tva rader upp: samma
+    # tystnad, och inget andra stalle som kan sattas om.
+    if not i_serien(dygnsdatum(state_id)[0].strftime("%Y%m%d")):
+        c.drawString(x0, 60 * mm,
+                     "A calibration work. Not a State, and it will not become one.")
     c.drawString(x0, 20 * mm,
                  "600 observations. One day. One irreversible visual state.")
     c.showPage()
@@ -508,16 +524,16 @@ def titelsida(c, state_id, datum):
 PANEL = [
     ("24 hours",
      "of the monitored global news flow, reviewed for qualifying "
-     "information states.", white),
+     "observations.", white),
     ("600 observations",
-     "frozen before any colour exists. The same event is allowed. The same "
-     "information state is not.", white),
+     "frozen before any colour exists. The same event is allowed. "
+     "Near-identical wording is not.", white),
     ("1 800 readings",
      "every observation classified three times, independently. The tile "
      "carries the consensus.", SVART),
     ("1 image",
-     "rendered deterministically, its manifest hashed and published the "
-     "same day.", SVART),
+     "rendered deterministically from the frozen manifest. The same "
+     "manifest always gives the same image.", SVART),
 ]
 PANELFARG = [HexColor("#2F5B8C"), HexColor("#7B2C3B"),
              HexColor("#E3BE4E"), white]
