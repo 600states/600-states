@@ -7,7 +7,7 @@ rules below are not tidiness preferences. Most of them exist because breaking
 them silently destroys the project's only real asset: that a finished State can
 be shown to be a consequence of the method rather than of taste.
 
-## Never propose changing
+## Never propose changing — binding from 2026-11-05
 
 - **Colour protocol v0.4** (`src/color_protocol.py`). Constants, weights,
   thresholds and clamps are frozen. No simplification, no vectorisation that
@@ -19,7 +19,7 @@ be shown to be a consequence of the method rather than of taste.
 - **Validation thresholds** (0.90, 0.95, 0.25, 25, 15 and others). They are
   evidence with measurements behind them, not magic numbers to clean up.
 
-## The architecture rule that must not be optimised away
+## The architecture rule that must not be optimised away — binding from 2026-11-05
 
 Selection is frozen **before** emotion classification, and the colour model is
 unreachable until the 600-observation manifest is frozen.
@@ -34,7 +34,7 @@ Never merge them, even when it would mean fewer lines. **The separation is the
 function.** `tests/test_separation.py` imports each program in its own
 interpreter and fails if either side reaches the other.
 
-## The day is always a parameter
+## The day is always a parameter — binding from 2026-11-05
 
 Every step takes the observation day as an argument (`YYYYMMDD`, UTC). A daily
 run and a run of an older day must take exactly the same path, or the days are
@@ -93,18 +93,18 @@ a `state_id` string anywhere else — the format drifted from `2026/001` to
 `2026-001` once already, and because `state_id` feeds the `observation_id`
 hash, every identifier in that generation changed.
 
-## Runs must be idempotent
+## Runs must be idempotent — binding from 2026-11-05
 
 The same day run twice gives an identical result and does not duplicate or
 overwrite frozen artefacts. An interruption must not leave a half-written
 manifest: all manifest writes go through `src/atomic.py`.
 
-## Determinism outranks performance
+## Determinism outranks performance — binding from 2026-11-05
 
 If a proposal could change output bit-for-bit, do not put it forward.
 Embeddings lost to lexical clustering for this reason, and were rejected.
 
-## The classifier's locked parameters
+## The classifier's locked parameters — binding from 2026-11-05
 
 Model id, prompt sha256, spec sha256, batch size — and **thinking is off**.
 `src/classify.py` sends `thinking={"type": "disabled"}` and writes
@@ -123,7 +123,7 @@ default, those tokens count against `max_tokens`, and the first call returned
 text. The answer was not cut off. It never started. Raising `max_tokens` would
 not have fixed that — the ceiling is a separate question, settled below.
 
-## The classifier's output ceiling and output format
+## The classifier's output ceiling and output format — binding from 2026-11-05
 
 `max_tokens` is 32000, and that number is measured. With thinking off, 16000
 output tokens produced 41-42 complete rows out of 60 on all three attempts
@@ -155,7 +155,7 @@ saved — and the raw response is written to
 `classifier_passes/FAILED_*.txt`. If it happens, it is a measurement: record
 it, do not make the parser more forgiving.
 
-## The two things `parse()` settles before `validate()` sees a row
+## The two things `parse()` settles before `validate()` sees a row — binding from 2026-11-05
 
 Both were measured on batch 01 of 2026/308 on 2026-11-05, and both are decided
 in `src/classify.py` before validation — never by softening validation.
@@ -198,7 +198,7 @@ new code: primary diverged **0** times, secondary 3 and 1.
 `src/consensus.py` is untouched. It reads `primary_emotion` and
 `secondary_emotion` from the pass files and now always gets derived values.
 
-## The run record grows; it is never overwritten
+## The run record grows; it is never overwritten — binding from 2026-11-05
 
 A day's thirty calls are taken in several rounds — `--budget` is the normal
 mode for a resumable run — so the record is read, this round's calls are
@@ -229,7 +229,7 @@ differs — a different instrument half way through a day means the day cannot
 become a work. The gate runs before the calls, not at the write: discovering
 the swap at the write means the money is already spent.
 
-## An ugly day is a valid result
+## An ugly day is a valid result — binding from 2026-11-05
 
 Output that looks bad is not a bug to fix. Nothing may be made prettier by
 hand, no tile substituted, no composition rebalanced. If a State looks dull or
@@ -238,7 +238,7 @@ before the day began — and it is the strongest evidence the method is real.
 
 Never propose a change whose justification is that the image would look better.
 
-## The chain of traceability may never be shortened
+## The chain of traceability may never be shortened — binding from 2026-11-05
 
 news item -> observation -> emotion -> colour
 
@@ -247,7 +247,7 @@ evidence capture behind the URL, the three classifier passes behind the
 consensus, the frozen formula behind the hex. Do not collapse a step, cache
 away an intermediate, or drop a column because nothing reads it yet.
 
-## The manifest version names a shape: write `V`, read `frozen()`
+## The manifest version names a shape: write `V`, read `frozen()` — binding from 2026-11-10
 
 `v3.2` has 17 columns in the pre-emotion manifest, `v3.3` has 19. Two shapes
 under one version name is what made "Execution Spec v2.2" useless as a
@@ -275,7 +275,7 @@ A day that was produced under an older version cannot be half re-run: colour
 and render would write `V` beside its older manifests. Produce it whole, or
 leave it alone.
 
-## Two `basis()`, and only one of them is the series
+## Two `basis()`, and only one of them is the series — binding from 2026-11-10
 
 `capture_state.basis()` belongs to the pilot path. It can return three levels
 and `CAPTURED_IN_WINDOW` is not among them, because that path fetches long
@@ -308,7 +308,7 @@ level, and it runs on the rows in memory, before the manifest is written. The
 field existed in the working file and was dropped at the freeze for three days
 before anyone looked; see FINDING 011.
 
-## `protocols/` is a copy; the archive is the source
+## `protocols/` is a copy; the archive is the source — binding from 2026-11-20
 
 The twelve frozen constants are published in `protocols/` so that whoever
 clones the repository to check the instrument holds the documents the run was
@@ -335,7 +335,7 @@ put `protocols/** -text` above `* text=auto eol=lf` and the general rule overrid
 it, the frozen copies get normalised, and the published SHA-256 stops matching the
 file it names. Checked by `tests/test_radslutsreglerna.py`.
 
-## This repository is public
+## This repository is public — binding from 2026-11-05
 
 Never commit, in code, comments, documentation, test fixtures or commit
 messages:
@@ -384,7 +384,7 @@ exact text matched, and the reason. The same string elsewhere passes; another
 string under the same pattern falls. A filename allowlisted once stays
 allowlisted on the day the file contains something else.
 
-## Where documentation and code disagree, code wins — and say so
+## Where documentation and code disagree, code wins — and say so — binding from 2026-11-05
 
 One open divergence and two resolved. Do not "fix" the code to match the documents:
 
@@ -409,13 +409,13 @@ One open divergence and two resolved. Do not "fix" the code to match the documen
 
 If you find another, report it. Do not resolve it in a commit.
 
-## May be reviewed and cut hard
+## May be reviewed and cut hard — binding from 2026-11-05
 
 I/O, paths, CLI arguments, logging, error messages. Duplicated code between
 steps. Dependencies — is `pandas` or `sklearn` justified, or does stdlib do it?
 Dead code and unused imports.
 
-## Style
+## Style — binding from 2026-11-05
 
 Code comments and commit messages are in Swedish, written without diacritics
 (`foljer`, not `följer`) to match the existing codebase. Commit messages state
@@ -777,7 +777,7 @@ is right and the venv is what gets fixed. When the reference version changes,
 it changes in `deploy/Dockerfile` first, on purpose, in its own commit, and the
 venv is brought after it.
 
-## Tests
+## Tests — binding from 2026-11-05
 
 Dependencies live in a virtual environment inside the repository, with locked
 versions in `requirements.txt`. The daily run goes on for years on one machine,
