@@ -224,6 +224,17 @@
 
     paint();
     visaUrAdressen();
+    // FALTET SCROLLAS IN I VYN VID INLADDNING, och bara da. #tN ar inget
+    // element-id, sa webblasaren hittar ingenting att hoppa till: en lank
+    // utifran valde ratt ruta men lamnade lasaren hogst upp, med faltet
+    // utanfor vyn. Scrollen star HAR och inte i visaUrAdressen(), som ocksa
+    // kors vid hashchange: star lasaren redan vid faltet och klickar en ruta,
+    // eller trycker bakat, far sidan inte hoppa under handerna pa hen.
+    // cur ar -1 om adressen saknar giltig ruta, sa en sida utan #tN star still.
+    // Ankaret ar canvasen, och marginalen under den klistrade toppraden ligger
+    // pa #fieldcv i sidans CSS. Samma vag som verkslistans valjare:
+    // scrollIntoView, inte en adressandring, alltsa ingen historikpost.
+    if(cur >= 0) cv.scrollIntoView(true);
     addEventListener('hashchange', visaUrAdressen);
     var queue = function(){ if(!pending){ pending = true; requestAnimationFrame(function(){ paint(); }); } };
     if(window.ResizeObserver){

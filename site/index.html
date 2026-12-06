@@ -100,7 +100,13 @@ img{display:block;max-width:100%}
 .board{padding:var(--gap);display:grid;gap:var(--gap);grid-template-rows:auto auto;align-content:start;height:calc(100svh - (var(--topp) + var(--gap)))}
 /* Ankarhopp far inte lagga rubriken under den klistrade raden: radens hojd
    och ramen pa bada sidor om den. */
-section[id]{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
+section[id],#fieldcv{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
+/* Och nar menyn bryter till tva rader ar den 116px, inte 68px: samma tal
+   och samma skal som pa verkssidorna, som visar samma falt ur samma
+   field.js. Galler sidans alla ankare - de landade under menyn forut. */
+@media (max-width:860px){
+  section[id],#fieldcv{scroll-margin-top:calc(56px + 44px + 3 * var(--gap))}
+}
 .tile{background:var(--surface);overflow:hidden;position:relative}
 
 /* MENY */

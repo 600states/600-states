@@ -145,6 +145,12 @@ section{border-top:1px solid #231f27}
 .field-keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* taste-skill-ignore: visually hidden keyboard layer, not a rule */
 .field-keys button{position:absolute;width:1px;height:1px;border:0;padding:0;margin:0} /* taste-skill-ignore: visually hidden, not a rule */
 #fieldcv{display:block;margin-inline:auto;max-width:100%;cursor:pointer}
+/* ANKARMARGINALEN. Faltet scrollas in i vyn nar adressen bar en ruta, och
+   rubriken under den gar att lanka till. Toppraden ar klistrad och 68px hog
+   - var(--topp) plus omslagets ovre gap - sa utan marginalen star faltets
+   overkant bakom den: 3,3 av dess 20 rader. Samma uttryck som startsidans
+   ankare, radens hojd plus ett gap luft. */
+#fieldcv,#work{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
 .field-keys:focus-visible + #fieldcv{outline:3px solid var(--accent);outline-offset:4px}
 .field-cap{margin-top:24px;font-size:var(--step-small);color:var(--paper-muted);max-width:72ch}
 .readout{background:#f2f0ee;padding:clamp(16px,1.3vw,22px);padding-left:calc(clamp(16px,1.3vw,22px) + 10px);min-height:0;position:sticky;top:32px}
@@ -177,6 +183,15 @@ footer{border-top:1px solid #231f27;padding:48px 0 72px;font-size:var(--step-mic
 footer p + p{margin-top:10px}
 
 @media (max-width:860px){
+  /* TOPPRADEN AR TVA RADER HAR, uppmatt 116px mot 68px pa dator, sa
+     marginalen ovan racker inte: den dolde 40px av faltets overkant.
+     56px logotyprad + var(--gap) radgap + 44px navrad + var(--gap) i
+     omslagets padding ger raden, och ett gap till ar luften. Talen star i
+     menyblocket, som bygget for in ur index.html vid samma brytpunkt.
+     shortcut: under ca 340px wrappar navigationen till en rad till och
+     raden blir 168px - da racker inte heller detta tal. Ska den bredden
+     stamma far field.js mata .topbar-wrap i stallet for att CSS gissar. */
+  #fieldcv,#work{scroll-margin-top:calc(56px + 44px + 3 * var(--gap))}
   .open{grid-template-columns:1fr}
   .block{grid-template-columns:1fr;gap:18px}
   .field-layout{grid-template-columns:1fr}
@@ -279,7 +294,7 @@ footer p + p{margin-top:10px}
 
 <section class="field-sec">
   <div class="wrap inner">
-    <h2>The work</h2>
+    <h2 id="work">The work</h2>
     <p class="field-cap">600 observations of that day, in chronological order, left to right and top to bottom. Nothing has been moved, nothing composed, no colour chosen. Click any square to read the observation behind it.</p>
     <div class="field-layout">
       <div>
