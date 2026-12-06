@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-05T18:43:17Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-06T14:08:40Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 3,
+   "utskrift": "Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://btc.calendar.catallaxy.com\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_338/600_STATES_2026_338_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261204",
+ "state_id": "2026/338",
+ "manifest": "600_STATES_2026_338_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "8df52cfc23d50290723dea2089620a9737bc07fb9ea92a3b7974374d96a47422",
+ "stampel": {
+  "ots": "600_STATES_2026_338_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "0b2a4e658fbcdd2772e05cbbc24850cc7ef9d72f5b29b242bd5dc75cada74afb",
+  "klient": "v0.8.0",
+  "at": "2026-12-05T18:43:17Z"
+ },
+ "forankring": {
+  "at": "2026-12-06T14:08:40Z",
+  "ots_sha256": "e6ce0c04e88edce24adc4b459d0874432e90f47aa635eb438a593a3a3ca6171a",
+  "kalendrar": [
+   {
+    "block_height": 978921,
+    "merkle_root": "364431b590abb7b5f43ef0f3b21978dd8f8b90388d5f34f6369c3f582230a374"
+   },
+   {
+    "block_height": 978923,
+    "merkle_root": "73642e4a82ffc22b19f53ffd42cd524b704159aca50c7f57df9f70cc7aaa06bf"
+   },
+   {
+    "block_height": 978935,
+    "merkle_root": "b6dbbb32b3a930ed472f997275e8178232e861acdd82c074c1a326609ca97013"
+   }
+  ]
+ }
+}
