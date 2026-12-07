@@ -20,6 +20,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import config
 import statepaths as sp
 import pool_evidence
+# Rutnatets bredd, ur Grid Specification v1.0 dar renderingen hamtar den.
+# Rutlistan raknar rad och kolumn med samma tal som lagger ut rutorna i bilden:
+# en egen bredd har hade kunnat peka ut en annan plats an verket visar.
+from render import COLS as RUTOR_X
 
 HERE = Path(__file__).resolve().parent
 
@@ -739,6 +743,45 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
     return html
 
 
+def bygg_rutlistan(html: str, sida: str, payload: dict) -> str:
+    """En rad per ruta under faltet: nummer, plats i rutnatet, observationen.
+
+    SKALET: faltet svarar en ruta i taget. Sexhundra klick ar ingen lasning,
+    ingenting gar att skumma, och det som bara finns i en canvas finns inte for
+    en sokmotor eller for den som laser utan skript. Listan ar samma sexhundra
+    rader i samma ordning, i sidans egen kalla.
+
+    MALLEN STAR I KALLFILEN, som i bygg_states(): bygget upprepar den och fyller
+    dess varden. Det skriver ingen markup och ingen mening sjalvt.
+
+    RADERNA KOMMER UR PAYLOADEN som redan byggts till data_<nyckel>.js. En egen
+    lasning av manifestet hade varit samma sexhundra texter ur tva kallor, och
+    de hade kunnat sluta saga olika saker - FYND 004:s form.
+
+    RAD OCH KOLUMN RAKNAS, de lagras ingenstans. Talet kommer ur RUTOR_X, se
+    importen hogst upp.
+    """
+    m = re.search(r"[ \t]*<li\b[^>]*\bdata-mall\b[^>]*>.*?</li>\n", html, re.S)
+    if not m:
+        raise SystemExit("hittar ingen radmall for rutlistan i " + sida)
+    mall = m.group(0).replace(" data-mall", "")
+
+    rader = [fyll_mall(mall, sida, {"n": i,
+                                    "rad": (i - 1) // RUTOR_X + 1,
+                                    "kol": (i - 1) % RUTOR_X + 1,
+                                    "text": t[1]})
+             for i, t in enumerate(payload["tiles"], 1)]
+    html = html[:m.start()] + "".join(rader) + html[m.end():]
+    # GRINDEN RAKNAR PA KLASSEN och inte pa strangen mallen hittades med: en
+    # grind som kanner igen raderna pa data-mall kunde aldrig rakna fel.
+    n = html.count('<li class="obs"')
+    if n != payload["n"]:
+        raise SystemExit("%s: rutlistan bar %d rader men dygnet har %d rutor"
+                         % (sida, n, payload["n"]))
+    print("  %-14s %d rader under faltet" % ("rutlistan:", n))
+    return html
+
+
 def bevishash(pre: dict, obs: str, ruta) -> str:
     """Rutans bevishash ur pre-manifestet. Tom strang dar ingen sida kunde hashas.
 
@@ -1077,7 +1120,8 @@ def main(argv):
     talen = build_data(data_root, out)
     # Kalibreringsverkets egen datafil, samma funktion och samma kontroller.
     # En andra vag hit vore en andra definition av vad en ruta ar.
-    build_data(data_root, out, NYCKEL_315, DYGN_315, "data_2026_315.js", "STATE2026315")
+    talen_315 = build_data(data_root, out, NYCKEL_315, DYGN_315,
+                           "data_2026_315.js", "STATE2026315")
     # SERIENS DYGN, ett varv per post. Saknas ett dygn byggs dess sida inte,
     # och ingenting pekar pa den: states.html raknar sina poster ur arkivet,
     # startsidans fot lanker till det senaste PUBLICERADE verket, och grinden
@@ -1092,6 +1136,7 @@ def main(argv):
     for d in serien:
         d["bygg"] = dygnet_finns(data_root, d["dag"], d["nyckel"], d["dygn"])
         d["falt"] = None
+        d["rutor"] = None
         if not d["bygg"]:
             print("  %-14s %s finns inte i arkivet an - %s byggs inte"
                   % ("NOTERA:", sp.state_id(d["dag"]), d["sida"]))
@@ -1103,6 +1148,8 @@ def main(argv):
         # over samma manifest vore samma varde pa tva stallen - FYND 004.
         d["falt"] = dygnets_falt(data_root, d["dag"], d["nyckel"], d["dygn"],
                                  talen_d["distinct"])
+        # Rutlistan under faltet laser samma payload som nyss blev datafilen.
+        d["rutor"] = talen_d
         print("  %-14s %s, %s" % ("dygnet:", d["falt"]["state_id"], d["falt"]["series"]))
     # VILKA VERK SOM FINNS, en gang och pa ett stalle. Hjalten och states.html
     # laser samma lista: tva rakningar av samma serie vore FYND 004 i verksform.
@@ -1237,9 +1284,11 @@ def main(argv):
                 raise SystemExit("hittar ingen plats for reproduktionstalet i " + sida)
             print("  %-14s %d av 600 rutor reproducerar ur protokollet, dygn 2026/%s"
                   % ("farg:", r, DYGN_315))
+            html = bygg_rutlistan(html, sida, talen_315)
         verk = next((d for d in serien if d["sida"] == sida), None)
         if verk:
             html = fyll_verkssidan(html, sida, verk["falt"])
+            html = bygg_rutlistan(html, sida, verk["rutor"])
         if sida == "labs.html":
             d = distinkta_farger(data_root, LABS_DAY, LABS_DIR)
             html, k = re.subn(r"(<span data-distinct-2026-%s>)[^<]*(</span>)" % LABS_DAY,

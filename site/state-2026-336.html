@@ -178,6 +178,28 @@ section{border-top:1px solid #231f27}
 .readout dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .readout dd a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .field-sec .src-note{margin-top:18px;font-size:var(--step-micro);line-height:1.45;color:var(--paper-muted);max-width:72ch}
+/* SEXHUNDRA RADER ATT SKUMMA. Faltet svarar en ruta i taget, sa det som star
+   i verket gar inte att overblicka och inte att soka i. Listan ar samma
+   observationer i samma ordning. Den ar stangd fran borjan och tar da en rad:
+   details ar plattformens egen, alltsa ingen vippa att skriva och inget
+   skript att ladda - och innehallet star i kallan aven nar den ar stangd. */
+.tiles{margin-top:40px;border-top:1px solid rgba(16,16,20,0.16)}
+.tiles > summary{padding:18px 0;font-size:var(--step-small);font-weight:500;cursor:pointer}
+.tiles ol{margin:0;padding:0 0 8px;list-style:none}
+/* Raden ar ett rutnat och ingen textrad: numret och platsen star i egna
+   kolumner och ligger darfor under varandra hela listan igenom. Tabulara
+   siffror av samma skal - proportionella gor kolumnen ojamn over 600 rader. */
+.tiles a{display:grid;grid-template-columns:3.5em 10.5em 1fr;gap:2px 16px;padding:10px 0;border-top:1px solid rgba(16,16,20,0.1);color:inherit;text-decoration:none;font-size:var(--step-small);line-height:1.5}
+.tiles a:hover{background:rgba(16,16,20,0.045)}
+.tiles .n,.tiles .rc{font-variant-numeric:tabular-nums}
+.tiles .n{font-weight:600}
+.tiles .rc{color:var(--paper-muted);font-size:var(--step-micro)}
+/* EN OAVBRUTEN STRANG FAR INTE SATTA TEXTSPARETS BREDD. Langsta token i
+   de fem dygnen ar 23 tecken, uppmatt 2026-12-07, men ett 1fr-spar tar
+   sin bredd ur min-content: en adress eller en hash i en observation
+   hade dragit ut hela listan. Samma fel som matts pa 390px 2026-12-03,
+   och word-break racker inte - bara overflow-wrap raknar ner den. */
+.tiles .o{overflow-wrap:anywhere}
 
 footer{border-top:1px solid #231f27;padding:48px 0 72px;font-size:var(--step-micro);color:var(--dim)}
 footer p + p{margin-top:10px}
@@ -195,6 +217,11 @@ footer p + p{margin-top:10px}
   .open{grid-template-columns:1fr}
   .block{grid-template-columns:1fr;gap:18px}
   .field-layout{grid-template-columns:1fr}
+  /* Platsen far sin egen rad bredvid numret och observationen hela
+     bredden under: tre kolumner pa en telefon ger tre tecken per rad
+     i den som bar texten. */
+  .tiles a{grid-template-columns:3.5em 1fr}
+  .tiles .o{grid-column:1 / -1}
   /* Ingen sticky, alltsa ingen positionerad forfader: bandet maste tillbaka
      i flodet, annars hamnar det pa sidan i stallet for pa panelen. */
   .readout{position:static;min-height:0;padding-left:clamp(16px,1.3vw,22px)}
@@ -329,6 +356,22 @@ footer p + p{margin-top:10px}
         </dl>
       </aside>
     </div>
+    <!-- SEXHUNDRA RADER, I FALTETS EGEN ORDNING. Verket svarar en ruta i
+         taget, och sexhundra klick ar ingen lasning: det som bara finns i en
+         canvas gar varken att skumma eller att hitta med en sokmotor. Raden
+         lanker till sin egen ruta - #tN ar faltets adress for ruta N, samma
+         adress som bokens QR-koder bar.
+         MALLEN STAR HAR OCH BYGGET UPPREPAR DEN. Raderna kommer ur
+         data_<nyckel>.js, som redan byggs; de skrivs inte in i kallfilen.
+         Rad och kolumn raknas ur rutnumret mot rutnatets bredd och lagras
+         ingenstans - tva lagrade tal till per ruta hade varit samma uppgift
+         pa tva stallen. -->
+    <details class="tiles">
+      <summary>All 600 observations, in the order they happened</summary>
+      <ol>
+        <li class="obs" data-mall><a href="#t{v-n}"><span class="n">{v-n}</span><span class="rc">row {v-rad}, column {v-kol}</span><span class="o">{v-text}</span></a></li>
+      </ol>
+    </details>
   </div>
 </section>
 

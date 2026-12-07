@@ -217,24 +217,35 @@
     // En adress utan ruta gor ingenting, precis som vid load: urAdressen() ger
     // -1 bade for inget fragment och for ett utanfor intervallet, och det ska
     // vara tyst - inte slappa en ruta nagon just last.
+    //
+    // FALTET SCROLLAS IN I VYN VARJE GANG ADRESSEN PEKAR UT EN RUTA, alltsa
+    // bade vid load och vid hashchange. #tN ar inget element-id, sa
+    // webblasaren hittar ingenting att hoppa till: utan raden valjer en lank
+    // ratt ruta men lamnar lasaren dar hen stod, med faltet utanfor vyn.
+    //
+    // RADEN LAG UTANFOR DEN HAR FUNKTIONEN TILL 2026-12-07, med skalet att en
+    // hashchange kunde komma fran ett klick i faltet och da fick sidan inte
+    // hoppa under handerna pa lasaren. Den forutsattningen finns inte langre.
+    // Sedan dc32cdd skriver skrivAdressen() med replaceState, som inte vacker
+    // nagon hashchange, och samma dygn fick verkssidorna en lista under faltet
+    // dar varje rad lankar till sin egen ruta. En hashchange kan darfor bara
+    // komma fran en lank PA sidan eller en inskriven adress - i bada fallen
+    // vill lasaren till faltet, och i det forsta star hen 3000 px nedanfor det.
+    // Flyttas raden tillbaka ut slutar listans rader scrolla, tyst.
+    // En adress utan giltig ruta scrollar inte heller, av samma skal som den
+    // inte byter ruta: funktionen vander vid -1. Ankaret ar canvasen, och marginalen under den klistrade toppraden ligger
+    // pa #fieldcv i sidans CSS. Samma vag som verkslistans valjare:
+    // scrollIntoView, inte en adressandring, alltsa ingen historikpost.
     function visaUrAdressen(){
       var i = urAdressen();
-      if(i >= 0){ show(i); hold(true); }
+      if(i < 0) return;
+      show(i);
+      hold(true);
+      cv.scrollIntoView(true);
     }
 
     paint();
     visaUrAdressen();
-    // FALTET SCROLLAS IN I VYN VID INLADDNING, och bara da. #tN ar inget
-    // element-id, sa webblasaren hittar ingenting att hoppa till: en lank
-    // utifran valde ratt ruta men lamnade lasaren hogst upp, med faltet
-    // utanfor vyn. Scrollen star HAR och inte i visaUrAdressen(), som ocksa
-    // kors vid hashchange: star lasaren redan vid faltet och klickar en ruta,
-    // eller trycker bakat, far sidan inte hoppa under handerna pa hen.
-    // cur ar -1 om adressen saknar giltig ruta, sa en sida utan #tN star still.
-    // Ankaret ar canvasen, och marginalen under den klistrade toppraden ligger
-    // pa #fieldcv i sidans CSS. Samma vag som verkslistans valjare:
-    // scrollIntoView, inte en adressandring, alltsa ingen historikpost.
-    if(cur >= 0) cv.scrollIntoView(true);
     addEventListener('hashchange', visaUrAdressen);
     var queue = function(){ if(!pending){ pending = true; requestAnimationFrame(function(){ paint(); }); } };
     if(window.ResizeObserver){
