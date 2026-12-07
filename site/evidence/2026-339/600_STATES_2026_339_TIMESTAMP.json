@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-06T15:29:26Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-07T10:28:56Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 3,
+   "utskrift": "Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://btc.calendar.catallaxy.com\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_339/600_STATES_2026_339_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261205",
+ "state_id": "2026/339",
+ "manifest": "600_STATES_2026_339_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "ae2ba4066803eab90518853bfb38029b8e71dbf0f0c98a0806438b41f403d350",
+ "stampel": {
+  "ots": "600_STATES_2026_339_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "2bcdd6e40d98e303a4dfffc8c2219038ab2a80e945edae316602dd791d703c98",
+  "klient": "v0.8.0",
+  "at": "2026-12-06T15:29:26Z"
+ },
+ "forankring": {
+  "at": "2026-12-07T10:28:56Z",
+  "ots_sha256": "9de2f855e0e4c87e8ed311f998e9e591b196d6dd8b3929e7d4cce5d592bd31b6",
+  "kalendrar": [
+   {
+    "block_height": 979031,
+    "merkle_root": "894ea007629318e8497f84243101e521e4fc631bc0d013815bb7472d1dbcf926"
+   },
+   {
+    "block_height": 979032,
+    "merkle_root": "b0770616551470ee741916b2c24b9f8999695524390ed423f4c2409411913d3a"
+   },
+   {
+    "block_height": 979043,
+    "merkle_root": "586e27436e9543c1afcd68e704d77837d78581c9030040ad1fc855ff09b56c7d"
+   }
+  ]
+ }
+}

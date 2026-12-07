@@ -1,0 +1,84 @@
+600 STATES - STATE 2026/339
+Instrument commitment discrepancy
+
+Written 2026-12-06T15:15:55Z, before classification for this day was started and before
+any paid request was sent.
+
+The series-start commitment was written and timestamped on 1 December 2026,
+before this day was acquired. It names the instrument as commit
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+STATE 2026/339 was acquired and selected on commit
+
+    3af8a3630e26f6f407d4c1476e768e1520f165cd
+
+and the clone it will be classified from stands on the same commit. Run A
+pulled it at 00:05 UTC on 6 December 2026 and the clone is not moved again
+until the next run A. This day therefore runs on one commit, not two.
+
+Where the instrument stands apart from the commitment:
+
+    protocols/   identical
+    deploy/      identical
+    config.py    identical
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    e63c252dcc8cea202f6f3e0af57266244e4a7bdf
+
+One commit touched src/ between the commitment and this day:
+
+    335795a  4 December 2026  the parser reads the model's last array
+
+It changes src/classify.py only, 36 lines in and 3 out. The parser now
+decodes the last JSON array in a response instead of the first. The reason
+is recorded as finding 045: on STATE 2026/337 the model corrected its own
+output inside the response - a wrong observation_id, a line of prose, then
+a correct answer - and the old parser kept the first value and discarded a
+complete reply. It failed nine times out of nine on three requests that day.
+
+This is a difference from STATE 2026/337, whose note could state that no
+code path which selects, classifies, colours or renders differed from the
+commitment. For STATE 2026/338 and for this day that statement is not true:
+the classifier changed between the commitment and the run. The change
+repairs a defect rather than altering what is read, and STATE 2026/338 ran
+1 800 of 1 800 requests with no retries and no parse failures, against
+1 811 for 1 800 on STATE 2026/337. Neither figure proves the change is
+harmless. It is recorded here so that it is not discovered later.
+
+How the commits were read:
+
+Both were read with git from the operator's clone on 6 December 2026, at
+the time this note was written, with the working tree clean and HEAD equal
+to origin/main. The commit the NAS clone stands on is taken from the night
+report of 6 December 2026, which records run A and run B on 3af8a36 and the
+pull from the remote at 00:05 UTC. It is not read from the clone itself at
+the moment classification starts. The commit classification runs on is
+recorded in the day's own run journal, not here.
+
+Commit ac92608 was pushed at 15:39 local time on 6 December 2026, after the
+clone was last updated. It does not reach the NAS clone before run A on
+7 December and is not part of this day.
+
+How this day is run:
+
+Classification is run by the operator over SSH with docker compose run, the
+route the run order prescribes. The deviation recorded as finding 038 is not
+carried into this step.
+
+Known defects carried into this day deliberately:
+
+Measurement point 11, the key-present flag, is rewritten by every step that
+writes to the measurement record, so after stamping it will describe the
+stamping step and not the classification. The fix is not built, and the day
+is run anyway rather than held. Finding 036.
+
+Commitments still bind the repository head rather than a tree hash over
+src/, protocols/, deploy/ and config.py. That mechanism is not built.
+Finding 035.
+
+STATE 2026/338 has no note of this kind. It was not written before that
+day's run and cannot be supplied now. Its page says so.
+
+The commitment is left exactly as written and timestamped. It is not
+reissued. A commitment rewritten after the day exists is not a commitment.
