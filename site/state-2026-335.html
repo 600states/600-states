@@ -147,8 +147,14 @@ section{border-top:1px solid #231f27}
    ger ett verk vars underkant lamnar plats at observationstexten.
    De 320 px ar navigeringens 60, luften 26 mellan verk och text, och
    drygt 200 for textens langsta fall - uppmatt pa 2026/336, ruta 410,
-   207 px vid 1920x894 i Hanken Grotesk. */
-.field-layout > div:first-child{max-width:calc((100svh - 320px) * 1.5)}
+   207 px vid 1920x894 i Hanken Grotesk.
+   Golvet om 660 px finns av tva skal, bada uppmatta 2026-12-07: utan det
+   blir lasrutan hogre an verket under cirka 737 px skarmhojd - samma
+   invariant som tests/test_lasrutans_form.py vaktar - och under 320 px
+   hojd raknar calc() ut 0, kolumnen blir 0 bred och paint() malar ingen
+   tavla alls. Golvet valjer invarianten framfor att texten ska rymmas:
+   pa en skarm lagre an cirka 760 px kraver texten en liten scroll. */
+.field-layout > div:first-child{max-width:max(660px, calc((100svh - 320px) * 1.5))}
 .field-keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* taste-skill-ignore: visually hidden keyboard layer, not a rule */
 .field-keys button{position:absolute;width:1px;height:1px;border:0;padding:0;margin:0} /* taste-skill-ignore: visually hidden, not a rule */
 #fieldcv{display:block;margin-inline:auto;max-width:100%;cursor:pointer}
