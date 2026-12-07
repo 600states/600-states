@@ -239,6 +239,12 @@ def step_stampla(day, data=DATA):
     skriv_post(day, post, data)
     _matpost(day, post, data)
     print(f"        {ots.name}  sha256 {post['stampel']['ots_sha256'][:16]}  ·  {version}")
+    # TIDEN SKA GA ATT LASA UR UTSKRIFTEN och inte bara ur filen. FYND 053:
+    # stampeltiden sattes i _nu() och hamnade bara i TIMESTAMP.json, sa den som
+    # bokforde korningen tog klockslaget nar kommandot kordes i stallet - for
+    # 2026/339 blev det 15:25Z mot filens 15:29:26Z. Vardet harunder ar postens
+    # eget, alltsa samma strang som skrevs till filen och inte en ny avlasning.
+    print(f"        stamplad {post['stampel']['at']}")
     print("        vantande kalenderattesteringar - forankras i nasta dygns korning B")
     return post
 
@@ -309,6 +315,11 @@ def step_forankra(day, data=DATA):
     for k in kal:
         print(f"        block {k['block_height']}  merkleroot {k['merkle_root']}")
     print(f"        {len(kal)} attestering(ar) - dygnet far publiceras")
+    # BADA TIDERNA OCH AVSTANDET MELLAN DEM, av samma skal som i step_stampla:
+    # forankringen sker dygnet efter stampeln, och hur langt efter ar det enda
+    # som skiljer en normal korning fran en som legat still. FYND 053.
+    print(f"        stamplad {post['stampel']['at']}  forankrad {start}  "
+          f"{(datetime.fromisoformat(start) - datetime.fromisoformat(post['stampel']['at'])).total_seconds() / 3600:.1f} h emellan")
     return post
 
 
