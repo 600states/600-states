@@ -181,11 +181,16 @@ section{border-top:1px solid #231f27}
 /* Raden ar ett rutnat och ingen textrad: numret och platsen star i egna
    kolumner och ligger darfor under varandra hela listan igenom. Tabulara
    siffror av samma skal - proportionella gor kolumnen ojamn over 600 rader. */
-.tiles a{display:grid;grid-template-columns:3.5em 10.5em 1fr;gap:2px 16px;padding:10px 0;border-top:1px solid rgba(16,16,20,0.1);color:inherit;text-decoration:none;font-size:var(--step-small);line-height:1.5}
+.tiles a{display:grid;grid-template-columns:3.5em 10.5em 1fr max-content;gap:2px 16px;padding:10px 0;border-top:1px solid rgba(16,16,20,0.1);color:inherit;text-decoration:none;font-size:var(--step-small);line-height:1.5}
 .tiles a:hover{background:rgba(16,16,20,0.045)}
 .tiles .n,.tiles .rc{font-variant-numeric:tabular-nums}
 .tiles .n{font-weight:600}
 .tiles .rc{color:var(--paper-muted);font-size:var(--step-micro)}
+/* UTGIVAREN, INTE VARLDSDELEN. review_region finns i manifestet men ar
+   GDELT:s ActionGeo, som gissar ur textens ortnamn: i ett stickprov om 20
+   rutor ur 2026/336 var 5 fel. Den duger som spridningsmatt i urvalet,
+   inte som pastaende per rad. Domanen ar det som faktiskt hamtades. */
+.tiles .rg{color:var(--paper-muted);font-size:var(--step-micro);text-align:right;white-space:nowrap}
 /* EN OAVBRUTEN STRANG FAR INTE SATTA TEXTSPARETS BREDD. Langsta token i
    de fem dygnen ar 23 tecken, uppmatt 2026-12-07, men ett 1fr-spar tar
    sin bredd ur min-content: en adress eller en hash i en observation
@@ -213,6 +218,7 @@ footer p + p{margin-top:10px}
      bredden under: tre kolumner pa en telefon ger tre tecken per rad
      i den som bar texten. */
   .tiles a{grid-template-columns:3.5em 1fr}
+  .tiles .rg{grid-column:1 / -1;text-align:left}
   .tiles .o{grid-column:1 / -1}
   /* Ingen sticky, alltsa ingen positionerad forfader: bandet maste tillbaka
      i flodet, annars hamnar det pa sidan i stallet for pa panelen. */
@@ -341,7 +347,7 @@ footer p + p{margin-top:10px}
     <details class="tiles">
       <summary>All 600 observations, in the order they happened</summary>
       <ol>
-        <li class="obs" data-mall><a href="#t{v-n}"><span class="n">{v-n}</span><span class="rc">row {v-rad}, column {v-kol}</span><span class="o">{v-text}</span></a></li>
+        <li class="obs" data-mall><a href="#t{v-n}"><span class="n">{v-n}</span><span class="rc">row {v-rad}, column {v-kol}</span><span class="o">{v-text}</span><span class="rg">{v-doman}</span></a></li>
       </ol>
     </details>
   </div>

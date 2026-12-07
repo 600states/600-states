@@ -769,7 +769,11 @@ def bygg_rutlistan(html: str, sida: str, payload: dict) -> str:
     rader = [fyll_mall(mall, sida, {"n": i,
                                     "rad": (i - 1) // RUTOR_X + 1,
                                     "kol": (i - 1) % RUTOR_X + 1,
-                                    "text": t[1]})
+                                    "text": t[1],
+                                    # Utgivaren, alltsa domanen som faktiskt
+                                    # hamtades - inte review_region, som ar
+                                    # GDELT:s gissning ur textens ortnamn.
+                                    "doman": t[9]})
              for i, t in enumerate(payload["tiles"], 1)]
     html = html[:m.start()] + "".join(rader) + html[m.end():]
     # GRINDEN RAKNAR PA KLASSEN och inte pa strangen mallen hittades med: en
