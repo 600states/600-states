@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-08T15:44:53Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-09T12:23:34Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 3,
+   "utskrift": "Got 1 attestation(s) from https://finney.calendar.eternitywall.com\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://btc.calendar.catallaxy.com\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_341/600_STATES_2026_341_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261207",
+ "state_id": "2026/341",
+ "manifest": "600_STATES_2026_341_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "e388266116bb7e92594675b08b3ec34ec75a4fdc157c00d464a7525ebffce9da",
+ "stampel": {
+  "ots": "600_STATES_2026_341_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "b54e87b78d67ebd06871b1f6d57130a425701872584789a4f85f15955430a5f6",
+  "klient": "v0.8.0",
+  "at": "2026-12-08T15:44:53Z"
+ },
+ "forankring": {
+  "at": "2026-12-09T12:23:34Z",
+  "ots_sha256": "533a974eba22f8483390dcba5fa06a5f7f394ee23f54262be67b5036e1a82560",
+  "kalendrar": [
+   {
+    "block_height": 979299,
+    "merkle_root": "ab74bc311cc54f6811895f7f2f9cb69a726acb78f6ba219786e6b073c1c0ea5d"
+   },
+   {
+    "block_height": 979304,
+    "merkle_root": "61c96e4e7a64a2a72fa5479148bd78f16cb20bf9a8af1b9d126f149315ba921b"
+   },
+   {
+    "block_height": 979320,
+    "merkle_root": "fb6f53d8d65fafb6517931ab4c93392014fbf47d010da1c03c805a906b0457d8"
+   }
+  ]
+ }
+}

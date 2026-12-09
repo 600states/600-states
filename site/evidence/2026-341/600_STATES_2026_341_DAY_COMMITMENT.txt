@@ -1,0 +1,109 @@
+600 STATES - STATE 2026/341
+Day commitment
+
+Written 2026-12-07T19:33:56Z, BEFORE the observation day 2026-12-07 UTC has closed and
+before any of its data exists. The day closes at 2026-12-08T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 8 December 2026.
+
+This is the first commitment in the series written before its day.
+STATE 2026/335 to 2026/340 have instrument notes, but every one of them was
+written AFTER selection: between one and a half and nine and a half hours
+after the pre-emotion manifest was frozen. Those notes bind the instrument.
+They do not bind the day in advance, and they cannot be made to - a
+commitment written after the day exists is not a commitment.
+
+THE DAY
+
+    day                 20261207
+    state               2026/341
+    closes              2026-12-08T00:00:00Z
+    selection expected  2026-12-08T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+The NAS clone stood on 76e05ab when this was written. Scheduled run A pulls
+at 00:05 UTC on 8 December, five minutes after the day closes, and the clone
+will then stand on the current remote head:
+
+    origin/main   cac1882762948b83a8f24396e939c3d251ca4e66
+
+Tree hashes over the four areas that decide what the instrument does, read
+from that commit:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+    twelve files, version v1.0
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada. STATE 2026/335 ran on 8c1f01c, pushed seventeen hours
+later. Nothing in that push touched selection, classification, colour or
+rendering - the tree hashes were identical - but the commitment bound the
+whole tree and was therefore untrue within a day of being written.
+
+A commitment that binds the repository head goes stale the first time a
+sentence on a web page is corrected. The four tree hashes above go stale
+only when the instrument itself changes. That is the property a commitment
+needs, and it is why this file records them rather than the head alone.
+
+WHAT CHANGED IN THE INSTRUMENT SINCE STATE 2026/340
+
+    src   340   e63c252dcc8cea202f6f3e0af57266244e4a7bdf
+          341   c02d2800b9574f2e816ed61b72801846456b559e
+
+One commit is responsible:
+
+    15800c2  7 December 2026  the stamping time is printed
+
+It changes src/stamp.py only, 11 lines in and 0 out: two print statements
+that write the stamping time and the hours between stamp and anchor to the
+terminal. Finding 053 records why. The time was set in the record and
+nowhere else, so whoever booked the run took the clock reading from when the
+command was issued instead - for STATE 2026/339 that produced 15:25Z against
+the file's 15:29:26Z.
+
+The change writes to the terminal and reads values the record already holds.
+It does not read news, select observations, classify, colour or render. It
+is recorded here because the instrument differs from the day before, not
+because the difference is believed to matter.
+
+Ten commits were pushed between the clone's current head and the one this
+day will run on. Nine of them touch the site, its tests and the book
+sections. Only 15800c2 touches src/, protocols/, deploy/ or config.py -
+measured with git log over those four paths.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It is written by the operator and published by the operator. It does not
+prove that no other run of this day will be attempted, and no file written
+here can. An independent party registering a run identity before the data
+exists is the only thing that closes that question, and this project has no
+such party. The limitation is published and is not narrowed by this file.
+
+Nor is this commitment yet enforced. No gate requires a day to have one, and
+no gate refuses a work that points at none. Until that gate exists this file
+is a statement, not a constraint - the project's own rule is that a rule
+which cannot stop a run is a wish.
+
+It is also not yet timestamped. A commitment that binds a day in advance
+should be hashed into something outside this project before the day's data
+arrives. That step is not built. Until it is, this file's claim to have been
+written early rests on the archive it sits in, which the operator controls.
+
+NO PUSH BEFORE RUN A
+
+The instrument named above is the remote head at the time of writing. For
+this commitment to hold, nothing may be pushed between now and 00:05 UTC on
+8 December. If anything is, this file names the wrong instrument and the
+day's own instrument note must record the difference - as the note for
+STATE 2026/339 did for ac92608.
+
+The commitment is left exactly as written. It is not reissued.

@@ -94,7 +94,7 @@ DYGN_315 = "315"
 # och dar hor det inte hemma.
 SERIEN = [{"dag": d, "nyckel": sp.state_key(d), "dygn": "%03d" % sp.ordinal(d)}
           for d in ("20261201", "20261202", "20261203", "20261204", "20261205",
-                    "20261206")]
+                    "20261206", "20261207")]
 
 # ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Regeln galler
 # bade startsidan och states.html, och darfor star talet HAR och ingen
