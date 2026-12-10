@@ -1,0 +1,122 @@
+600 STATES - STATE 2026/342
+Instrument commitment discrepancy
+
+Written 2026-12-09T12:53:28Z, before classification for this day was started and before
+any paid request was sent.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_342_DAY_COMMITMENT.txt
+    sha256   a574ec27ff710ce0, 4 837 bytes
+    written  2026-12-08T15:49:45Z, eight hours before 2026-12-09T00:00:00Z
+    stamped  2026-12-08T15:54:54Z, .ots 770 bytes
+    upgraded 2026-12-09, four attestations reported by the client
+
+THE COMMITMENT'S PREDICTION HELD, AND THIS TIME IT WAS MEASURED DIRECTLY
+
+The day commitment named the instrument this day would run on eight hours
+before the day closed and sixteen hours before selection. Read from the NAS
+clone itself on 2026-12-09, in the container that mounts it:
+
+    HEAD         85aec8216dbff0ffdfadf1e1ab7474a4306ce556
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All five match the commitment exactly.
+
+STATE 2026/341's note took the clone's head from the night report. This one
+reads it from the clone with git rev-parse over five refs in a single run.
+That closes the gap the previous note left open: the commitment and the
+measurement no longer share a source.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ between the commitment and this day:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+
+Second consecutive day on an identical src tree. One commit was pushed
+between the commit STATE 2026/341 ran on and this one:
+
+    b0ece1b  2026/341 gets its page, its evidence package and its book section
+
+Measured with git diff over the four paths: it touches none of them. Its
+seventeen files are the work page, four book page images, eleven evidence
+files and one line in site/build.py.
+
+A DEFECT MEASURED IN src/stamp.py TODAY, CARRIED INTO THIS DAY
+
+15800c2 added two print statements to stamp.py. The second, on line 322 in
+step_forankra, calls datetime.fromisoformat on two values that always end in
+Z. Python accepts the Z suffix there only from version 3.11.
+
+The line sits after skriv_post on line 301 and _matpost on line 302. On a
+machine running Python 3.10 or older the anchoring would therefore succeed -
+record written, .ots upgraded, .bak removed - and then the print would raise.
+The operator would see a traceback, read it as a failure, and a rerun would
+answer "redan forankrad ... gors inte om".
+
+Measured 2026-12-09: Python 3.13.18 in the NAS container, 3.13.1 on the
+Windows machine. Both are above the boundary, so the line is harmless on
+every machine that actually runs it. Four tests in tests/test_stampeln.py
+fail on Python 3.10.12, and those four are green on both machines that
+matter - the defect can only be caught where no one runs the suite.
+
+It is not fixed. This day runs on the same code, and the anchoring for this
+day will execute that line.
+
+COMMITS PUSHED TODAY THAT ARE NOT PART OF THIS DAY
+
+b0ece1b was pushed on 2026-12-09, after run A had already pulled. It does not
+reach the NAS clone before run A on 10 December and is not part of this day.
+
+HOW THIS DAY IS RUN
+
+Classification is run by the operator over SSH with docker compose run, the
+route the run order prescribes. The deviation recorded as finding 038 is not
+carried into this step.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Measurement point 11 will read false once this day is stamped and anchored.
+Finding 036, and finding 054 written 2026-12-08: src/classify.py never calls
+measurements.notera, so the field has never measured the one step it was
+introduced to watch. Measured across all seven published days: every one
+carries the flag as false, and in every case the last write is the stamping
+step a few seconds after that day's anchoring. STATE 2026/341 made it seven.
+
+The evidence pool is not part of the per-state fetch list. Finding 055. The
+revision of this day will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first; the copy on the Windows
+machine predates this day's night run.
+
+Finding 035 is answered for this day and not in general. The day commitment
+records the four tree hashes explicitly, so for this day the binding is to
+the trees and not only to the head. The mechanism is still not built.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.
