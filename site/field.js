@@ -195,6 +195,7 @@
       if(locked && i === cur){ hold(false); return; }
       show(i);
       hold(true);
+      if(matchMedia('(hover: hover)').matches) window.open(data.tiles[i][8], '_blank', 'noopener');
     });
     addEventListener('keydown', function(e){ if(e.key === 'Escape' && locked) hold(false); });
 
