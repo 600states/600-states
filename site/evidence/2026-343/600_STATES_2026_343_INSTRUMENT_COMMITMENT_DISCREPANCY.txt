@@ -1,0 +1,115 @@
+600 STATES - STATE 2026/343
+Instrument commitment discrepancy
+
+Written 2026-12-10T08:22:49Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-10T07:30:51Z, 600 data rows, 259 224 bytes.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_343_DAY_COMMITMENT.txt
+    sha256   b8a4c2d6219fa124, 5 032 bytes
+    written  2026-12-09T15:54:54Z, 8 h 5 min before 2026-12-10T00:00:00Z
+    stamped  2026-12-09T16:01:53Z, .ots 910 bytes
+    upgrade  due from 2026-12-10T11:01Z, not yet run when this was written
+
+THE PREDICTION HELD, FOR THE THIRD TIME
+
+The day commitment named the instrument this day would run on eight hours
+before the day closed. The night report of 2026-12-10 measured runs A and B
+on
+
+    b0ece1bf68bd1aeed8c9519a656acc4e1e4473a6
+
+and measured origin/main on the same commit at 08:16Z, with nothing pushed
+after 00:05 UTC. Read independently from the operator's clone the same
+morning, the four tree hashes at that commit are:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four match the commitment. Three consecutive days have now been bound in
+advance and found to run on what they named: 2026/341, 2026/342, 2026/343.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+
+Third consecutive day on an identical src tree. One commit was pushed between
+the commit STATE 2026/342 ran on and the one this day runs on:
+
+    b0ece1b  2026/341 gets its page, its evidence package and its book section
+
+Measured with git diff over the four paths: it touches none of them.
+
+THIS DAY'S SELECTION, FROM THE NIGHT REPORT
+
+    run A   00:05:18-00:13:55Z, exit code 0
+    run B   06:30:19-07:30:53Z, exit code 3 at the emotion gate, as expected
+    pool    3574/3785 in the evidence window, 94,425 %, 211 without evidence
+    series  CANONICAL, number 009, 572 of 600 in window, 95,3 %, floor 90 %
+
+The pool's window share recovered from 91,4 % the day before, when 325
+candidates lacked evidence. Why that day fell has not been measured - the
+breakdown per publisher and hour has not been run.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, written 2026-12-09 and not fixed. src/stamp.py line 322 calls
+datetime.fromisoformat on two values ending in Z, which Python accepts only
+from 3.11, and the line sits after both irreversible writes in step_forankra.
+Measured: Python 3.13.18 in the NAS container and 3.13.1 on the Windows
+machine, so it is harmless on every machine that runs it. Four tests catch it
+and are green on both of those machines. This day's anchoring will execute
+that line.
+
+Finding 054. Measurement point 11 will read false once this day is stamped
+and anchored; src/classify.py never writes to the measurement record, so the
+field has never measured the step it was introduced to watch. Measured on all
+eight published and stamped days.
+
+Finding 055. The evidence pool is not in the per-state fetch list. This day's
+revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first.
+
+Finding 059, written 2026-12-09 and open. The work page this day will receive
+carries three lines that count against 600 - "A State. One of the 600.", the
+ordinal, and a sentence stating this day's rows against the floor. MESSAGE_BANK
+v1.20 section 0.2c withholds every count against 600 until 600 days have
+cleared the floor, and tests/test_publika_pastaenden.py has no pattern for any
+of them. The page is built from the same template as the eight before it. The
+question is not settled, and this day does not settle it: the day runs and the
+page is built as the others were, with the discrepancy recorded here.
+
+Finding 035 is answered for this day and not in general. The day commitment
+records the four tree hashes explicitly. The mechanism is still not built.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.

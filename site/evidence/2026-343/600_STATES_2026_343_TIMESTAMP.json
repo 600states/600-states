@@ -1,0 +1,51 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-10T09:50:36Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-11T09:15:06Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 4,
+   "utskrift": "Got 1 attestation(s) from https://btc.calendar.catallaxy.com\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_343/600_STATES_2026_343_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261209",
+ "state_id": "2026/343",
+ "manifest": "600_STATES_2026_343_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "41d02f7054083fb85cb54e70b513dd59f8c6daf27810e6dd775752dddd723103",
+ "stampel": {
+  "ots": "600_STATES_2026_343_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "242afb1a6b9f3b1413377a5f0791a3ecfc2bc9173334982606b1949a3c4d4d4e",
+  "klient": "v0.8.0",
+  "at": "2026-12-10T09:50:36Z"
+ },
+ "forankring": {
+  "at": "2026-12-11T09:15:06Z",
+  "ots_sha256": "dc64a7e71c00d8b21a1234ef4880ccbe59dc1e12da32919069417528978c18ba",
+  "kalendrar": [
+   {
+    "block_height": 979531,
+    "merkle_root": "a7aa484078e634591e8262af2d8633c67856e6bd6e73990d1c2925c5fd40c6e5"
+   },
+   {
+    "block_height": 979533,
+    "merkle_root": "f72e760801e8e03149b0579105ceefb2cd1d054dc41d7346b450a492aac723d0"
+   },
+   {
+    "block_height": 979534,
+    "merkle_root": "939e69f63b606965414725b48fce00b4e17305a78bc3919d1b517fcf24d471c4"
+   },
+   {
+    "block_height": 979566,
+    "merkle_root": "ed7c5999de283e32de6fb6caec94b4f5259dad52d443ada6f3c4d11475197271"
+   }
+  ]
+ }
+}

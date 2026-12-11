@@ -1,0 +1,114 @@
+600 STATES - STATE 2026/343
+Day commitment
+
+Written 2026-12-09T15:55:22Z, BEFORE the observation day 2026-12-09 UTC has closed and
+before any of its data exists. The day closes at 2026-12-10T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 10 December 2026.
+
+This is the third commitment in the series written before its day. The two
+before it both completed their pass, and the second was measured without
+going through a report:
+
+    2026/341   written 2026-12-07T19:33:56Z, stamped 19:43Z,
+               anchored 2026-12-08 with four attestations.
+               The night report measured runs A and B on the commit it named.
+    2026/342   written 2026-12-08T15:49:45Z, stamped 15:54:54Z,
+               anchored 2026-12-09 with four attestations.
+               The NAS clone was read directly on 2026-12-09 with git
+               rev-parse over five refs: HEAD and all four tree hashes
+               matched the commitment exactly.
+
+THE DAY
+
+    day                 20261209
+    state               2026/343
+    closes              2026-12-10T00:00:00Z
+    selection expected  2026-12-10T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+The NAS clone stands on 85aec82 as this is written. Scheduled run A pulls at
+00:05 UTC on 10 December, five minutes after the day closes, and the clone
+will then stand on the current remote head, read with git ls-remote against
+the server:
+
+    origin/main   b0ece1bf68bd1aeed8c9519a656acc4e1e4473a6
+
+Tree hashes over the four areas that decide what the instrument does, read
+from that commit:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+    twelve files, version v1.0
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada. STATE 2026/335 ran on 8c1f01c, pushed seventeen hours
+later. Nothing in that push touched selection, classification, colour or
+rendering - the tree hashes were identical - but the commitment bound the
+whole tree and was therefore untrue within a day of being written.
+
+A commitment that binds the repository head goes stale the first time a
+sentence on a web page is corrected. The four tree hashes above go stale
+only when the instrument itself changes.
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+
+Third consecutive day on an identical src tree. One commit was pushed
+between the commit STATE 2026/342 runs on and the one this day will run on:
+
+    b0ece1b  2026/341 gets its page, its evidence package and its book section
+
+Measured with git diff over the four paths: it touches none of them. Its
+seventeen files are one work page, four book page images, eleven evidence
+files and one line in site/build.py.
+
+A KNOWN DEFECT THIS DAY WILL RUN INTO
+
+src/stamp.py line 322, added by 15800c2 on 7 December, calls
+datetime.fromisoformat on two values that always end in Z. Python accepts
+that suffix only from version 3.11. The line sits after skriv_post on line
+301 and _matpost on line 302, so on an older interpreter the anchoring would
+succeed and the report would then raise, and the operator would read a
+traceback as a failure.
+
+Measured 2026-12-09: Python 3.13.18 in the NAS container, 3.13.1 on the
+Windows machine. Both are above the boundary. Four tests in
+tests/test_stampeln.py fail on Python 3.10.12 and are green on both machines
+that matter. The defect is not fixed, and this day's anchoring will execute
+that line.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It is written by the operator and published by the operator. It does not
+prove that no other run of this day will be attempted, and no file written
+here can. An independent party registering a run identity before the data
+exists is the only thing that closes that question, and this project has no
+such party. The limitation is published and is not narrowed by this file.
+
+Nor is this commitment enforced. No gate requires a day to have one, and no
+gate refuses a work that points at none. Until that gate exists this file is
+a statement, not a constraint - the project's own rule is that a rule which
+cannot stop a run is a wish.
+
+NO PUSH BEFORE RUN A
+
+The instrument named above is the remote head at the time of writing,
+measured with git ls-remote against the server and not read from a local
+copy. For this commitment to hold, nothing may be pushed between now and
+00:05 UTC on 10 December. If anything is, this file names the wrong
+instrument and the day's own instrument note must record the difference.
+
+The commitment is left exactly as written. It is not reissued.
