@@ -1,0 +1,143 @@
+600 STATES - STATE 2026/345
+Instrument commitment discrepancy
+
+Written 2026-12-12T11:01:08Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-12T07:30:28Z, 600 selected rows, 260 248 bytes.
+
+THIS DAY IS ALSO CLASSIFIED TWO DAYS AFTER ITS OBSERVATION
+
+The day closed 2026-12-12T00:00:00Z and its selection ran the same morning,
+run B at 06:30 UTC. Classification follows on 12 December, the same day the
+selection was made - but STATE 2026/344, the day before it, is classified,
+stamped and signed earlier on this same date. Two days are therefore worked
+in one. The series ran nine consecutive days at 2.4 to 2.7 days from
+observation to anchoring; 2026/344 broke that and this day inherits the
+offset rather than causing it.
+
+Nothing in the day's data is affected by the order. The pre-emotion manifest
+is frozen with its own timestamp, the evidence was captured inside the window
+on the night the day closed, and the day commitment was written and stamped
+before the day closed. Classification has no deadline.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_345_DAY_COMMITMENT.txt
+    sha256   4c15162d4c8a9326, 6 560 bytes
+    written  2026-12-11T21:51:41Z, 2 h 08 min before 2026-12-12T00:00:00Z
+    stamped  2026-12-11T21:53:53Z, .ots 805 bytes
+    upgrade  not yet run when this was written; earliest 2026-12-12T14:53Z
+
+THE PREDICTION HELD, FOR THE FIFTH TIME
+
+The day commitment named b97317e as the commit this day would run on. The NAS
+clone's head, read 2026-12-12T11:01Z directly from .git/refs/heads/main on
+the host and not from a program that could be wrong about it:
+
+    b97317e878d673f39eb1add20f0f83ed27906b0f
+
+origin/main in the Windows clone stands on the same commit, with nothing
+pushed after it. Five consecutive days have now been bound in advance and
+found to run on what they named: 2026/341, 342, 343, 344, 345.
+
+A note on how that was measured. git is not installed in the NAS host shell;
+it exists only inside the containers. The head was therefore read from the
+ref file itself. The four tree hashes follow from the commit by construction,
+so they were read from the same commit in the Windows clone:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+SELECTION AND CLASSIFICATION RUN ON THE SAME COMMIT
+
+Unlike 2026/344, where selection ran on ae3701c and classification on b97317e,
+this day's selection ran in run B on 12 December with the clone already on
+b97317e. Both halves of the day run on one commit.
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+          345   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fifth consecutive day on an identical src tree. The single commit between
+2026/344's selection and this day, b97317e, touches none of the four paths:
+its seventeen files are one work page, four book page images, eleven evidence
+files and one line in site/build.py.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, MEASURED FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:20Z, 3 375 in the window
+    pool         00:12:40Z, 3 215 of 3 375 captured in window, 95.259 %
+    regions      07:30:32Z, events last 404 at 07:25:27Z, frozen 07:30:28Z
+    select       07:30:48Z, 578 of 600 in window, 96.3 %, floor 90 %
+    input        07:30:48Z, text source 555 live fetch, 43 url slug,
+                 2 page title unverified
+    series       CANONICAL, 76 unique domains
+
+MEASUREMENT POINT 11 READS TRUE FOR THIS DAY, AND THAT IS FINDING 036
+
+nyckel_narvarande is true in this day's measurement record. For 2026/343 it
+read false. Neither value describes the day: the field is rewritten at every
+write and describes the last writer. Here the last writer is step input, in
+service kedja, which carries the API key; for 2026/343 the last writer was
+the stamping step, in service stampel, whose environment has no key. The
+field will read false again once this day is stamped. Finding 036, not fixed.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. The
+anchoring of 2026/343 and 2026/344 executed that line on the NAS container's
+Python 3.13.18 without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record, so measurement point 11 will not record the classification step.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+This day's revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first.
+
+Finding 059, open. The work page this day will receive carries three lines
+that count against 600, which MESSAGE_BANK section 0.2c withholds until 600
+days have cleared the floor.
+
+THE TWENTIETH AUDIT CHECK CAN BE MADE FOR THIS DAY
+
+classifier_input is present in this day's directory on the NAS, measured
+2026-12-12T11:01Z. The twentieth check - that the ID set sent to the
+classifier equals the ID set in the manifests - is the only one that binds
+the paid step to the outcome. It returned twenty of twenty for 2026/343 and
+can be made for this day.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.

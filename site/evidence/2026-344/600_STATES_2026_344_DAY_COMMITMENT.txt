@@ -1,0 +1,141 @@
+600 STATES - STATE 2026/344
+Day commitment
+
+Written 2026-12-10T22:21:20Z, BEFORE the observation day 2026-12-10 UTC has closed and
+before any of its data exists. The day closes at 2026-12-11T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 11 December 2026.
+
+This is the fourth commitment in the series written before its day. The three
+before it all completed their pass:
+
+    2026/341   written 2026-12-07T19:33:56Z, stamped 19:43Z,
+               anchored 2026-12-08 with four attestations.
+    2026/342   written 2026-12-08T15:49:45Z, stamped 15:54:54Z,
+               anchored 2026-12-09 with four attestations, and the NAS clone
+               was read directly: HEAD and all four tree hashes matched.
+    2026/343   written 2026-12-09T15:54:54Z, stamped 16:01:53Z.
+               The night report of 10 December measured runs A and B on the
+               commit it named, b0ece1b, and origin/main stood on the same
+               commit at 08:16Z with nothing pushed after 00:05 UTC.
+               Its own stamp was upgraded on 2026-12-10 between 09:06:23Z and
+               09:10:13Z - seventeen hours and some minutes after stamping,
+               two hours earlier than the nineteen-hour rule then in force.
+
+THE DAY
+
+    day                 20261210
+    state               2026/344
+    closes              2026-12-11T00:00:00Z
+    selection expected  2026-12-11T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 11 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   ae3701c8cdaf55a0a99404f5578ee426e50aec30
+
+Tree hashes over the four areas that decide what the instrument does, read
+from that commit:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+    twelve files, version v1.0
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+bound the whole tree and was untrue within a day of being written.
+
+A commitment that binds the repository head goes stale the first time a
+sentence on a web page is corrected. The four tree hashes above go stale only
+when the instrument itself changes.
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fourth consecutive day on an identical src tree. Two commits were pushed
+between the commit STATE 2026/343 ran on and the one this day will run on:
+
+    4676d16  2026/342 gets its page, its evidence package and its book section
+    ae3701c  a click on a tile opens its source in a new tab
+
+Measured with git diff over the four paths: neither touches any of them.
+ae3701c is two files - one inserted line in site/field.js and a new test file
+of 143 lines, tests/test_kallan_oppnas_vid_klick.py. The inserted line opens
+the observation's source in a new tab when a tile is clicked, and only on a
+device that reports hover. It is in the public view, not in the instrument.
+
+WHAT THE NEW LINE WAS MEASURED TO DO, BEFORE IT WAS PUSHED
+
+Run in Chromium against a local copy of state-2026-342.html with the work's
+own data, three runs with a mouse and two with a touch profile:
+
+    mouse, click on tile 342      one tab, to the tile's own source, at 101 ms
+    mouse, five arrow-key presses no tab
+    mouse, click the same tile    no tab, the tile unlocks
+    touch, click                  no tab
+
+The arrow keys matter: they also reach hold(true), and a tab opened there
+would give one window per keystroke. The test in the same commit fails if the
+line is moved into hold(), into the keyboard listener, if a second
+window.open appears anywhere in the file, or if the hover condition is
+removed. Six mutations were run one at a time against an otherwise unchanged
+tree; each one failed the suite.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, which Python accepts only from 3.11, and the line sits
+after both irreversible writes in step_forankra. Measured: Python 3.13.18 in
+the NAS container and 3.13.1 on the Windows machine, so it is harmless on
+every machine that runs it. This day's anchoring will execute that line.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record, so measurement point 11 will read false once this day is stamped and
+anchored, as it has on all nine published and stamped days.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+This day's revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first.
+
+Finding 059, open. The work page this day will receive carries three lines
+that count against 600, which MESSAGE_BANK section 0.2c withholds until 600
+days have cleared the floor. The page is built from the same template as the
+nine before it. This day does not settle the question; the discrepancy is
+recorded.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It is written by the operator and published by the operator. It does not
+prove that no other run of this day will be attempted, and no file written
+here can. An independent party registering a run identity before the data
+exists is the only thing that closes that question, and this project has no
+such party. The limitation is published and is not narrowed by this file.
+
+Nor is this commitment enforced. No gate requires a day to have one, and no
+gate refuses a work that points at none. Until that gate exists this file is
+a statement, not a constraint - the project's own rule is that a rule which
+cannot stop a run is a wish.
+
+NO PUSH BEFORE RUN A
+
+The instrument named above is the remote head at the time of writing. For
+this commitment to hold, nothing may be pushed between now and 00:05 UTC on
+11 December 2026. site/dist is built with ae3701c and has not yet been
+uploaded to the server; uploading it changes nothing in the repository and
+does not affect this commitment.

@@ -1,0 +1,28 @@
+{
+ "forsok": [
+  {
+   "steg": "signera",
+   "at": "2026-12-12T10:53:27Z",
+   "felkod": 0,
+   "klient": "minisign 0.12",
+   "utskrift": "",
+   "felkod_verify": 0,
+   "utskrift_verify": "Signature and comment signature verified\nTrusted comment: 600 STATES <archive@600states.com>  2026/344  e6dbf0ef57b566cdab575b7e68791893bb0587b3a4594cbde9d601fe5465f7ee"
+  }
+ ],
+ "day": "20261210",
+ "state_id": "2026/344",
+ "manifest": "600_STATES_2026_344_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "e6dbf0ef57b566cdab575b7e68791893bb0587b3a4594cbde9d601fe5465f7ee",
+ "signerar": "600_STATES_2026_344_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256",
+ "signatur": {
+  "fil": "600_STATES_2026_344_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.sha256.minisig",
+  "sha256": "48a7cf5e31282de9b7e6077bd34ee83a35dd214765f2efd46288a8e3f4b34731",
+  "betrodd_kommentar": "600 STATES <archive@600states.com>  2026/344  e6dbf0ef57b566cdab575b7e68791893bb0587b3a4594cbde9d601fe5465f7ee",
+  "publik_nyckel": "600states.pub",
+  "publik_nyckel_sha256": "0e759259d7a2a25f20595d8534d88e3066e6581717d5d8495472dbb84f252b58",
+  "klient": "minisign 0.12",
+  "at": "2026-12-12T10:53:27Z",
+  "felkod_verify": 0
+ }
+}

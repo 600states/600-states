@@ -1,0 +1,140 @@
+600 STATES - STATE 2026/344
+Instrument commitment discrepancy
+
+Written 2026-12-12T10:17:58Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-11T07:15:51Z, 600 data rows, 259 109 bytes.
+
+THIS DAY IS CLASSIFIED TWO DAYS AFTER ITS OBSERVATION, AND THAT IS NEW
+
+Every day from 2026/335 to 2026/343 was classified and stamped the day after
+its observation day and anchored the day after that - nine consecutive days
+between 2.4 and 2.7 days from observation to anchoring. This day broke that.
+
+The day closed 2026-12-11T00:00:00Z. Its selection ran the same morning.
+Classification should have followed on 11 December and did not: that day was
+spent publishing 2026/343 end to end. Nothing in the instrument reported that
+this day had stopped. It was noticed on 12 December because the operator
+asked, not because anything measured it.
+
+Nothing in the day's data is lost by the wait. The pre-emotion manifest is
+frozen with its own timestamp, the evidence was captured inside the window on
+the night it closed, and the day commitment was written and stamped before
+the day closed. Classification has no deadline. The cost is the delay itself,
+and the absence of any check that would have shown it.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_344_DAY_COMMITMENT.txt
+    sha256   ab12bcd514d17d9f, 6 685 bytes
+    written  2026-12-10T22:21:20Z, 1 h 39 min before 2026-12-11T00:00:00Z
+    stamped  2026-12-10T22:25:47Z, .ots 840 bytes
+    upgrade  not yet run when this was written
+
+THE PREDICTION HELD, FOR THE FOURTH TIME
+
+The day commitment named ae3701c as the commit this day would run on. The
+night report of 11 December measured runs A and B on
+
+    ae3701c8cdaf55a0a99404f5578ee426e50aec30
+
+- with origin/main on the same commit and nothing
+pushed after 00:05 UTC. Four consecutive days have now been bound in advance
+and found to run on what they named: 2026/341, 342, 343, 344.
+
+SELECTION AND CLASSIFICATION RUN ON DIFFERENT COMMITS, AND THAT IS ALSO NEW
+
+Selection ran on ae3701c. Classification runs today on the NAS clone's
+current head:
+
+    b97317e878d673f39eb1add20f0f83ed27906b0f
+
+This is the first day in the series where the two differ. Measured with
+git rev-parse over the four areas that decide what the instrument does:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e   identical
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429   identical
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359   identical
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a   identical
+
+One commit lies between them:
+
+    b97317e  2026/343 gets its page, its evidence package and its book section
+
+Measured with git diff over the four paths: it touches none of them. Its
+seventeen files are one work page, four book page images, eleven evidence
+files and one line in site/build.py. The instrument that selected this day
+and the instrument that will classify it are byte-identical; only the
+repository head differs, and that is exactly the distinction Finding 035
+exists to make.
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fourth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE NIGHT REPORT OF 11 DECEMBER
+
+    run A   00:05:19-00:13:09Z, exit code 0
+    run B   06:30:19-07:15:52Z, exit code 3 at the emotion gate, as expected
+    pool    3506/3708 in the evidence window, 94.552 %, 202 without evidence
+    series  CANONICAL, number 010, 577 of 600 in window, 96.2 %, floor 90 %
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, which Python accepts only from 3.11, and the line sits
+after both irreversible writes in step_forankra. Measured 2026-12-11: the
+anchoring of 2026/343 executed that line on the NAS container's Python
+3.13.18 and printed its report line normally.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record, so measurement point 11 will read false once this day is stamped and
+anchored.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+This day's revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first.
+
+Finding 059, open. The work page this day will receive carries three lines
+that count against 600, which MESSAGE_BANK section 0.2c withholds until 600
+days have cleared the floor.
+
+THE TWENTIETH AUDIT CHECK CAN BE MADE FOR THIS DAY
+
+classifier_input is present in this day's directory on the NAS, measured
+2026-12-11. For 2026/340, 341 and 342 the audit ran nineteen of twenty
+because that directory was never fetched, and the twentieth check - that the
+ID set sent to the classifier equals the ID set in the manifests - is the
+only one that binds the paid step to the outcome. It was made for 2026/343
+and returned twenty of twenty. It can be made for this day too.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.
