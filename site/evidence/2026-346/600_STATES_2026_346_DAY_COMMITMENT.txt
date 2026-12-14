@@ -1,0 +1,136 @@
+600 STATES - STATE 2026/346
+Day commitment
+
+Written 2026-12-12T11:15:41Z, BEFORE the observation day 2026-12-12 UTC has closed and
+before any of its data exists. The day closes at 2026-12-13T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 13 December 2026.
+
+This is the sixth commitment in the series written before its day. The five
+before it all completed their pass, as recorded in their own notes:
+
+    2026/341   written 2026-12-07T19:33:56Z, stamped 19:43Z,
+               anchored 2026-12-08 with four attestations.
+    2026/342   written 2026-12-08T15:49:45Z, stamped 15:54:54Z,
+               anchored 2026-12-09 with four attestations.
+    2026/343   written 2026-12-09T15:54:54Z, stamped 16:01:53Z,
+               anchored 2026-12-11T09:15:06Z with four attestations, first
+               block 979531, 23.4 hours after stamping. PUBLISHED the same
+               day, audited twenty of twenty with exit code 0.
+    2026/344   written 2026-12-10T22:21:20Z, stamped 22:25:47Z,
+               upgraded 2026-12-12 with four attestations.
+    2026/345   written 2026-12-11T21:51:41Z, stamped 21:53:53Z.
+               Upgrade not yet run; earliest 2026-12-12T14:53Z.
+
+The dates and times for 341 and 342 are quoted from the note of 2026/345 and
+are not re-measured here. Everything else in this file is measured today.
+
+THE DAY
+
+    day                 20261212
+    state               2026/346
+    closes              2026-12-13T00:00:00Z
+    selection expected  2026-12-13T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 13 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   b97317e878d673f39eb1add20f0f83ed27906b0f
+
+Tree hashes over the four areas that decide what the instrument does, read
+from that commit:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken. A commitment that binds the repository head goes stale the
+first time a sentence on a web page is corrected.
+
+NOTHING HAS CHANGED IN THE INSTRUMENT SINCE THE LAST COMMITMENT
+
+The commit named here is the same one 2026/345 named: b97317e. No commit has
+been pushed since 2026-12-11T10:46:52+01:00, measured today with git ls-remote
+against the server and with a clean working tree in the Windows clone.
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+          345   c02d2800b9574f2e816ed61b72801846456b559e
+          346   c02d2800b9574f2e816ed61b72801846456b559e
+
+Sixth consecutive day on an identical src tree.
+
+THIS DAY IS COMMITTED WHILE TWO DAYS AHEAD OF IT AWAIT ANCHORING
+
+Both 2026/344 and 2026/345 were classified, frozen, stamped, signed and
+rendered on 12 December, in that order, one after the other:
+
+    2026/344   manifest e6dbf0ef57b566cd, 511/87/2, stamped 10:52:26Z,
+               477 distinct colours
+    2026/345   manifest 19b3d789f0f06903, 517/78/5, stamped 11:12:47Z,
+               471 distinct colours
+
+Neither is anchored. Their windows open on 13 December at 03:52Z and 04:12Z
+respectively, seventeen hours after stamping. Nothing about that changes what
+this commitment binds: the instrument named above is the one all three days
+will run on, and the four tree hashes are identical for all of them.
+
+If both anchor on 13 December, that day will carry two works through the
+remaining steps. The build has never been run with two new days added to
+SERIEN at once. It is a list with one pass per entry and it skips days absent
+from the archive, so it should hold - but that is read, not run, and it is
+stated here before the fact rather than after.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, which Python accepts only from 3.11, and the line sits
+after both irreversible writes in step_forankra. The anchorings of 2026/343
+and 2026/344 executed that line on the NAS container's Python 3.13.18 and
+printed their report lines normally.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record, so measurement point 11 will never record the classification step.
+
+Finding 036, not fixed. Measurement point 11 is rewritten at every write and
+describes the last writer, not the day. It read true for 2026/345's selection
+because the last writer was step input in service kedja, which carries the
+key, and false for 2026/343 because the last writer was the stamping step,
+whose service has no key.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+This day's revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first.
+
+Finding 059, open. The work page this day will receive carries three lines
+that count against 600, which MESSAGE_BANK section 0.2c withholds until 600
+days have cleared the floor.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 13 December. Three of
+the last four days were classified two days after their observation, and this
+commitment binds the instrument, not the schedule.
+
+Nor is this commitment enforced. No gate requires a day to have one, and no
+gate reads it. It is an archive document, and its only force is that it was
+written and stamped before the day it binds existed.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server. For this commitment to hold, nothing
+may be pushed between now and 2026-12-13T00:05:00Z.

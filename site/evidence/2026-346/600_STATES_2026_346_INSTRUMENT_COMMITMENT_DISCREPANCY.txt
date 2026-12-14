@@ -1,0 +1,154 @@
+600 STATES - STATE 2026/346
+Instrument commitment discrepancy
+
+Written 2026-12-13T15:59:15Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-13T07:35:40Z, 600 selected rows, 259 831 bytes.
+
+THIS DAY IS CLASSIFIED THE DAY AFTER ITS OBSERVATION, AND THAT IS THE SERIES BACK IN STEP
+
+2026/344 and 2026/345 were both classified two days after their observation.
+Both were carried through the whole chain earlier today and published: eleven
+works now stand on the site. This day is classified on the day its selection
+ran, which is the cadence the first nine days of the series held.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_346_DAY_COMMITMENT.txt
+    sha256   5e25b218e1b72d59, 6 338 bytes
+    written  2026-12-12T11:15:41Z, 12 h 44 min before 2026-12-13T00:00:00Z
+    stamped  2026-12-12T11:20:06Z, .ots 910 bytes, four calendars acknowledged
+    upgrade  not yet run when this was written
+
+THE PREDICTION HELD, FOR THE SIXTH TIME
+
+The day commitment named b97317e as the commit this day would run on. The NAS
+clone's head, read on 2026-12-13 shortly before this note was written, directly
+from .git/refs/heads/main on the host and not from a program that could be
+wrong about it:
+
+    b97317e878d673f39eb1add20f0f83ed27906b0f
+
+Six consecutive days have now been bound in advance and found to run on what
+they named: 2026/341, 342, 343, 344, 345, 346.
+
+THE REPOSITORY HAS MOVED; THE INSTRUMENT HAS NOT
+
+One commit was pushed this afternoon, after the day closed and after its
+selection ran:
+
+    797a103  2026/344 och 2026/345 far sina sidor, sina bevispaket och sina
+             bokavsnitt
+
+It has NOT reached the NAS clone. Scheduled run A pulls at 00:05 UTC, so this
+day's classification runs on b97317e, the commit its commitment named, while
+origin/main already stands on 797a103. Measured with git diff over the four
+paths that decide what the instrument does, 797a103 touches none of them: its
+thirty-three files are two work pages, eight book page images, twenty-two
+evidence files and one line in site/build.py - the line that adds 20261210 and
+20261211 to SERIEN.
+
+Tree hashes over the four areas, identical on both commits:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+          345   c02d2800b9574f2e816ed61b72801846456b559e
+          346   c02d2800b9574f2e816ed61b72801846456b559e
+
+Sixth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:16Z, 2 281 in the window
+    pool         00:10:34Z, 2 185 of 2 281 captured in window, 95.791 %
+    regions      07:35:32Z, events last 404 at 07:30:27Z, frozen 07:35:28Z
+    select       07:35:40Z, 578 of 600 in window, 96.3 %, floor 90 %
+    input        07:35:40Z, text source 547 live fetch, 51 url slug,
+                 2 page title unverified
+    series       CANONICAL, number 012, 78 unique domains
+
+THE CANDIDATE POOL IS SMALL, AND THAT IS NOTED, NOT EXPLAINED
+
+2 281 candidates is 1 094 fewer than 2026/345's 3 375. Measured across the
+eleven days of the series the pool has run from 2 256 to 3 838, so this day
+sits between 2026/339's 2 256 and 2026/340's 2 320 and is not outside what has
+been seen. Why it varies by that much is unmeasured.
+
+MEASUREMENT POINT 11 READS TRUE, AND THAT IS FINDING 036
+
+nyckel_narvarande is true in this day's measurement record, as it was for
+2026/345. The field is rewritten at every write and describes the last writer,
+which here is step input in service kedja. It will read false once this day is
+stamped, because the stamping service has no key in its environment.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, which Python accepts only from 3.11, and the line sits
+after both irreversible writes in step_forankra. The anchorings of 2026/343,
+344 and 345 executed that line on the NAS container's Python 3.13.18 without
+failing. Measured today on Python 3.10.12 in another shell, the same line
+raises ValueError and fells four tests in the suite.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record, so measurement point 11 will not record the classification step.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+This day's revision will read 0/600 on the evidence-post check unless
+07_EVIDENCE/pool_titles.jsonl is fetched first. It was fetched today for
+2026/344 and 2026/345, and both audited twenty of twenty.
+
+Finding 059, open. The work page this day will receive carries three lines
+that count against 600, which MESSAGE_BANK section 0.2c withholds until 600
+days have cleared the floor.
+
+A GATE SAID THIS DAY WAS LOST, AND IT WAS WRONG
+
+When the site was built today, gate_obruten_produktion replaced the site's
+claim of unbroken production with a sentence reading "1 day produced no State:
+2026-12-12. A missed day is not produced later; the day has passed." That was
+false: this day was observed, its selection frozen at 07:35:40Z, and its
+pre-manifest simply had not been copied from the NAS to the Windows archive
+yet. pool_evidence.luckor() asks only whether a frozen pre-manifest exists in
+the archive the build reads, and the build reads the Windows copy while the
+truth lives on the NAS. The file was fetched, the site rebuilt, and the
+sentence returned to "inga luckor efter 20261201" before anything was
+uploaded. The claim never reached the public site. This is written here
+because the finding has not yet been given its own document.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.
