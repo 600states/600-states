@@ -1,0 +1,142 @@
+600 STATES - STATE 2026/347
+Instrument commitment discrepancy
+
+Written 2026-12-14T11:11:42Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-14T07:40:21Z, 600 selected rows, 259 611 bytes.
+
+THE SECOND DAY IN A ROW CLASSIFIED THE DAY AFTER ITS OBSERVATION
+
+2026/346 was published earlier today: twelve works now stand on the site. This
+day's selection ran this morning and is classified this morning, which is the
+cadence the first nine days of the series held and which 344 and 345 broke.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_347_DAY_COMMITMENT.txt
+    sha256   e98f3b18bd466d93, 7 504 bytes
+    written  2026-12-13T16:15:29Z, 7 h 45 min before 2026-12-14T00:00:00Z
+    stamped  2026-12-13T17:05:51Z, .ots 840 bytes, four calendars acknowledged
+    upgraded 2026-12-14T10:36:16Z, four attestations, 17.51 hours after
+             stamping - a late attempt, not a lower bound
+
+THE PREDICTION HELD, FOR THE SEVENTH TIME, AND THIS ONE WAS DIFFERENT
+
+The six commitments before this named a commit the NAS clone was already
+standing on. This one did not. When it was written, origin/main had just moved
+to 797a103 and the clone still held b97317e; the commitment therefore predicted
+the result of a pull that had not happened. The clone's head, read this morning
+directly from .git/refs/heads/main on the host:
+
+    797a103653a8f250e5cc0a8becdda47dc425f345
+
+Scheduled run A pulled it at 00:05 UTC as the commitment said it would. Seven
+consecutive days have now been bound in advance and found to run on what they
+named: 2026/341 through 2026/347.
+
+THE REPOSITORY HAS MOVED AGAIN SINCE THE CLONE PULLED
+
+One commit was pushed this morning, after run A:
+
+    f296e17  2026/346 far sin sida, sitt bevispaket och sitt bokavsnitt
+
+It has NOT reached the clone and will not before 2026-12-15T00:05Z. This day
+classifies on 797a103. Measured with git rev-parse over the four areas that
+decide what the instrument does, f296e17 changes none of them: its seventeen
+files are one work page, four book page images, eleven evidence files and one
+line in site/build.py adding 20261212 to SERIEN.
+
+Tree hashes over the four areas, identical on 797a103 and f296e17:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 347   c02d2800b9574f2e816ed61b72801846456b559e
+
+Seventh consecutive day on an identical src tree. Three commits have been
+pushed in that time - ae3701c, b97317e, f296e17 - and not one of them touched
+src, protocols, deploy or config.py. That is the whole argument for binding
+tree hashes rather than the head, and it is now seven days of evidence.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:13Z, 2 208 in the window
+    pool         00:09:33Z, 2 151 of 2 208 captured in window, 97.418 %
+    regions      07:40:13Z, events last 404 at 07:35:08Z, frozen 07:40:09Z
+    select       07:40:21Z, 575 of 600 in window, 95.8 %, floor 90 %
+    input        07:40:21Z, text source 548 live fetch, 51 url slug,
+                 1 page title unverified
+    series       CANONICAL, 76 unique domains
+
+THE POOL IS THE SMALLEST OF THE SERIES AND ITS CAPTURE RATE THE HIGHEST
+
+2 208 candidates is below 2026/339's 2 256, which was the lowest of the twelve
+days before it. At the same time 97.418 % is the highest capture rate measured:
+the previous high was 2026/340 at 97.16 %. Across the series the pool has run
+from 2 208 to 3 838 and the capture rate from 91.36 % to 97.42 %. Whether the
+two move together is unmeasured, and this note does not claim they do.
+
+MEASUREMENT POINT 11 READS TRUE, AND THAT IS FINDING 036
+
+nyckel_narvarande is true here, as it was for 345 and 346. The field describes
+the last writer - step input, in service kedja, which carries the key - and
+not the day. It will read false once this day is stamped.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. Four
+anchorings have now executed that line on the NAS container's Python 3.13.18
+without failing; on Python 3.10.12 it raises ValueError.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+2026/346 audited twenty of twenty today on a pool_titles.jsonl fetched
+yesterday, because this day's addresses were written the night before that
+fetch. That will not hold for a day whose addresses are newer than the copy.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+OPEN, AND NOT YET A NUMBERED FINDING: THE PRODUCTION GATE READS THE WRONG
+ARCHIVE
+
+Recorded in 2026/346's note. Today the gate was kept honest by fetching this
+day's pre-manifest from the NAS before the build ran, instead of rebuilding
+afterwards. The gate still asks the Windows copy a question only the NAS can
+answer.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.

@@ -1,0 +1,160 @@
+600 STATES - STATE 2026/347
+Day commitment
+
+Written 2026-12-13T16:15:29Z, BEFORE the observation day 2026-12-13 UTC has closed and
+before any of its data exists. The day closes at 2026-12-14T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 14 December 2026.
+
+This is the seventh commitment in the series written before its day. The six
+before it all completed their pass:
+
+    2026/341   written 2026-12-07T19:33:56Z, stamped 19:43Z,
+               anchored 2026-12-08 with four attestations.
+    2026/342   written 2026-12-08T15:49:45Z, stamped 15:54:54Z,
+               anchored 2026-12-09 with four attestations.
+    2026/343   written 2026-12-09T15:54:54Z, stamped 16:01:53Z,
+               anchored 2026-12-11T09:15:06Z with four attestations.
+    2026/344   written 2026-12-10T22:21:20Z, stamped 22:25:47Z,
+               upgraded 2026-12-12 with four attestations.
+    2026/345   written 2026-12-11T21:51:41Z, stamped 21:53:53Z,
+               upgraded 2026-12-12T11:29:34Z with four attestations,
+               13.595 hours after stamping.
+    2026/346   written 2026-12-12T11:15:41Z, stamped 11:20:06Z,
+               upgraded 2026-12-13 with four attestations.
+
+The times for 341, 342 and 343 are quoted from the note of 2026/345 and are
+not re-measured here. Everything else in this file is measured today.
+
+THE DAY
+
+    day                 20261213
+    state               2026/347
+    closes              2026-12-14T00:00:00Z
+    selection expected  2026-12-14T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 14 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   797a103653a8f250e5cc0a8becdda47dc425f345
+
+THIS IS A NEW COMMIT, AND THE FIRST SINCE 2026/341 THAT THE CLONE HAS NOT
+ALREADY BEEN STANDING ON
+
+Days 341 through 346 all ran on commits the clone already held when their
+commitments were written. This one does not: 797a103 was pushed today, after the works it carries were
+verified against the server, and the clone still stands on b97317e until run A pulls. The prediction
+this commitment makes is therefore about a pull that has not happened yet.
+
+What the commit contains: two work pages, eight book page images, twenty-two
+evidence files and one line in site/build.py adding 20261210 and 20261211 to
+SERIEN. Measured with git rev-parse over the four areas that decide what the
+instrument does, it changes none of them:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e   identical to b97317e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429   identical to b97317e
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359   identical to b97317e
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a   identical to b97317e
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken. A commitment that binds the repository head goes stale the
+first time a sentence on a web page is corrected. Today is the clearest case
+yet: the head moved because two works were published, and the instrument did
+not move at all.
+
+    src   341   c02d2800b9574f2e816ed61b72801846456b559e
+          342   c02d2800b9574f2e816ed61b72801846456b559e
+          343   c02d2800b9574f2e816ed61b72801846456b559e
+          344   c02d2800b9574f2e816ed61b72801846456b559e
+          345   c02d2800b9574f2e816ed61b72801846456b559e
+          346   c02d2800b9574f2e816ed61b72801846456b559e
+          347   c02d2800b9574f2e816ed61b72801846456b559e
+
+Seventh consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THE THREE DAYS AHEAD OF THIS ONE
+
+    2026/344   PUBLISHED today. Manifest e6dbf0ef57b566cd, 511/87/2,
+               477 colours, audited twenty of twenty, exit code 0.
+    2026/345   PUBLISHED today. Manifest 19b3d789f0f06903, 517/78/5,
+               471 colours, audited twenty of twenty, exit code 0.
+               344 and 345 anchored in the same three blocks - 979809,
+               979827, 979857 - because their stamps were twenty minutes
+               apart and landed in one calendar round.
+    2026/346   Manifest ee5e6d0736b4183b, 516/82/2, 490 colours, stamped
+               2026-12-13T16:11:00Z, signed, rendered. Not anchored. Its
+               window opens 2026-12-14T05:45Z at 13.595 hours.
+
+The series stands at eleven published works and is back in step: this day is
+committed while the day before it is already stamped, which was not true on
+11 or 12 December.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, which Python accepts only from 3.11, and the line sits
+after both irreversible writes in step_forankra. Measured today: on the NAS
+container's Python 3.13.18 the line executed normally at three anchorings; on
+Python 3.10.12 in another shell the same line raises ValueError and fells four
+tests.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. Measurement point 11 describes the last writer, not
+the day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+Fetched by hand today, after which 2026/344 and 2026/345 both audited twenty
+of twenty.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+OPEN, AND NOT YET A NUMBERED FINDING: THE PRODUCTION GATE READS THE WRONG
+ARCHIVE
+
+Building the site today, gate_obruten_produktion replaced the claim of
+unbroken production with "1 day produced no State: 2026-12-12". That was
+false. pool_evidence.luckor() asks whether a frozen pre-manifest exists in the
+archive the build reads; the build reads the Windows copy, and 2026/346's
+pre-manifest was still only on the NAS. The file was fetched, the site rebuilt,
+and the sentence returned to "inga luckor" before anything was uploaded. The
+false claim never reached the public site. Every day the Windows archive lags
+the NAS, the next build will say the same thing about a different date.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 14 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it. It is
+an archive document, and its only force is that it was written and stamped
+before the day it binds existed.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-14T00:05:00Z.
