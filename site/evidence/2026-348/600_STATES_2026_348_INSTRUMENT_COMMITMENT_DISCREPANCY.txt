@@ -1,0 +1,134 @@
+600 STATES - STATE 2026/348
+Instrument commitment discrepancy
+
+Written 2026-12-15T20:30Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-15T07:00:47Z, 600 selected rows, 257 082 bytes.
+
+CLASSIFIED THE DAY AFTER ITS OBSERVATION, AS THE SERIES INTENDS
+
+The day closed 2026-12-15T00:00:00Z, its selection ran the same morning, and
+it is classified the same evening. 2026/347 was published earlier today as
+the thirteenth work, so this day is classified while the day before it is
+already on the site.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_348_DAY_COMMITMENT.txt
+    sha256   4e88b733c6eb114d, 5 909 bytes
+    written  2026-12-14T13:32:27Z, 10 h 28 min before 2026-12-15T00:00:00Z
+    stamped  2026-12-14T14:02:05Z, .ots 875 bytes, four calendars acknowledged
+    upgraded 2026-12-15, four attestations, about 30.4 hours after stamping -
+             a late attempt, not a lower bound
+
+THE PREDICTION HELD, FOR THE EIGHTH TIME
+
+The day commitment named f296e17 and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read 2026-12-15 directly from
+.git/refs/heads/main on the host:
+
+    f296e173973509249d452494bf3a10a16ac39888
+
+Eight consecutive days have now been bound in advance and found to run on
+what they named: 2026/341 through 2026/348.
+
+THE REPOSITORY MOVED THIS EVENING, AFTER THE CLONE PULLED
+
+One commit was pushed at 2026-12-15T20:16Z, hours after run A:
+
+    3cf6128  2026/347 far sin sida, sitt bevispaket och sitt bokavsnitt
+
+It has NOT reached the clone and will not before 2026-12-16T00:05Z. This day
+classifies on f296e17. Measured with git rev-parse over the four areas that
+decide what the instrument does, 3cf6128 changes none of them: its seventeen
+files are one work page, four book page images, eleven evidence files and one
+line in site/build.py adding 20261213 to SERIEN.
+
+Tree hashes over the four areas, identical on f296e17 and 3cf6128:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 348   c02d2800b9574f2e816ed61b72801846456b559e
+
+Eighth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:05:56Z, 3 405 in the window
+    pool         00:12:25Z, 3 222 of 3 405 captured in window, 94.626 %
+    regions      07:00:31Z, events last 404 at 06:55:26Z, frozen 07:00:27Z
+    select       07:00:46Z, 567 of 600 in window, 94.5 %, floor 90 %
+    input        07:00:47Z, text source 541 live fetch, 57 url slug,
+                 2 page title unverified
+    series       CANONICAL, 78 unique domains
+
+THE SELECTED ROWS SIT CLOSER TO THE FLOOR THAN ANY DAY BUT ONE
+
+94.5 % is the second lowest window share measured in the series. Only
+2026/342 was lower, at 92.17 %, and it was published. The floor is 90 %, so
+this day qualifies with four and a half points to spare. The pool itself
+recovered to 3 405 after two unusually small days - 2 281 and 2 208 - so the
+low share is not a small pool. Why the two move as they do is unmeasured, and
+this note claims nothing about it.
+
+MEASUREMENT POINT 11 READS TRUE, AND THAT IS FINDING 036
+
+nyckel_narvarande is true here, as it has been since 2026/345. The field
+describes the last writer - step input, in service kedja - and not the day.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. Six
+anchorings have executed that line on Python 3.13.18 without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+It was fetched by hand today before 2026/347's audit, which then returned
+twenty of twenty with 600/600 evidence posts. Without the fetch that check
+would have read zero.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+OPEN, AND NOT YET A NUMBERED FINDING: THE PRODUCTION GATE READS THE WRONG
+ARCHIVE
+
+Recorded in the notes for 2026/346 and 2026/347. This day's own pre-manifest
+was fetched before today's build for exactly that reason.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.
