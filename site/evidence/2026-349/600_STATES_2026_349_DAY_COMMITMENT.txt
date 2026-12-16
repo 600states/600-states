@@ -1,0 +1,156 @@
+600 STATES - STATE 2026/349
+Day commitment
+
+Written 2026-12-15T20:16:52Z, BEFORE the observation day 2026-12-15 UTC has closed and
+before any of its data exists. The day closes at 2026-12-16T00:00:00Z.
+Selection runs in scheduled run B at 06:30 UTC on 16 December 2026.
+
+This is the ninth commitment in the series written before its day. The eight
+before it all completed their pass and were anchored with four attestations
+each:
+
+    2026/341   written 2026-12-07T19:33:56Z, stamped 19:43Z.
+    2026/342   written 2026-12-08T15:49:45Z, stamped 15:54:54Z.
+    2026/343   written 2026-12-09T15:54:54Z, stamped 16:01:53Z.
+    2026/344   written 2026-12-10T22:21:20Z, stamped 22:25:47Z.
+    2026/345   written 2026-12-11T21:51:41Z, stamped 21:53:53Z,
+               upgraded 13.595 hours after stamping - the lowest measured
+               for a day commitment.
+    2026/346   written 2026-12-12T11:15:41Z, stamped 11:20:06Z.
+    2026/347   written 2026-12-13T16:15:29Z, stamped 17:05:51Z.
+    2026/348   written 2026-12-14T13:32:27Z, stamped 14:02:05Z.
+
+Times for 341 to 344 are quoted from earlier notes. Everything else in this
+file is measured today.
+
+THE DAY
+
+    day                 20261215
+    state               2026/349
+    closes              2026-12-16T00:00:00Z
+    selection expected  2026-12-16T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 16 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   3cf612852e76fd6a1bd340e0593fb63ddb711148
+
+THIS FILE WAS WRITTEN ONCE AND REWRITTEN BEFORE IT WAS STAMPED
+
+A first version was written 2026-12-15T20:02:47Z naming f296e17, the head at
+that moment, and saying that nothing would be pushed before 00:05 UTC. Then
+2026/347 was fetched, audited twenty of twenty, built and pushed as 3cf6128,
+which made that sentence false. The file is rewritten here rather than
+reissued later: it had not been stamped, so nothing was bound by it. Had it
+been stamped, the error would have stood - a commitment rewritten after it is
+timestamped is not a commitment. The rewrite is recorded because a commitment
+that quietly changes is worth no more than one that is wrong.
+
+The head this day will run on:
+
+    origin/main   3cf612852e76fd6a1bd340e0593fb63ddb711148
+
+Pushed 2026-12-15T20:16Z, measured against the server with git ls-remote.
+Scheduled run A pulls it at 00:05 UTC on 16 December.
+
+What 3cf6128 contains: one work page, four book page images, eleven evidence
+files and one line in site/build.py adding 20261213 to SERIEN. Measured with
+git rev-parse over the four areas that decide what the instrument does, it
+changes none of them.
+
+Tree hashes over those four areas, read from 3cf6128:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 349   c02d2800b9574f2e816ed61b72801846456b559e
+
+Ninth consecutive day on an identical src tree. Five commits have been pushed
+in that time - ae3701c, b97317e, 797a103, f296e17, 3cf6128 - and not one
+touched src, protocols, deploy or config.py. Every one of them published a
+work.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+WHERE THE SERIES STANDS, AND WHAT IS BEHIND
+
+    published    twelve works, 2026/335 through 2026/346.
+    2026/347     PUBLISHED today as the thirteenth work. Manifest
+                 1da9935d555b5dd3, 512/83/5, 485 colours, 76 publishers.
+                 Anchored 2026-12-15T06:01:52Z with four attestations,
+                 16.52 hours after stamping - the shortest measured in the
+                 series, below 2026/342's 16.72. Audited twenty of twenty,
+                 exit code 0.
+    2026/348     day commitment written and stamped. Its selection ran in
+                 run B this morning and is frozen on the NAS. Not fetched,
+                 not classified.
+
+One day therefore stands unfinished as this day is committed: 2026/348,
+whose selection is frozen on the NAS with its own timestamp and which has not
+been classified. It is not lost. What is outstanding is the work that follows
+it, not the day itself.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. Six
+anchorings have executed that line on Python 3.13.18 without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. Measurement point 11 describes the last writer, not
+the day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list
+and must be fetched by hand before the audit.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+OPEN, AND NOT YET A NUMBERED FINDING: THE PRODUCTION GATE READS THE WRONG
+ARCHIVE
+
+Recorded in the notes for 2026/346 and 2026/347. The gate asks the Windows
+copy whether a day was observed; the answer lives on the NAS. Today it was
+kept honest by fetching 2026/348's pre-manifest before the build ran. The
+next build will claim this day was lost unless its pre-manifest is fetched
+first.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 16 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-16T00:05:00Z.
