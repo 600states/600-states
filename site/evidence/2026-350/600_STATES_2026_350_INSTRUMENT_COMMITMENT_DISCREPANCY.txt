@@ -1,0 +1,157 @@
+600 STATES - STATE 2026/350
+Instrument commitment discrepancy
+
+Written 2026-12-17T17:02Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-17T07:05:49Z, 600 selected rows, 258 812 bytes.
+
+CLASSIFIED THE DAY AFTER ITS OBSERVATION, AS THE SERIES INTENDS
+
+The day closed 2026-12-17T00:00:00Z, its selection ran the same morning in
+scheduled run B, and it is classified the same day. 2026/349 was published
+earlier today as the fifteenth work, so this day is classified while the day
+before it is already on the site.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_350_DAY_COMMITMENT.txt
+    sha256   5d7dc67462817bb3, 7 254 bytes
+    written  2026-12-16T12:41:50Z, 11 h 18 min before 2026-12-17T00:00:00Z
+    stamped  2026-12-16T12:45:12Z, .ots 840 bytes, four calendars acknowledged
+    upgraded 2026-12-16T15:10Z, three attestations, 2.41 hours after stamping -
+             the lowest measured for a day commitment, against 13.595 hours
+             which had stood since 2026-12-12
+
+THE PREDICTION HELD, FOR THE TENTH TIME
+
+The day commitment named 85937e0 and predicted that scheduled run A would pull
+it at 00:05 UTC. The clone's head, read 2026-12-17 on the host:
+
+    85937e0add42abf1208f1f53508bd20b4016f83f
+
+Ten consecutive days have now been bound in advance and found to run on what
+they named: 2026/341 through 2026/350.
+
+That it held was not automatic. 2026/349 became publishable on the afternoon
+of 16 December, hours after this commitment was stamped, because its anchoring
+went through in 2.61 hours instead of the twelve or more every earlier day had
+taken. Its commit 4a8dd3a was made but deliberately NOT pushed, so that run A
+would find 85937e0 as promised. The work waited one night rather than the
+commitment being broken.
+
+THE REPOSITORY MOVED TODAY, AFTER THE CLONE PULLED
+
+One commit was pushed today, hours after run A:
+
+    4a8dd3a  2026/349 far sin sida, sitt bevispaket och sitt bokavsnitt
+
+It has NOT reached the clone and will not before 2026-12-18T00:05Z. This day
+classifies on 85937e0. Measured with git rev-parse over the four areas that
+decide what the instrument does, 4a8dd3a changes none of them: its seventeen
+files are one work page, four book page images, eleven evidence files and one
+line in site/build.py adding 20261215 to SERIEN.
+
+Tree hashes over the four areas, identical on 85937e0 and 4a8dd3a:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 350   c02d2800b9574f2e816ed61b72801846456b559e
+
+Tenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:20Z
+    pool         00:12:09Z, 3 359 of 3 507 captured in window, 95.780 per cent
+    regions      07:05:32Z, events last 404 at 07:00:27Z, frozen 07:05:28Z
+    select       07:05:49Z, 579 of 600 in window, 96.50 per cent, floor 90
+    input        07:05:49Z, text source 554 live fetch, 45 url slug,
+                 1 page title unverified
+    series       CANONICAL, 75 unique domains
+
+From the selection report: 3 459 candidates, 2 707 after the story cap, 752
+removed by the cap, 606 near-duplicates observed, 600 selected, maximum 10 per
+publisher, 300 global, 240 regional at 30 per region across eight regions, 60
+discovery.
+
+The window share, 96.50 per cent, is the third highest of sixteen; only
+2026/340 at 97.00 and 2026/338 at 96.67 are higher, and the lowest is
+2026/342 at 92.17. The floor is 90.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE BY TONIGHT
+
+nyckel_narvarande is true in this day's record because the last writer so far
+is step input, in service kedja, which holds the key. It will turn false the
+moment this day is anchored, because the anchoring step writes the record from
+service stampel, which holds no key and needs none.
+
+That is Finding 036, and it was measured across six days on 2026-12-17: every
+one of 2026/344 through 2026/349 reads false, and the last writer in every one
+is stampel. Five of those six are published. A check that treats a false
+reading as a launch blocker would stop every day that reaches anchoring, which
+is what happened to this day's predecessor this morning. The field describes
+the last writer, not the day.
+
+It also means an earlier claim has expired. 2026/348's note states that the
+field "is true here, as it has been since 2026/345". That was true when the
+note was written, 14 hours before that day was anchored, and false afterwards.
+A statement that is true now and false after a known event should carry its
+expiry condition. See A59.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. Eight
+anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+THE PRODUCTION GATE: FETCHED FIRST TODAY, SO IT TOLD THE TRUTH
+
+Two defects, neither yet a numbered finding: the gate asks the Windows copy a
+question whose answer lives on the NAS, and it asks one day too early, because
+a day's pre-manifest is written by the scheduled runs on the following day.
+On 2026-12-16 that produced a false sentence in dist/index.html about a day
+that produced no State. Today this day's own pre-manifest was fetched before
+the build ran, and the line read "produktion: inga luckor efter 20261201".
+The routine is not written down in section 17.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued. A commitment rewritten after the day exists is not a commitment.
