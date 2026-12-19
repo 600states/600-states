@@ -1,0 +1,147 @@
+600 STATES - STATE 2026/352
+Day commitment
+
+Written 2026-12-18T23:21:33Z, BEFORE the observation day 2026-12-18 UTC has closed and
+before any of its data exists. The day closes at 2026-12-19T00:00:00Z, 38
+minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+19 December 2026.
+
+This is the twelfth commitment in the series written before its day. The
+eleven before it all ran on the instrument they named: 2026/341 through
+2026/351.
+
+WRITTEN LATE, AND WHY
+
+2026/351 was classified, frozen, stamped, signed and rendered today. Its
+anchoring took 6.03 hours - stamped 17:17:31Z, anchored 23:19:32Z, four
+attestations - longer than any attempt measured since the series began
+running same-day. Publishing it would have taken another hour and pushed
+past midnight, and this file must be written before the day closes.
+
+So 2026/351 is finished and unpublished tonight, and this file is written
+instead. That is the same choice made on 16 December for 2026/349: the work
+waits, the commitment holds. Nothing is pushed between now and
+2026-12-19T00:05:00Z, which is what makes the head below true.
+
+THE DAY
+
+    day                 20261218
+    state               2026/352
+    closes              2026-12-19T00:00:00Z
+    selection expected  2026-12-19T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 19 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   892f02621e10e73d07f4a0d9e028e85a2d61352b
+
+Nothing has been pushed since 2026-12-17T22:4xZ. The NAS clone already stands
+on 892f026, read today directly from .git/refs/heads/main on the host, so run
+A will find it unchanged. The Windows clone stands on the same commit with a
+clean working tree.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from 892f026:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE FROZEN PROTOCOLS
+
+    MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 352   c02d2800b9574f2e816ed61b72801846456b559e
+
+Twelfth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+WHERE THE SERIES STANDS, AND WHAT IS BEHIND
+
+    published    sixteen works, 2026/335 through 2026/350.
+    2026/351     classified, frozen, stamped, signed, rendered and ANCHORED
+                 today. Manifest 2fac305c9f5b9660, 509/87/4, 475 colours,
+                 79 publishers - equal to 2026/349, the highest in the
+                 series - window share 96.50 per cent. Stamped
+                 2026-12-18T17:17:31Z, anchored 23:19:32Z with four
+                 attestations, blocks 980696, 980699, 980710 and 980715.
+                 NOT published: the site step, fetch, audit, build and
+                 upload remain.
+
+One day therefore stands unfinished as this day is committed: 2026/351,
+waiting only for publication. Everything that cannot be redone is done.
+
+ANCHORING TIME KEEPS WIDENING
+
+Three dygn measured on three days: 2.61 h for 2026/349, 5.21 h for 2026/350,
+6.03 h for 2026/351. Failed attempts recorded along the way at 1.28, 1.77,
+3.64, 3.87 and 3.91 hours. The lowest time at which any attempt has succeeded
+is 2.41 h, for a day commitment on 16 December. It is not a floor and the
+trend over three days is upward, not downward. What governs it is when the
+calendars' transactions enter a block.
+
+The practical consequence is scheduling: a day stamped in the late afternoon
+cannot be relied on to publish the same evening. Stamping earlier in the day
+is the only lever that is ours.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra. Ten
+anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every anchored
+day - measured across 2026/344 to 2026/350 - because the anchoring step
+writes the record from a service that holds no key. The automated report has
+raised it as a launch blocker twice. The check is the defect.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+THE PRODUCTION GATE WILL FIRE AGAIN TOMORROW
+
+The gate asks the Windows copy whether a day has a frozen pre-manifest, and
+the answer lives on the NAS. It also asks one day too early. Because 2026/351
+is unpublished tonight, tomorrow's first build will be for a day older than
+yesterday, and the false sentence about a lost day returns unless
+2026/352's pre-manifest is fetched before the build runs. On 2026-12-16 that
+sentence reached dist/index.html and was removed before upload.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 19 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-19T00:05:00Z.

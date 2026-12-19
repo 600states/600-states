@@ -1,0 +1,148 @@
+600 STATES - STATE 2026/352
+Instrument commitment discrepancy
+
+Written 2026-12-19T15:05Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-19T07:35:48Z, 600 selected rows, 259 021 bytes.
+
+CLASSIFIED THE DAY AFTER ITS OBSERVATION, AS THE SERIES INTENDS
+
+The day closed 2026-12-19T00:00:00Z, its selection ran the same morning in
+scheduled run B, and it is classified the same day. 2026/351 was published
+earlier today as the seventeenth work, so this day is classified while the
+day before it is already on the site.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_352_DAY_COMMITMENT.txt
+    sha256   b282b9748d9d9684, 6 374 bytes
+    written  2026-12-18T23:21:33Z, 38 minutes before 2026-12-19T00:00:00Z
+    stamped  2026-12-18T23:23:23Z, .ots 840 bytes, four calendars acknowledged
+    upgraded 2026-12-19, four attestations from all four calendars
+
+It was written late because 2026/351's anchoring took 6.03 hours and finished
+at 23:19:32Z. Publishing that work would have run past midnight, so the work
+waited and the commitment was written instead. That choice is recorded in the
+file itself.
+
+THE PREDICTION HELD, FOR THE TWELFTH TIME
+
+The day commitment named 892f026 and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read 2026-12-19 directly from
+.git/refs/heads/main on the host:
+
+    892f02621e10e73d07f4a0d9e028e85a2d61352b
+
+Twelve consecutive days have now been bound in advance and found to run on
+what they named: 2026/341 through 2026/352.
+
+THE REPOSITORY MOVED TODAY, AFTER THE CLONE PULLED
+
+One commit was pushed today, hours after run A:
+
+    4851a11  2026/351 far sin sida, sitt bevispaket och sitt bokavsnitt
+
+It has NOT reached the clone and will not before 2026-12-20T00:05Z. This day
+classifies on 892f026. Measured with git rev-parse over the four areas that
+decide what the instrument does, 4851a11 changes none of them: its seventeen
+files are one work page, four book page images, eleven evidence files and one
+line in site/build.py adding 20261217 to SERIEN.
+
+Tree hashes over the four areas, identical on 892f026 and 4851a11:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 352   c02d2800b9574f2e816ed61b72801846456b559e
+
+Twelfth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:19Z
+    pool         00:12:07Z, 3 216 of 3 360 captured in window, 95.714 per cent
+    regions      07:35:32Z, events last 404 at 07:30:27Z, frozen 07:35:28Z
+    select       07:35:48Z, 576 of 600 in window, 96.00 per cent, floor 90
+    input        07:35:48Z, text source 549 live fetch, 51 url slug,
+                 none page title unverified
+    series       CANONICAL, 77 unique domains
+
+From the selection report: 3 336 candidates, 2 657 after the story cap, 679
+removed by the cap, 532 near-duplicates observed, 600 selected, maximum 10 per
+publisher, 300 global, 240 regional, 60 discovery.
+
+Two things are unusual and neither is a defect. The candidate pool, 3 336, is
+the smallest of the eighteen days. And for the first time no row rests on an
+unverified page title: every one of the 600 is either a live fetch or a url
+slug.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE ONCE ANCHORED
+
+nyckel_narvarande is true here because the last writer so far is step input,
+in service kedja. It turns false at anchoring, when service stampel writes the
+record from a service that holds no key and needs none. Measured across seven
+days: 2026/344 to 2026/350 all read false with stampel last, and six of them
+are published. Finding 036. The check is the defect, not the day.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Eleven anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+THE PRODUCTION GATE: FETCHED FIRST TODAY, SO IT TOLD THE TRUTH
+
+The gate asks the Windows copy a question whose answer lives on the NAS, and
+it asks one day too early. Today this day's own pre-manifest was fetched
+before 2026/351's build ran, and the production line read clean. The routine
+is not written down in section 17, and it is only safe while the series stays
+caught up.
+
+ANCHORING TIME IS A SPREAD, NOT A BOUND
+
+Three consecutive days measured 2.61 h, 5.21 h and 6.03 h, with failed
+attempts at 1.28, 1.77, 3.64, 3.87 and 3.91 hours. The lowest successful
+attempt remains 2.41 h, on a day commitment on 16 December. The trend over
+three days is upward. What governs it is when the calendars' transactions
+enter a block, and the only lever that is ours is to stamp earlier in the day.
+
+STATE 2026/338 has no note of this kind. It was not written before that day's
+run and cannot be supplied now. Its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued.
