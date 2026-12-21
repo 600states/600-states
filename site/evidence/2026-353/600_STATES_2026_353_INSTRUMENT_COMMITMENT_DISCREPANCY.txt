@@ -1,0 +1,162 @@
+600 STATES - STATE 2026/353
+Instrument commitment discrepancy
+
+Written 2026-12-20T21:01Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-20T07:30:41Z, 600 selected rows, 259 192 bytes, canonical index 019.
+
+CLASSIFIED THE DAY AFTER ITS OBSERVATION, BUT LATE IN THAT DAY
+
+The day closed 2026-12-20T00:00:00Z and its selection ran the same morning in
+scheduled run B, finishing 07:30:41Z. Classification starts thirteen and a
+half hours later, in the evening. The consequence is known in advance:
+anchoring will not complete before midnight, so this work will be published
+on 21 December, not tonight. Nothing in the method depends on which hour the
+classification runs - only the publication date moves.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_353_DAY_COMMITMENT.txt
+    sha256   fce7899cf7b6d353, 7 155 bytes, 163 lines
+    written  2026-12-19T19:13Z, 4 h 47 min before 2026-12-20T00:00:00Z
+    stamped  2026-12-19T19:15:22Z, .ots 1 085 bytes, four calendars acknowledged
+    upgraded NOT YET. Eligible since 2026-12-20T12:15Z, seventeen hours after
+             stamping. It is a separate command and no gate requires it.
+
+THE PREDICTION HELD, FOR THE THIRTEENTH TIME
+
+The day commitment named ed2a282 and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read on the host this evening, shortly before 21:00Z, directly from
+.git/refs/heads/main on the host:
+
+    ed2a282bd8fbf41182a336ac956f275f160407dc
+
+Thirteen consecutive days have now been bound in advance and found to run on
+what they named: 2026/341 through 2026/353.
+
+THE REPOSITORY HAS NOT MOVED SINCE
+
+Nothing has been pushed since ed2a282 went up on 2026-12-19, measured on the server at 19:02:33Z, and that
+commit reached the clone at run A. There is therefore no commit that fails to
+reach the NAS before the next 00:05 UTC: the clone and origin/main are the
+same object, measured on both sides tonight.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from ed2a282:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 353   c02d2800b9574f2e816ed61b72801846456b559e
+
+Thirteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:16Z, 2 272 in window
+    pool         00:10:47Z, 2 173 of 2 272 captured in window, 95.643 per cent
+    regions      07:30:33Z, events last 404 at 07:25:28Z, frozen 07:30:29Z
+    select       07:30:41Z, 578 of 600 in window, 96.33 per cent, floor 90
+    input        07:30:41Z, text source 555 live fetch, 45 url slug,
+                 none page title unverified
+    series       CANONICAL, 77 unique domains
+
+From the selection report: 2 257 candidates, 1 768 after the story cap, 489
+removed by the cap, 272 near-duplicates observed, 600 selected, 600 unique
+urls, 600 unique observation ids, maximum 10 per publisher, 300 global, 240
+regional with 30 from each of the eight regions, 60 discovery.
+
+For the second day running, no row rests on an unverified page title: all 600
+are either a live fetch or a url slug.
+
+A CORRECTION TO YESTERDAY'S NOTE, WHICH IS STAMPED AND CANNOT BE CHANGED
+
+2026/352's note says: "The candidate pool, 3 336, is the smallest of the
+eighteen days." That is false. Measured today across the selection reports of
+nine days:
+
+    345  3 344      349  3 663      353  2 257
+    346  2 265      350  3 459
+    347  2 187      351  3 677
+    348  3 365      352  3 336
+
+2026/347 is lower at 2 187 and 2026/346 is lower at 2 265. The claim was
+written without measuring the other days and should not have been made. The
+note is in the evidence package and in the block that stamps it, so it stands
+as written; this is the correction, in the next note, which is the only place
+it can go.
+
+Today's own pool, 2 257, is the second smallest of the nine measured. Its 272
+near-duplicates are the fewest of the nine. No cause is measured, and none is
+offered here.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE ONCE ANCHORED
+
+nyckel_narvarande is true here because the last writer so far is step input,
+in service kedja. It turns false at anchoring, when service stampel writes the
+record from a service that holds no key and needs none. Finding 036. The
+check is the defect, not the day.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Eleven anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+A SECOND GAP IN THE FETCH LIST, FOUND 19 DECEMBER
+
+Section 13 lists nine files and names no directory, but the audit's sixth
+check reads classifier_input/. The audit of 2026/352 therefore returned 19 of
+20 with exit code 2 until the directory was fetched by hand. It has no finding
+number yet.
+
+THE PRODUCTION GATE
+
+It did not fire on 19 December: the series was caught up. If this day is
+published tomorrow as expected, the gate asks about a day that is one older
+than the last published one, and the false sentence about a lost day returns
+unless this day's pre-manifest is in the Windows archive before the build
+runs. It was fetched today, before classification, so it is already there.
+
+STATE 2026/338 has no note of this kind. Measured today over every state
+directory in the archive: it is the only one in the series without one.
+It was not written before that day's run and cannot be supplied now. Its page
+says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued.

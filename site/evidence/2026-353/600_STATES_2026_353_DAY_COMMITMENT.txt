@@ -1,0 +1,163 @@
+600 STATES - STATE 2026/353
+Day commitment
+
+Written 2026-12-19T19:13Z, BEFORE the observation day 2026-12-19 UTC has closed and
+before any of its data exists. The day closes at 2026-12-20T00:00:00Z, 4 hours
+47 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+20 December 2026.
+
+This is the thirteenth commitment in the series written before its day. The
+twelve before it all ran on the instrument they named: 2026/341 through
+2026/352. The last of them named 892f026, and the NAS clone was read on the
+host tonight shortly before 19:12Z and still stands on 892f026 - the commitment held
+through the day it governed.
+
+WRITTEN WITH THE SERIES CAUGHT UP
+
+2026/352 was classified, frozen, stamped, signed, rendered, anchored and
+PUBLISHED today, start to finish. Its anchoring took 3.40 hours. Nothing in
+the series now stands unfinished: eighteen works are published, 2026/335
+through 2026/352, and no day waits for publication. That has not been true
+on any evening since the series began running same-day.
+
+This file is therefore written with hours to spare rather than minutes, and
+it is written after the day's last push.
+
+THE DAY
+
+    day                 20261219
+    state               2026/353
+    closes              2026-12-20T00:00:00Z
+    selection expected  2026-12-20T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 20 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   ed2a282bd8fbf41182a336ac956f275f160407dc
+
+Two commits were pushed today, 4851a11 and ed2a282, both after run A had
+already pulled. The NAS clone therefore still stands on 892f026, read
+directly from .git/refs/heads/main on the host shortly before 19:12Z, and run A will
+advance it to ed2a282. The Windows clone stands on ed2a282 with a clean
+working tree. Nothing beyond ed2a282 is pushed, so nothing is left behind.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from ed2a282:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+Both of today's commits touched site/ only. All four tree hashes are
+unchanged from 2026/352's commitment.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 353   c02d2800b9574f2e816ed61b72801846456b559e
+
+Thirteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+WHERE THE SERIES STANDS
+
+    published    eighteen works, 2026/335 through 2026/352.
+    2026/352     manifest 4144edf0a3fe74cd, agreement 496/97/7, 469 colours,
+                 77 publishers, window share 96.0 per cent, audit 20 of 20
+                 with no failures and nothing unprovable. Stamped
+                 2026-12-19T15:18:34Z, anchored 18:40:14Z with two
+                 attestations, blocks 980815 and 980817. Published on
+                 build ed2a282.
+
+Seven tiles in 2026/352 had no agreement across the three readings - the
+highest in the series. The instrument does not hide that: the figure stands
+on the work page.
+
+ANCHORING TIME IS A SPREAD, NOT A TREND
+
+Four days measured, in order: 2.61 h for 2026/349, 5.21 h for 2026/350,
+6.03 h for 2026/351, 3.40 h for 2026/352. Failed attempts recorded along the
+way at 1.28, 1.77, 3.64, 3.87 and 3.91 hours. The lowest time at which any
+attempt has succeeded is 2.41 h, for a day commitment on 16 December.
+
+Yesterday's commitment called the trend upward. Today's measurement contradicts
+that, and four points do not make a trend either way. What is measured is a
+spread between roughly 2.4 and 16.5 hours, governed by when the calendars'
+transactions enter a block.
+
+A second observation, now on two measurements: 2026/351 was stamped at
+17:17:31Z and took 6.03 hours to four attestations; 2026/352 was stamped two
+hours earlier at 15:18:34Z and took 3.40 hours to two attestations. Anchoring
+earlier in the day appears to cost attestations and buy time. Two points are
+not a rule. Stamping earlier is still the only lever that is ours.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Eleven anchorings have now executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every anchored
+day because the anchoring step writes the record from a service that holds no
+key. The check is the defect.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+A SECOND GAP IN THE FETCH LIST, FOUND TODAY
+
+Step 13 lists nine files per state and names no directory. The audit's sixth
+check reads classifier_input/, which the file list does not fetch, and the
+audit of 2026/352 therefore returned 19 of 20 with exit code 2 on its first
+run. The directory was present for 348 through 351 by a fetch that is written
+down nowhere. It was fetched by hand today and the audit then returned 20 of
+20. This is the same class of gap as finding 055 and has no finding number
+yet.
+
+THE PRODUCTION GATE
+
+It did not fire today: the series is caught up, so the build reported no gap.
+It asks the Windows copy whether a day has a frozen pre-manifest while the
+answer lives on the NAS, and it asks one day too early. If 2026/353 is not
+published tomorrow, the false sentence about a lost day returns on the
+following build unless the pre-manifest is fetched first.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 20 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-20T00:05:00Z.
