@@ -1,0 +1,156 @@
+600 STATES - STATE 2026/354
+Instrument commitment discrepancy
+
+Written 2026-12-21T08:21Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-21T07:55:41Z, 600 selected rows, 259 491 bytes, canonical index 020.
+
+CLASSIFIED THE SAME MORNING ITS SELECTION RAN
+
+The day closed 2026-12-21T00:00:00Z, selection finished at 07:55:41Z in
+scheduled run B, and classification starts about half an hour later. That is
+the earliest in the day any State in the series has been started. 2026/353
+was published earlier this morning as the nineteenth work, so this day is
+classified while the day before it is already on the site and nothing stands
+unfinished behind it.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_354_DAY_COMMITMENT.txt
+    sha256   c292396289d1759a, 7 271 bytes, 162 lines
+    written  2026-12-20T21:31Z, 2 h 29 min before 2026-12-21T00:00:00Z
+    stamped  2026-12-20T21:55:35Z, .ots 945 bytes, four calendars acknowledged
+    upgraded NOT YET. Eligible from 2026-12-22T14:55Z, seventeen hours after
+             stamping.
+
+THE PREDICTION HELD, FOR THE FOURTEENTH TIME
+
+The day commitment named ed2a282 and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read on the host shortly before 08:20Z, directly from
+.git/refs/heads/main on the host:
+
+    ed2a282bd8fbf41182a336ac956f275f160407dc
+
+Fourteen consecutive days have now been bound in advance and found to run on
+what they named: 2026/341 through 2026/354.
+
+ONE COMMIT WILL NOT REACH THE CLONE BEFORE THIS DAY RUNS
+
+    d131874  2026/353 far sin sida, sitt bevispaket och sitt bokavsnitt
+
+It was committed 2026-12-21T07:42:22Z and pushed the same morning and confirmed on the server before 08:15Z, hours after
+run A had already pulled. It reaches the clone at 2026-12-22T00:05Z. This day
+therefore classifies on ed2a282.
+
+Measured with git rev-parse over the four areas that decide what the
+instrument does, d131874 changes none of them. Its seventeen files are one
+work page, four book page images, eleven evidence files and one line in
+site/build.py adding 20261219 to SERIEN.
+
+    area        ed2a282       d131874
+    src         c02d2800b957  c02d2800b957
+    protocols   64c6bb5e0c10  64c6bb5e0c10
+    deploy      d299b72121ff  d299b72121ff
+    config.py   ee40e034114c  ee40e034114c
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+THE INSTRUMENT IS UNCHANGED SINCE STATE 2026/341
+
+    src   341 through 354   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fourteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:16Z, 2 199 in window
+    pool         00:10:32Z, 2 106 of 2 199 captured in window, 95.771 per cent
+    regions      07:55:33Z, events last 404 at 07:50:28Z, frozen 07:55:29Z
+    select       07:55:41Z, 580 of 600 in window, 96.67 per cent, floor 90
+    input        07:55:41Z, text source 557 live fetch, 42 url slug,
+                 1 page title unverified
+    series       CANONICAL, 77 unique domains
+
+From the selection report: 2 183 candidates, 1 674 after the story cap, 509
+removed by the cap, 262 near-duplicates observed, 600 selected, maximum 10 per
+publisher.
+
+TWO THINGS WORTH RECORDING, BOTH MEASURED
+
+The candidate pool, 2 183, is the lowest of the ten days whose selection
+reports have been read: 345 had 3 344, 346 had 2 265, 347 had 2 187, 348 had
+3 365, 349 had 3 663, 350 had 3 459, 351 had 3 677, 352 had 3 336 and 353 had
+2 257. The other eight days of the series have not been measured, so this is
+the lowest of ten and not of eighteen. 2026/352's note made the stronger claim
+without measuring, and it was false; this one is counted.
+
+And after two days where every row rested on a live fetch or a url slug, one
+row here rests on an unverified page title. The field says so and the work
+page publishes it.
+
+RUN B FINISHED LATER THAN USUAL, AND IT COST A FALSE ALARM
+
+Run B for this day ended 07:55:42Z with rc 3, the correct outcome. For
+2026/353 it ended 07:30:43Z. The difference is when GDELT's events file
+stops returning 404 - 07:50:28Z today against 07:25:28Z yesterday.
+
+That mattered: 2026/353's first build ran at 07:42:45Z, thirteen minutes
+before this day's selection existed, and the production gate correctly
+reported a gap for 20261220. It was rebuilt at 08:00:50Z once the selection
+was fetched, and the sentence is gone from the published page. The gate was
+right and was briefly treated as wrong. It is now the first item on the
+project's to-do list.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE ONCE STAMPED
+
+nyckel_narvarande is true here because the last writer so far is step input,
+in service kedja. Measured on 2026/353: the stamping at 21:22:21Z rewrote the
+record two seconds later and it has read false since. Finding 036. The check
+is the defect, not the day.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Twelve anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Unnumbered: classifier_input/ is not in the per-state fetch list either, and
+the audit's sixth check reads it. Fetching it in advance today gave 20 of 20
+on the first run of the audit of 2026/353, against 19 of 20 and exit code 2
+the day before.
+
+STATE 2026/338 has no note of this kind. Measured over every state directory
+in the archive: it is the only one in the series without one. It cannot be
+supplied now, and its page says so.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued.
