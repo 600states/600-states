@@ -1,0 +1,160 @@
+600 STATES - STATE 2026/355
+Day commitment
+
+Written 2026-12-21T21:26Z, BEFORE the observation day 2026-12-21 UTC has closed and
+before any of its data exists. The day closes at 2026-12-22T00:00:00Z, 2 hours
+34 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+22 December 2026.
+
+This is the fifteenth commitment in the series written before its day. The
+fourteen before it all ran on the instrument they named: 2026/341 through
+2026/354.
+
+TWO WORKS WERE PUBLISHED TODAY, WHICH HAS NOT HAPPENED BEFORE
+
+2026/353 went out this morning on build d131874 and 2026/354 this evening on
+29545ac. The series now holds twenty works, 2026/335 through 2026/354, and
+nothing stands unfinished behind this day.
+
+2026/354 ran its whole chain in one day: selection finished 07:55:41Z,
+classification started about half an hour later, stamped 08:30:47Z - the
+earliest stamping in the series - anchored 21:08:13Z and published before
+midnight.
+
+THE DAY
+
+    day                 20261221
+    state               2026/355
+    closes              2026-12-22T00:00:00Z
+    selection expected  2026-12-22T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 22 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   29545ac980dff58b0618b771c6696d39224f9898
+
+Two commits were pushed today, d131874 and 29545ac, both long after run A had
+pulled. The NAS clone therefore still stands on ed2a282, and run A will
+advance it past both. The Windows clone stands on 29545ac with a clean
+working tree. This is the day's last push.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from 29545ac:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+Both of today's commits touched site/ only. All four are unchanged.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 355   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fifteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+WHERE THE SERIES STANDS
+
+    published    twenty works, 2026/335 through 2026/354.
+    2026/354     manifest 7774b14cfaa17fd7, agreement 516/83/1, 477 colours,
+                 77 publishers, window share 96.67 per cent, canonical index
+                 020, candidate pool 2 183. Stamped 08:30:47Z, anchored
+                 21:08:13Z with four attestations, blocks 981042, 981044,
+                 981054 and 981069. Audit 20 of 20, no failures, nothing
+                 unprovable.
+
+One tile out of 600 had no agreement across the three readings. That ties the
+lowest in the series, 2026/343, and stands against seven two days ago.
+
+A CLAIM IN 2026/354'S OWN COMMITMENT IS ALREADY CONTRADICTED
+
+That file said, on two measurements, that anchoring earlier in the day
+"appears to cost attestations and buy time", and added that two points are
+not a rule. It took one more day to break it: 2026/354 was stamped at
+08:30:47Z, earlier than any other State, and took 12.60 hours to four
+attestations - the longest same-day wait measured and the most attestations,
+both at once.
+
+Six measurements now, in order of the days: 2.61 h for 2026/349, 5.21 h for
+2026/350, 6.03 h for 2026/351, 3.40 h for 2026/352, 10.20 h for 2026/353 and
+12.60 h for 2026/354. Failed attempts recorded at 1.28, 1.77, 3.64, 3.87 and
+3.91 hours. There is no relation between stamping time and anchoring time in
+these numbers. What governs it is when the calendars' transactions enter a
+block, and that is not ours to steer.
+
+AN UNUPGRADED STAMP WENT INTO AN EVIDENCE PACKAGE, DELIBERATELY
+
+2026/354's evidence package carries its day commitment's .ots at 945 bytes,
+still pending. Step 3.5c cannot run before 2026-12-22T14:55Z, seventeen hours
+after that stamp. The work's own manifest is anchored with four attestations,
+and an OpenTimestamps upgrade only adds proof, so publishing was not held for
+it. The file is to be upgraded tomorrow and replaced in the package, and that
+commit will say so. It is the first work in the series to go out this way.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Thirteen anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped
+day. Measured precisely on 2026/353: stamping at 21:22:21Z rewrote the record
+two seconds later.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Unnumbered: classifier_input/ is not in the per-state fetch list either.
+Fetched in advance on both days today, and both audits gave 20 of 20 on the
+first run.
+
+THE PRODUCTION GATE IS NOW THE FIRST ITEM ON THE TO-DO LIST
+
+This morning it reported a gap for 20261220 and it was right: the build ran
+at 07:42:45Z and run B wrote that day's selection at 07:55:41Z, thirteen
+minutes later. Claude called the alarm false without measuring, and was
+stopped. The gate has two separate defects - it asks the Windows copy a
+question whose answer lives on the NAS, and it asks about a day whose run may
+not be finished - and the fix must keep it able to see a real gap.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 22 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read
+with git ls-remote against the server, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-22T00:05:00Z.

@@ -1,0 +1,153 @@
+600 STATES - STATE 2026/355
+Instrument commitment discrepancy
+
+Written 2026-12-22T12:34Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-22T07:30:46Z, 600 selected rows, 257 757 bytes, canonical index 021.
+
+TWO WORKS WENT OUT YESTERDAY, AND THIS DAY FOLLOWS A CAUGHT-UP SERIES
+
+2026/353 was published on the morning of 21 December and 2026/354 the same
+evening - the first day in the series with two publications. Twenty works
+stand published, 2026/335 through 2026/354, and nothing is unfinished behind
+this day.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_355_DAY_COMMITMENT.txt
+    sha256   cce43deca2d9b199, 6 983 bytes, 160 lines
+    written  2026-12-21T21:26Z, 2 h 34 min before 2026-12-22T00:00:00Z
+    stamped  2026-12-21T21:27:47Z, .ots 630 bytes, four calendars acknowledged
+    upgraded NOT YET. Eligible from 2026-12-22T14:28Z.
+
+THE PREDICTION HELD, FOR THE FIFTEENTH TIME
+
+The day commitment named 29545ac and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read on the host shortly before
+12:30Z directly from .git/refs/heads/main:
+
+    29545ac980dff58b0618b771c6696d39224f9898
+
+Fifteen consecutive days have now been bound in advance and found to run on
+what they named: 2026/341 through 2026/355.
+
+NOTHING HAS BEEN PUSHED SINCE
+
+29545ac was pushed 2026-12-21 at about 21:19Z and reached the clone at run A
+this morning. No commit exists that fails to reach the NAS before the next
+00:05 UTC: the clone and origin/main are the same object, measured on both
+sides within the last ten minutes.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from 29545ac:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 355   c02d2800b9574f2e816ed61b72801846456b559e
+
+Fifteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:20Z, 3 160 in window
+    pool         00:11:15Z, 2 987 of 3 160 captured in window, 94.525 per cent
+    regions      07:30:32Z, events last 404 at 07:25:27Z, frozen 07:30:28Z
+    select       07:30:46Z, 567 of 600 in window, 94.50 per cent, floor 90
+    input        07:30:47Z, text source 543 live fetch, 55 url slug,
+                 2 page title unverified
+    series       CANONICAL, 79 unique domains
+
+From the selection report: 3 137 candidates, 2 449 after the story cap, 688
+removed by the cap, 529 near-duplicates observed, 600 selected, maximum 10
+per publisher.
+
+THE EVIDENCE WINDOW IS THE LOWEST OF THE SERIES SO FAR
+
+567 of 600 is 94.50 per cent, against 96.67 for 2026/354 and 96.33 for
+2026/353. The pool behind it is lower too, 94.53 against 95.77 and 95.64.
+The floor for canonical membership is 90 per cent, so the day qualifies with
+4.5 points to spare, but it is the narrowest margin measured in the series.
+
+No cause is measured and none is offered. 173 of the pool's addresses carry
+NO_EVIDENCE against 93 yesterday, and whether that is the publishers, the
+fetch, or the day itself is not something this file can say. It is recorded
+so that a later day can be compared against it.
+
+Two rows rest on an unverified page title, against one yesterday and none
+the two days before.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE ONCE STAMPED
+
+Measured on two days with the seconds: 2026/353's record was rewritten
+2 seconds after stamping at 21:22:21Z, and 2026/354's 6 seconds after
+anchoring at 21:08:13Z. Both steps run in service stampel, which holds no
+key and needs none. The automated report has called this a launch blocker
+six times and attributed it to publication; it is neither. Finding 036, and
+the check is the defect.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Thirteen anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Unnumbered: classifier_input/ is not in the per-state fetch list either.
+
+THE PRODUCTION GATE IS THE FIRST ITEM ON THE TO-DO LIST
+
+It has two separate defects, measured on 21 December: it asks the Windows
+copy a question whose answer lives on the NAS, and it asks about a day whose
+run B may not have finished. That morning it was right and was treated as
+wrong for an hour. The fix must keep it able to see a real gap.
+
+SMB FELL TWICE IN TWO DAYS
+
+The Windows session to the NAS failed with error 1326 before the fetch both
+on 21 and 22 December, and was restored with net use each time. It is not
+written down anywhere as a step and has no finding number.
+
+STATE 2026/338 has no note of this kind, and remains the only one.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued.
