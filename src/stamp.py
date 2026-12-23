@@ -114,6 +114,23 @@ def _sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def _las_tid(t):
+    """Tiden tillbaka ur formen _nu() skriver. Parsningens motsvarighet, och
+    den bor darfor har bredvid formateringen.
+
+    Z tolkas explicit. datetime.fromisoformat tar det suffixet forst fran
+    Python 3.11, och _nu() skriver alltid Z - en tolk aldre an sa faller pa
+    ValueError: Invalid isoformat string. FYND 057.
+
+    DET AVGORANDE AR VAR RADEN LIGGER. Anropet star i step_forankra EFTER
+    skriv_post och _matpost, alltsa efter bada de oaterkalleliga
+    skrivningarna: pa en aldre tolk har forankringen redan lyckats och det
+    enda som faller ar rapporten om den. Operatoren laser da ett traceback
+    som ett misslyckande och tar om ett steg som ar gjort.
+    """
+    return datetime.fromisoformat(t[:-1] + "+00:00" if t.endswith("Z") else t)
+
+
 def _nu():
     """Nar steget kordes. Mater omvarlden och valjer ingenting - samma undantag
     som bevisens hamtningstidpunkt, se AGENTS.md."""
@@ -319,7 +336,7 @@ def step_forankra(day, data=DATA):
     # forankringen sker dygnet efter stampeln, och hur langt efter ar det enda
     # som skiljer en normal korning fran en som legat still. FYND 053.
     print(f"        stamplad {post['stampel']['at']}  forankrad {start}  "
-          f"{(datetime.fromisoformat(start) - datetime.fromisoformat(post['stampel']['at'])).total_seconds() / 3600:.1f} h emellan")
+          f"{(_las_tid(start) - _las_tid(post['stampel']['at'])).total_seconds() / 3600:.1f} h emellan")
     return post
 
 
