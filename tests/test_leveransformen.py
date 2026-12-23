@@ -141,6 +141,11 @@ def utan_arkivberoende(monkeypatch):
     dit nar vi aldrig i det fallande provet."""
     monkeypatch.setattr(classify, "gate_instrument",
                         lambda *a, **k: ("prompten", {"canonical_batch_size": 50}))
+    # Samma skal, och samma sorts arkivberoende: gate_dygnet_ar_oppet faller
+    # nar emotionsmanifestets sha256-sidecar finns pa disk, och seriestarten ar
+    # ett publicerat verk som har den. Den grinden ligger fore formgrinden i
+    # run(), sa utan detta nas klausulen aldrig. Dygnets oppenhet har egna prov.
+    monkeypatch.setattr(classify, "gate_dygnet_ar_oppet", lambda *a, **k: None)
 
 
 def test_live_ar_femtioform_aven_utan_flagga(utan_arkivberoende):
