@@ -1,0 +1,153 @@
+600 STATES - STATE 2026/356
+Instrument commitment discrepancy
+
+Written 2026-12-23T12:21Z, before classification for this day was started and before
+any paid request was sent. The pre-emotion manifest was frozen at
+2026-12-23T07:30:48Z, 600 selected rows, 258 405 bytes, canonical index 022.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_356_DAY_COMMITMENT.txt
+    sha256   bd5705d85d65ed04, 6 978 bytes, 162 lines
+    written  2026-12-22T17:31Z, 6 h 29 min before 2026-12-23T00:00:00Z -
+             the widest margin in the series
+    stamped  2026-12-22T17:45:15Z, .ots 980 bytes, four calendars acknowledged
+    upgraded 2026-12-23, shortly after 12:18Z, four attestations from all four calendars,
+             .ots now 3 018 bytes - done BEFORE this chain began, so the
+             evidence package will carry the upgraded file from the start
+
+THE PREDICTION HELD, FOR THE SIXTEENTH TIME
+
+The day commitment named b608d21 and predicted that scheduled run A would
+pull it at 00:05 UTC. The clone's head, read on the host shortly after 12:18Z, directly
+from .git/refs/heads/main:
+
+    b608d21763b6cff905d436f7d86e649220debef2
+
+Both of the night's runs logged that same commit. Sixteen consecutive days
+have now been bound in advance and found to run on what they named:
+2026/341 through 2026/356.
+
+NOTHING HAS BEEN PUSHED SINCE
+
+b608d21 was pushed 2026-12-22 and reached the clone at run A this morning.
+No commit exists that fails to reach the NAS before the next 00:05 UTC: the
+clone and origin/main are the same object, measured on both sides within the
+last ten minutes.
+
+Tree hashes over the four areas that decide what the instrument does, read
+from b608d21:
+
+    src          c02d2800b9574f2e816ed61b72801846456b559e
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    protocols manifest  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument
+as commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment
+read as broken.
+
+    src   341 through 356   c02d2800b9574f2e816ed61b72801846456b559e
+
+Sixteenth consecutive day on an identical src tree.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    c02d2800b9574f2e816ed61b72801846456b559e
+
+Two commits have touched src/ since the commitment:
+
+    335795a  4 December 2026  the parser reads the model's last array
+    15800c2  7 December 2026  the stamping time is printed
+
+THIS DAY'S SELECTION, FROM THE MEASUREMENT RECORD
+
+    candidates   00:06:18Z, 3 393 in window
+    pool         00:11:44Z, 3 225 of 3 393 captured in window, 95.049 per cent
+    regions      07:30:32Z, events last 404 at 07:25:27Z, frozen 07:30:28Z
+    select       07:30:48Z, 571 of 600 in window, 95.17 per cent, floor 90
+    input        07:30:48Z, text source 539 live fetch, 61 url slug,
+                 none page title unverified
+    series       CANONICAL, 77 unique domains
+
+From the selection report: 3 354 candidates, 2 591 after the story cap, 763
+removed by the cap, 605 near-duplicates observed, 600 selected, maximum 10
+per publisher.
+
+THE EVIDENCE WINDOW IS LOW FOR A THIRD DAY
+
+571 of 600, 95.17 per cent. The three preceding days read 96.33, 96.67 and
+94.50. Before them the series sat at 96 to 97 per cent. The pool behind this
+day is 95.05 per cent with 168 addresses carrying NO_EVIDENCE, against 173
+yesterday and 93 on 2026/354.
+
+Three days in the low nineties is a pattern worth naming, not yet a cause.
+Nothing in the instrument changed over those days - the src tree is the same
+object it has been for sixteen days. Whether publishers, the fetch window or
+the days themselves account for it is unmeasured, and this file does not
+guess.
+
+No row rests on an unverified page title this day, after one on 2026/354 and
+two on 2026/355.
+
+MEASUREMENT POINT 11 READS TRUE NOW AND WILL READ FALSE ONCE STAMPED
+
+Measured to the second on two days: 2026/353's record was rewritten 2 seconds
+after stamping, 2026/354's 6 seconds after anchoring. Both steps run in
+service stampel, which holds no key and needs none. Finding 036, and the
+check is the defect, not the day. The automated report has raised it as a
+launch blocker seven times.
+
+KNOWN DEFECTS CARRIED INTO THIS DAY DELIBERATELY
+
+Finding 057, not fixed. src/stamp.py line 322 calls datetime.fromisoformat on
+two values ending in Z, after both irreversible writes in step_forankra.
+Fourteen anchorings have executed that line without failing.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement
+record.
+
+Finding 036, not fixed. See above.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Unnumbered: classifier_input/ is not in the per-state fetch list either, and
+the SMB session to the NAS failed with error 1326 before the fetch on both
+21 and 22 December.
+
+THE PRODUCTION GATE IS THE FIRST ITEM ON THE TO-DO LIST
+
+Two separate defects, measured 21 December: it asks the Windows copy a
+question whose answer lives on the NAS, and it asks about a day whose run B
+may not have finished. The fix must keep it able to see a real gap.
+
+THE RUNNING ORDER WAS BROKEN YESTERDAY AND IS FOLLOWED TODAY
+
+On 22 December the day-commitment upgrades were run in the middle of step 18,
+after the test suite and the pre-push gate had already passed, which forced
+both to be run again. Today's upgrade was done before this chain began. The
+order in section 17 is commit, build, test, gate, push, upload, and it holds
+today.
+
+STATE 2026/338 has no note of this kind, and remains the only one.
+
+Both commitments are left exactly as written and timestamped. Neither is
+reissued.
