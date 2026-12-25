@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-25T09:31:06Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-25T13:46:22Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 3,
+   "utskrift": "Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_358/600_STATES_2026_358_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\n"
+  }
+ ],
+ "day": "20261224",
+ "state_id": "2026/358",
+ "manifest": "600_STATES_2026_358_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "d632183be62d90dec04af455e65127640adc5787a497d2cc0ae0f999c7b9cd3c",
+ "stampel": {
+  "ots": "600_STATES_2026_358_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "6e6e0b535b1d03a4c26747007f3aae0e1b6d386aab6fcf5eb56262cf8839a2a0",
+  "klient": "v0.8.0",
+  "at": "2026-12-25T09:31:06Z"
+ },
+ "forankring": {
+  "at": "2026-12-25T13:46:22Z",
+  "ots_sha256": "42d4ecfaa123237d467d09f0e70b76a6c3954cefad8b168424186311ba897072",
+  "kalendrar": [
+   {
+    "block_height": 981541,
+    "merkle_root": "c0aa8059a90fcecc5972ed3cc4a7d9edc214709034f4d6982824961cf37390e7"
+   },
+   {
+    "block_height": 981544,
+    "merkle_root": "15ebb20705470b6e0a8b37ef7096f19d12168f0acfb0da3b3a310c730bb99a86"
+   },
+   {
+    "block_height": 981549,
+    "merkle_root": "4eff15bf33982f0f7232c1ae91fab6f6a7c255c32265b9ccaab1b5f53fabe804"
+   }
+  ]
+ }
+}

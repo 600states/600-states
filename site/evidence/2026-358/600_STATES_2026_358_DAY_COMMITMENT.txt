@@ -1,0 +1,148 @@
+600 STATES - STATE 2026/358
+Day commitment
+
+Written 2026-12-24T16:20Z, BEFORE the observation day 2026-12-24 UTC has closed and
+before any of its data exists. The day closes at 2026-12-25T00:00:00Z, 7 hours
+39 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+25 December 2026.
+
+This is the eighteenth commitment in the series written before its day. The
+one before it, for 2026/357, bound this same instrument - and that day never
+became a work.
+
+THE SERIES LOST A DAY
+
+2026/357 produced no frozen pre-manifest and cannot produce one. The series
+stands at twenty-two works, 2026/335 through 2026/356, and this day is the
+twenty-third if it qualifies.
+
+What happened, measured. GDELT publishes a mentions file every fifteen
+minutes. One of the ninety-six for 23 December, the 23:30 slot, carries
+last-modified 2026-12-24T01:09:28Z - 110 minutes away from where the others
+sit. Scheduled run A looked at 00:06:15Z, found 95 of 96, and froze the day as
+INCOMPLETE_SOURCE. A never looks again. Run B at 06:30Z had that file sitting
+at GDELT for five hours and never asked for it, because B waits only for the
+events file.
+
+The file was there. We stopped looking.
+
+The gate did what it is for. The alternative was a work whose manifest claims
+ninety-six sources when ninety-five were read, and this project has thrown away
+four works for less. But the gate was handed input that did not have to look
+that way, and that is finding 060.
+
+How unusual this is, measured the same day: all 2 208 mentions slots from 1 to
+23 December were asked against GDELT and their last-modified read from the HTTP
+header. All 2 208 answered. The median file is published 10.9 minutes BEFORE
+its slot time, and 2 207 of them fall inside a spread of just over two minutes.
+Exactly one slot in the whole series was more than twenty minutes late, and it
+is the one that cost the day. We have not been lucky twenty-two times. It had
+never happened before.
+
+NOTHING IN THE CODE HAS BEEN CHANGED, AND NOTHING WILL BE TODAY
+
+Two measurements are missing and either can change the decision: whether any
+earlier run ever saw a slot go missing, which only the NAS snapshots can say,
+and how long the evidence step takes, which sets the ceiling on how long the
+acquisition could ever wait - the evidence window closes three hours after the
+day does.
+
+The mechanism already exists fifty lines away. hamta_events(day, vanta) in
+src/acquire.py line 140 retries until the file appears or the time runs out,
+and it is wired to the events file and to nothing else. Wiring it to mentions
+slots without a measured ceiling would trade a known fault for an unknown one.
+
+Writing that retry the evening after the failure, on a hunch, is how one lost
+day becomes two. A27a says it in the code itself.
+
+THE DAY
+
+    day                 20261224
+    state               2026/358
+    closes              2026-12-25T00:00:00Z
+    selection expected  2026-12-25T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   50eb613d66b4079e96ff1d327044dcd8202c52b0
+
+Nothing was pushed today. This is the same commit that 2026/357's commitment
+named, read again with git ls-remote against the server, and the Windows clone
+stands on it with a clean working tree. Scheduled run A pulls at 00:05 UTC on
+25 December and will find the clone already there.
+
+Tree hashes over the four areas that decide what the instrument does, read from
+50eb613:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+Second day on the src tree that changed on 23 December. The sixteen days before
+that ran on c02d2800.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHAT 2026/357'S COMMITMENT GOT RIGHT, AND IT IS WORTH SAYING
+
+That file ended with the sentence this one ends with: it does not promise that
+the day will be classified, and no gate requires a day to have a commitment or
+reads it. The day then failed, and the commitment did not become untrue.
+
+It is the only thing left of 2026/357. Written 19:56Z, stamped 19:59:39Z with
+four hours to spare before the day closed, and upgraded on 24 December with
+four attestations. It bound the instrument before anyone knew the day would
+fall, which is the whole reason the step exists.
+
+WHERE THE SERIES STANDS
+
+    published    twenty-two works, 2026/335 through 2026/356.
+    2026/356     manifest 15a28d711e01322a, agreement 517/78/5, 482 colours,
+                 77 publishers, 600 of 600 rows CANONICAL, canonical index 022.
+                 Stamped 13:17:52Z, anchored 15:51:59Z with two attestations,
+                 blocks 981310 and 981312. Audit 20 of 20 on the first run.
+    2026/357     no work. No pre-manifest, no selection report, no measurement
+                 record. The series counts works, not dates.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, new today and first on the to-do list. The acquisition gives up
+within a minute of a three-hour window. Not fixed, and deliberately not fixed
+until the two measurements above exist.
+
+The production gate, second on the list, not fixed. It cannot tell three states
+apart: a day with no selection, a day whose run is not finished, and a copy
+that has not fetched one that exists. Today the first of those exists in the
+archive for the first time, which means the fix finally has a real case to test
+against. And the next build will print that 2026-12-23 produced no State. That
+sentence will be true and should stay.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 057, fixed yesterday and still unexercised: the repaired line sits after
+both irreversible writes in step_forankra, and step_forankra has not run since.
+The upgrade of 2026/357's commitment stamp on 24 December went through the ots
+client directly and did not touch that path.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 25 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+Yesterday's day proved both halves of that sentence.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-25T00:05:00Z.
