@@ -82,6 +82,22 @@ SIDA_315 = "state-2026-315.html"
 # inte - sidan har ingen data-span, sa bygget kan inte satta ett varde
 # dar inget varde finns. Seriens langd och verkens numrering ror den inte.
 SIDA_357 = "state-2026-357.html"
+
+# DYGN SOM INTE BLEV ETT VERK, och som darfor star i verkslistan utan att
+# raknas som ett. Nyckeln, dygnet som sidan skriver det, och det korta skalet
+# listan visar. Sidan de lankar till ar verkets_sida() pa samma nyckel, precis
+# som for ett verk - adressen foljer dygnet, inte utfallet.
+#
+# LISTAN BOR HAR och inte i luckor(): den funktionen laser arkivet och svarar
+# pa om ett dygn har kort, medan den har sager vad SIDAN ska visa om ett dygn
+# som inte blev ett verk. Tva olika fragor, och att lata den ena svara pa den
+# andra vore FYND 004 en gang till.
+UTAN_VERK = {
+    "2026_357": ("23 December 2026",
+                 "One of the day&rsquo;s 96 source files was absent when the "
+                 "archive froze it, so the day was frozen incomplete and "
+                 "nothing was produced from it."),
+}
 NYCKEL_315 = "2026_315"
 DYGN_315 = "315"
 
@@ -680,8 +696,32 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
         raise SystemExit("hittar ingen postmall i " + sida)
     mall = m.group(0).replace(" data-mall", "")
 
+    # LUCKMALLEN, med sitt kommentarblock, lyfts ur sidan fore posterna byggs.
+    # Den ligger efter verksmallen, sa m.start() och m.end() star kvar.
+    ml = re.search(r"[ \t]*<li\b[^>]*\bdata-mall-lucka\b[^>]*>.*?</li>\n",
+                   html, re.S)
+    if not ml:
+        raise SystemExit("hittar ingen luckmall i " + sida)
+    mall_lucka = ml.group(0).replace(" data-mall-lucka", "")
+    html = html[:ml.start()] + html[ml.end():]
+
+    # VERKEN OCH LUCKORNA I SAMMA ORDNING. Nyckeln sorterar kronologiskt som
+    # strang, sa ett dygn utan verk hamnar dar det hor hemma i tiden och inte
+    # sist i listan.
+    alla = sorted(list(nycklar) + list(UTAN_VERK))
+
     poster = []
-    for nyckel in reversed(nycklar):
+    for nyckel in reversed(alla):
+        if nyckel in UTAN_VERK:
+            dag, skal = UTAN_VERK[nyckel]
+            poster.append(fyll_mall(mall_lucka, sida, {
+                "sida": verkets_sida(nyckel),
+                "ankare": verkets_sida(nyckel)[:-len(".html")],
+                "bild": "img/no_state_%s.png" % nyckel,
+                "id": nyckel.replace("_", "/"),
+                "dag": dag,
+                "skal": skal}))
+            continue
         # shortcut: kallfilen provas, inte den byggda sidan. Ett publicerat
         # dygn vars kallfil finns men vars sida inte byggdes (den kraver
         # dessutom site_<nyckel>.json) skulle fortfarande lankas. Uppgradera
@@ -734,10 +774,10 @@ def bygg_states(data_root: Path, html: str, sida: str, nycklar: list) -> str:
         raise SystemExit('postmallen i %s har ingen loading="lazy" att stryka '
                          "- da laddas hela serien direkt" % sida)
 
-    manga = len(nycklar) >= 3
+    manga = len(alla) >= 3
     html = html[:m.start()] + "".join(poster) + html[m.end():]
     html, k = re.subn(r'(<ul class="works" data-n=")[^"]*(")',
-                      r"\g<1>%s\g<2>" % ("many" if manga else len(nycklar)),
+                      r"\g<1>%s\g<2>" % ("many" if manga else len(alla)),
                       html, count=1)
     if k != 1:
         raise SystemExit("hittar ingen plats for antalet verk i " + sida)

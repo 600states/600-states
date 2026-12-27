@@ -71,18 +71,18 @@ header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02
    rutnatet far darfor inte ha ett bestamt antal spalter, bara en minsta
    bredd att bryta vid. */
 .works{list-style:none;margin:0;padding:0 0 clamp(80px,11vw,170px);display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.work .pic{display:block;background:#0B0E12;aspect-ratio:3/2;overflow:hidden}
+.work .pic,.gap .pic{display:block;background:#0B0E12;aspect-ratio:3/2;overflow:hidden}
 /* height:auto, aldrig height:100%. Utan raden behaller bilden hojden ur sitt
    height-attribut medan bredden krymper, och verket star utdraget: uppmatt
    409x2057 i en ruta pa 409x273. Samma skal som pa startsidan. */
-.work .pic img{width:100%;height:auto}
-.work .sid{font-size:var(--step-lead);line-height:1;letter-spacing:-0.04em}
-.work .sid a{text-decoration:none}
-.work .sid a:hover{color:var(--accent)}
-.work .meta{font-size:var(--step-micro);color:var(--dim);margin-top:6px}
+.work .pic img,.gap .pic img{width:100%;height:auto}
+.work .sid,.gap .sid{font-size:var(--step-lead);line-height:1;letter-spacing:-0.04em}
+.work .sid a,.gap .sid a{text-decoration:none}
+.work .sid a:hover,.gap .sid a:hover{color:var(--accent)}
+.work .meta,.gap .meta{font-size:var(--step-micro);color:var(--dim);margin-top:6px}
 /* ANKARET SITTER UNDER TOPPRADEN. Valjaren hoppar till posten, och toppraden
    ar klistrad: utan marginalen hamnar verkets overkant bakom den. */
-.work{scroll-margin-top:calc(var(--topp) + var(--gap) + 16px)}
+.work,.gap{scroll-margin-top:calc(var(--topp) + var(--gap) + 16px)}
 
 /* ANTALET STAR SOM ATTRIBUT PA LISTAN och CSS valjer pa det. Samma princip
    som hjalten: bygget vet hur manga verk som finns och sager det i markupen,
@@ -90,7 +90,7 @@ header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02
    ar. ETT eller TVA verk ger en post i tva spalter; TRE eller fler ger
    rutnatet, som det star i dag. */
 .works[data-n="1"],.works[data-n="2"]{grid-template-columns:1fr}
-.works[data-n="1"] .work,.works[data-n="2"] .work{display:grid;grid-template-columns:max-content 1fr;gap:clamp(24px,3.2vw,60px);align-items:start}
+.works[data-n="1"] .work,.works[data-n="2"] .work,.works[data-n="1"] .gap,.works[data-n="2"] .gap{display:grid;grid-template-columns:max-content 1fr;gap:clamp(24px,3.2vw,60px);align-items:start}
 .works[data-n="1"] .sid,.works[data-n="2"] .sid{font-size:clamp(1.6rem,0.9rem + 2.2vw,2.6rem)}
 /* VERKETS STORLEK KOMMER UR FONSTRET, inte ur spaltbredden. Forut satte
    spalten bredden och hojden blev vad den blev, sa verket rann ut under
@@ -107,13 +107,13 @@ header.head .sub{font-size:var(--step-lead);line-height:1.2;letter-spacing:-0.02
 /* SKILJELINJEN MELLAN POSTER. Listan bar hela serien, och verk under
    varandra utan linje ar en spalt utan slut. I rutnatet behovs ingen: dar
    star posterna bredvid varandra och skiljer sig sjalva. */
-.works[data-n="2"] .work + .work{border-top:1px solid var(--surface);padding-top:clamp(24px,3vw,44px)}
+.works[data-n="2"] .work + .work,.works[data-n="2"] .gap + .work,.works[data-n="2"] .work + .gap{border-top:1px solid var(--surface);padding-top:clamp(24px,3vw,44px)}
 /* MOBILEN SCROLLAR, och det ar ratt dar: ordningen ar den som i dag, verket
    i full spaltbredd och posten i en spalt. Halvhojdsregeln galler inte - en
    bild som ar halva telefonens hojd och en tredjedel av dess bredd vore
    varken verket eller fakta. */
 @media (max-width:860px){
-  .works[data-n="1"] .work,.works[data-n="2"] .work{grid-template-columns:1fr}
+  .works[data-n="1"] .work,.works[data-n="2"] .work,.works[data-n="1"] .gap,.works[data-n="2"] .gap{grid-template-columns:1fr}
   .works[data-n="1"] .art,.works[data-n="2"] .art{--chrome:0px;height:auto;width:100%}
 }
 /* Faktaraderna och knappen hor till enspaltsformen. I rutnatet star posten
@@ -201,6 +201,29 @@ footer .fine{font-size:var(--step-micro);color:var(--dim)}
             <dt>Signature</dt><dd><span data-when-signed>minisign, verified against the published key</span><span data-when-unsigned>No signature record exists for this day.</span></dd>
           </dl>
           <a class="cta" href="/{v-sida}">Open the work &rarr;</a>
+        </div>
+      </li>
+
+      <li class="gap" id="{v-ankare}" data-mall-lucka>
+        <!-- ETT DYGN SOM INTE BLEV ETT VERK. Egen mall och egen klass:
+             grinden nedan raknar verksposterna mot seriens langd, och en lucka
+             med verkens klass hade raknats som ett verk. Klassen star darfor
+             inte utskriven har: grinden raknar en strang i sidans text, och en
+             kommentar som stavar den fyller ut grindens summa. Det hande en
+             gang, 2026-12-27, i just den har kommentaren. Posten bar INGA
+             bevisrader - dygnet har inget manifest, ingen stampel och ingen
+             signatur, och en rad med ett streck i ser ut som ett varde som
+             inte hamtades. Det som finns star pa sidan den lankar till. -->
+        <a class="pic art" href="/{v-sida}"><img src="{v-bild}" alt="A plain red field reading {v-id} NO STATE." width="3087" height="2057" loading="lazy"></a>
+        <div class="side">
+          <p class="sid"><a href="/{v-sida}">{v-id}</a></p>
+          <p class="meta">Observed day: {v-dag}, UTC</p>
+          <p class="meta">No State &middot; not one of the 600</p>
+          <dl class="facts">
+            <dt>What happened</dt><dd>{v-skal}</dd>
+            <dt>Evidence</dt><dd>The day commitment, written before the day closed, and the archive&rsquo;s own record of the freeze</dd>
+          </dl>
+          <a class="cta" href="/{v-sida}">Read what happened &rarr;</a>
         </div>
       </li>
     </ul>
