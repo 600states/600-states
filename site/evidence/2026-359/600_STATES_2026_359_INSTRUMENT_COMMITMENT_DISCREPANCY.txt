@@ -1,0 +1,72 @@
+600 STATES - STATE 2026/359
+Instrument commitment discrepancy
+
+Written 2026-12-26T19:37Z, before classification for this day was started and before any
+paid request was sent. The pre-emotion manifest was frozen at
+2026-12-26T07:10:39Z, 600 selected rows, 258 583 bytes, canonical index 024 -
+measured on the NAS at 19:30:45Z, read only.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_359_DAY_COMMITMENT.txt
+    sha256   a1eee77ff6f70af5, 6 226 bytes, 136 lines
+    written  2026-12-25T14:21Z, 9 h 38 min before 2026-12-26T00:00:00Z
+    stamped  2026-12-25T14:23:23Z, .ots 770 bytes, four calendars acknowledged,
+             9 h 36 min 37 s of margin - the widest in the series
+    upgrade  due from 2026-12-26T07:23:23Z, not yet run
+
+THE PREDICTION HELD, FOR THE EIGHTEENTH TIME
+
+The day commitment named fb84b98265ce490a0ab7f687fc7d46ad2e4e8d0e and
+predicted that scheduled run A would pull it at 00:05 UTC. Both runs report
+that commit:
+
+    A  A_20261226T000519Z.log  fb84b98  rc 0, finished 00:09:18Z
+    B  B_20261226T063019Z.log  fb84b98  rc 3, finished 07:10:41Z
+
+rc 3 is the right outcome for B. It stops at the emotion gate because the
+emotion manifest does not exist yet - that file is written by the freeze, which
+has not run. Measured in the code: src/run_state.py line 414 is the only place
+in that file that exits 3.
+
+NOTHING WAS PUSHED AFTER THE COMMITMENT
+
+fb84b98 was committed 2026-12-25T13:59:15Z and pushed the same afternoon,
+before the commitment was written at 14:21Z. origin/main still reads fb84b98,
+checked with git ls-remote against the server just now. No commit was pushed
+between the commitment and 00:05Z, so nothing was held back from the NAS and
+nothing reached it that the commitment did not name.
+
+WHERE src/ STANDS AGAINST THE SERIES-START COMMITMENT
+
+    commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+    this day    419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Three commits have touched src/ since the series-start commitment:
+
+    335795a   4 December 2026  the parser reads the model's last array
+    15800c2   7 December 2026  the stamping time is printed
+    50eb613  23 December 2026  finding 057, the report line parses Z explicitly
+
+The day commitment of 2026/359 names the same src tree, 419e96c2, so the
+instrument has not moved between the commitment and this run. Third day on
+that tree.
+
+TWO DAYS IN THE SERIES HAVE NO NOTE LIKE THIS ONE
+
+    2026/338   the step was missed
+    2026/358   the step was missed, 25 December 2026
+
+Nothing else is missing. Those two cannot be supplied now: a note written after
+the day's outcome exists is a description, not a commitment. FINDING 035.
+
+2026/358's omission is one day old. The step was skipped because the chain was
+run from a chat and nobody reads a document in the middle of a chain. That is
+exactly what the to-do list says about this step - it must become a program and
+a scheduled task, or it is forgotten - and it has now been forgotten twice.

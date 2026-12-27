@@ -1,0 +1,259 @@
+600 STATES - STATE 2026/357
+Day commitment
+
+Written 2026-12-23T19:56Z, BEFORE the observation day 2026-12-23 UTC has closed and
+before any of its data exists. The day closes at 2026-12-24T00:00:00Z, 4 hours
+3 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+24 December 2026.
+
+This is the seventeenth commitment in the series written before its day.
+
+THE SUITE IS GREEN ON EVERY INTERPRETER THE PROJECT RUNS, FOR THE FIRST TIME
+
+Two findings were closed today and both were about the same thing: a gate that
+cannot fail, or fails for the wrong reason, protects nothing.
+
+Finding 037. Two tests in tests/test_leveransformen.py had failed in every run
+with the archive since 3 December, and every push in those twenty days went
+past a red suite. The measurement is tools/matt.py's own report line:
+
+    before   2 failed, 662 passed
+    after    664 passed, 11 skipped, exit code 0
+             602 passed, 73 skipped without the archive, exit code 0
+
+662 plus 2 is 664, so nothing went quiet: two went green and none disappeared.
+
+The cause was not what the to-do list said. The list proposed patching
+SERIESTART to move the test day before the series start. The gate that actually
+failed, gate_dygnet_ar_oppet at src/classify.py line 989, does not read
+SERIESTART - it reads the emotion manifest's sha256 sidecar on disk, and the
+series start is a published work that has one. It sits at line 1368, ahead of
+the form gate at 1375, so the form clause was never reached. A second candidate,
+moving the tests to a future day, was measured green and rejected anyway: that
+day lies inside the series and would acquire its own sidecar when the series
+reaches it, which is the same defect with an expiry date.
+
+Finding 057. src/stamp.py called datetime.fromisoformat on two values that
+always end in Z, on the line that reports how long the anchoring took. Python
+accepts that suffix only from 3.11. The line sits after skriv_post and _matpost,
+after both irreversible writes in step_forankra: on an older interpreter the
+anchoring succeeds and the report about it fails, and the operator reads a
+traceback as a failure and repeats a step that is done.
+
+Until today this was a prediction. Today the four tests in tests/test_stampeln.py
+that depend on that line were measured failing, on Python 3.10.12, with
+ValueError: Invalid isoformat string. After the fix, on the same interpreter:
+
+    tests/test_stampeln.py   from 4 failed, 16 passed   to 20 passed
+    whole suite              673 passed, 2 skipped
+
+That is the point of the finding. A gate whose outcome depends on which machine
+runs it measures the machine, not the code. The project runs three interpreters
+- 3.13 on the NAS, 3.13 on Windows, 3.10 in a Linux shell - and the suite is
+green on all three for the first time.
+
+WHAT THIS DOES NOT YET MEAN
+
+Finding 056 says no rule in this project requires a green suite before a push,
+and that such a rule could not be written while 037 stood open, because it would
+have stopped every push on a known fault. That obstacle is gone as of today. The
+rule is not written. Until it is, a green suite is a habit, and a habit is not a
+gate.
+
+And finding 057's fix has not run in a real anchoring. step_forankra has not
+executed in any form since the change. The line it repairs is the line after the
+irreversible writes, so the first real test of it is the next day that anchors.
+
+THE DAY
+
+    day                 20261223
+    state               2026/357
+    closes              2026-12-24T00:00:00Z
+    selection expected  2026-12-24T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+Scheduled run A pulls at 00:05 UTC on 24 December, five minutes after the day
+closes, and the clone will then stand on the current remote head, read with
+git ls-remote against the server and not from a local copy:
+
+    origin/main   50eb613d66b4079e96ff1d327044dcd8202c52b0
+
+Three commits were pushed today: d46781d at 17:17:49Z, which published 2026/356;
+f2cb3b6 at 17:59:07Z, finding 037; and 50eb613 at 19:25:42Z, finding 057. The
+Windows clone stands on 50eb613 with a clean working tree. This is the day's
+last push.
+
+Tree hashes over the four areas that decide what the instrument does, read from
+50eb613:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+THE SRC TREE MOVED TODAY, AFTER SIXTEEN DAYS
+
+    src   341 through 356   c02d2800b9574f2e816ed61b72801846456b559e
+    src   357 onward        419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Sixteen consecutive days on one src tree ended with 2026/356. 2026/357 is the
+first day on the new one, and the only change in it is the one described above:
+eighteen lines added and one replaced in src/stamp.py, in a function that parses
+a timestamp for a printed report. Nothing that decides what a tile becomes was
+touched. protocols/, deploy/ and config.py are unchanged.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHY TREE HASHES AND NOT THE HEAD
+
+Finding 035: the series-start commitment of 1 December named the instrument as
+commit a6b7ada, and STATE 2026/335 ran on 8c1f01c. The tree hashes were
+identical, so nothing that decides a work had changed - but the commitment read
+as broken. A commitment that binds the whole tree becomes untrue the first time
+a sentence on a web page is corrected.
+
+WHERE THE INSTRUMENT STANDS APART FROM THE SERIES-START COMMITMENT
+
+    protocols/   identical    64c6bb5e0c10
+    deploy/      identical    d299b72121ff
+    config.py    identical    ee40e034114c
+    src/         DIFFERS
+                   commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+                   this day    419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Three commits have touched src/ since the commitment, read with git log
+a6b7ada..50eb613 -- src/:
+
+    335795a   4 December 2026  the parser reads the model's last array
+    15800c2   7 December 2026  the stamping time is printed
+    50eb613  23 December 2026  finding 057, the report line parses Z explicitly
+
+WHERE THE SERIES STANDS
+
+    published    twenty-two works, 2026/335 through 2026/356.
+    2026/356     manifest 15a28d711e01322a, verified against its own sidecar in
+                 the archive today. Agreement 517/78/5, 482 colours, 77
+                 publishers, 600 of 600 rows CANONICAL, canonical index 022.
+                 Candidate pool 3 354, 2 591 after the story cap, 605 near
+                 duplicates observed. Stamped 13:17:52Z, anchored 15:51:59Z
+                 with two attestations, blocks 981310 and 981312. Audit 20 of
+                 20 on the first run.
+
+A NAME WAS WRITTEN INTO A FILE THAT HAD ALREADY BEEN STAMPED
+
+2026/356's own day commitment carried a private name on one line. The file had
+been stamped at 2026-12-22T17:45:15Z and anchored with four attestations, so it
+could not be corrected: correcting it would break the hash the proof binds to,
+and the proof is the point of the file.
+
+The pre-push gate caught it and refused the push. That is the right outcome and
+nothing reached the public repository. But it was caught at the end of a chain,
+hours and one blockchain anchoring after the line was written, and nothing
+stands between a file written into the archive and the stamping of that file.
+The gate guards the repository. It does not guard the archive, and the archive
+is where irreversibility begins.
+
+The work page publishes the file's sha256 and its OpenTimestamps proof in place
+of the text, with a line saying why, and the text itself stays in the archive
+unpublished. That is the same thing this project does with a source page it has
+hashed but may not republish. The wording went through the claims gate.
+
+This commitment was checked against the pre-push gate's own word list before it
+was stamped: the list was read from the archive, the gate's own prova() applied
+line by line, and the result was zero matches. The check was verified against
+four known-bad lines first, so a silent pass could not be mistaken for a clean
+one. That check did not happen yesterday, and it is not a gate either - it is a
+step someone has to remember, which is what the paragraph above is about.
+
+THE BUILD DIRECTORY IS NOT CLEARED, AND NOTHING GUARDS THE UPLOAD
+
+Measured today while publishing 2026/356. site/build.py copies into site/dist
+and never removes anything, so the deleted file was still sitting there after
+the rebuild: twelve files in the evidence package instead of eleven, and the one
+extra was the file with the name in it. Had the upload run at that moment the
+name would have been published.
+
+fore_push.py reads the whole object database before every push and is the reason
+nothing reached GitHub. Nothing equivalent stands between site/dist and the web
+server. The repository has a gate; the upload has a habit. Measured afterwards:
+the file returns 404 on the server and its .sha256 returns 200, so it never went
+up - but that is because it was caught, not because anything would have stopped
+it.
+
+This is a neighbour of finding 043, which says dist is left half written if a
+step falls and that build.py has no os.replace. Both are about the same
+directory and neither is fixed.
+
+NINE ANCHORING MEASUREMENTS, AND STILL NO PATTERN
+
+Read from the measurement journal in one run today, each one anchoring time
+minus stamping time:
+
+    2026/348   12.78 h   4 attestations
+    2026/349    2.61 h   2
+    2026/350    5.21 h   4
+    2026/351    6.03 h   4
+    2026/352    3.36 h   2
+    2026/353   10.22 h   4
+    2026/354   12.62 h   4
+    2026/355    4.01 h   1
+    2026/356    2.57 h   2
+
+The range is 2.57 to 12.78 hours. 2026/356 is the fastest of the nine and was
+stamped at 13:17:52Z, in the middle of the day; 2026/354 was stamped at
+08:30:47Z, the earliest in the series, and took 12.62 hours. There is no
+relation between stamping time and anchoring time in these numbers. What governs
+it is when the calendars' transactions enter a block, and that is not ours to
+steer.
+
+None of these nine numbers measures the time to the block. They measure the time
+to the attempt that happened to succeed, because ots upgrade does not poll and
+no scheduled task runs the anchoring. Finding 053 point 6, still without an
+owner.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+The production gate, first item on the to-do list, not fixed. It has two
+separate defects and which one acts depends on the clock: har_pre_manifest reads
+the archive it was handed, which at build time is the Windows copy, and luckor
+asks about the day before today, whose run B may not have finished. Run B's
+finishing time is not a fixed hour - measured 07:30:43Z for 2026/353 and
+07:55:42Z for 2026/354, because it waits for GDELT's events file to become
+readable.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+Fetched in advance again today, and the audit gave 20 of 20 on the first run.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Unnumbered, measured today: 2026/356's day commitment left a .ots.bak file in
+the archive directory. step_forankra deletes those on purpose - A25, a file that
+looks like proof but binds less than the original - but ots upgrade run by hand
+does not. It did not enter the evidence package. Third occurrence, after
+2026/341 and 2026/342.
+
+Unnumbered, measured today: src/pool_evidence.py line 109 carries the same shape
+as finding 057 - fromisoformat on a field that may end in Z - and it sits in the
+selection path that scheduled run B uses. It is never reached: all 1074 records
+in the evidence pool lack evidence_retrieved_at, so the line above returns
+NO_EVIDENCE first. It was deliberately left alone.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 24 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-24T00:05:00Z.

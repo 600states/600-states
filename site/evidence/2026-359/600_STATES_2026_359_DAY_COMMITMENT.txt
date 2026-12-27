@@ -1,0 +1,136 @@
+600 STATES - STATE 2026/359
+Day commitment
+
+Written 2026-12-25T14:21Z, BEFORE the observation day 2026-12-25 UTC has closed and
+before any of its data exists. The day closes at 2026-12-26T00:00:00Z, 9 hours
+38 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+26 December 2026.
+
+This is the nineteenth commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261225
+    state               2026/359
+    closes              2026-12-26T00:00:00Z
+    selection expected  2026-12-26T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   fb84b98265ce490a0ab7f687fc7d46ad2e4e8d0e
+
+One commit was pushed today, at 14:0xZ, carrying 2026/358's page, evidence
+package and book pages. Scheduled run A pulls at 00:05 UTC on 26 December and
+will advance the NAS clone from 50eb613 to this.
+
+Tree hashes over the four areas that decide what the instrument does, read from
+fb84b98:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four unchanged. Today's commit touched site/ only. Third day on the src
+tree that changed on 23 December.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-three works, 2026/335 through 2026/356, and 2026/358.
+    2026/358     manifest d632183be62d90de, agreement 522/67/11, 498 colours,
+                 77 publishers, 600 of 600 rows CANONICAL, canonical index 023,
+                 window share 568/600 = 94.7 per cent. Stamped 09:31:06Z,
+                 anchored 13:46:22Z with three attestations, blocks 981541,
+                 981544 and 981549. Audit 20 of 20 on the first run.
+    2026/357     no work, and none is possible.
+
+Eleven tiles with no agreement across the three readings is the most in the
+series. The previous most was nine, for 2026/355, and the median across the
+twenty-two before it is four.
+
+THE WORK LIST SKIPS 2026/357 WITHOUT SAYING SO, AND THAT IS NOT YET FIXED
+
+Measured against the live server today. states.html lists twenty-three works
+and runs from 2026/356 straight to 2026/358. The string 357 appears there
+zero times. The gap is named on the front page - "1 day produced no State:
+2026-12-23" - and nowhere else.
+
+So the jump is visible and unexplained, which is worse than either hiding it
+or explaining it: a numbering that skips without a word reads as a fault or as
+something withheld.
+
+And 2026/357's day commitment - stamped four hours before the day closed,
+upgraded with four attestations - returns 404. There is a blockchain-anchored
+proof for that day that no reader can reach.
+
+This is now first on the to-do list, ahead of the production gate. Three
+parts: an entry in the work list saying the day produced no State, that day's
+commitment and its .ots published under evidence/2026-357/, and wording
+through the claims gate saying why. None of it is built.
+
+2026/358 HAS NO INSTRUMENT COMMITMENT, AND IT CANNOT BE WRITTEN NOW
+
+Step 4 of the run order says the note is written after the selection and
+before the classification, because that is the only moment the claim means
+anything. That step was skipped. 2026/338 is the only other day without one.
+The work page says so, in a rewritten form of 338's wording that is true now
+that two days lack it rather than one.
+
+The evidence package carries ten files instead of eleven. Everything else in
+it is complete, and the day commitment went in fully anchored - upgraded
+before it entered the package, which 2026/356's was not.
+
+FINDING 057 HAS NOW RUN IN ANGER
+
+The repaired line in src/stamp.py - the one that reports how long the
+anchoring took, sitting after both irreversible writes in step_forankra - ran
+for the first time today when 2026/358 anchored. It printed
+"stamplad 09:31:06Z  forankrad 13:46:22Z  4.3 h emellan" and did not fall.
+Yesterday's commitment recorded it as fixed but unexercised. It is exercised.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, first measured on 23 December and now fully measured. The
+acquisition gives up within a minute of a three-hour window because a 404 is
+read as "does not exist" rather than "does not exist yet". All three
+measurements are in: twenty-two of twenty-two earlier days were COMPLETE at
+96/96; the evidence step takes 262 to 398 seconds across seven days; and one
+mentions slot in 2 208 across the whole series was more than twenty minutes
+late. Not fixed, and deliberately so until the waiting time exists as a
+parameter rather than a constant.
+
+The production gate, not fixed. It cannot tell three states apart. Today it
+printed the gap correctly, and also "ARKIVET HAR LUCKAN, LOGGEN HAR INTE SETT
+DEN" - the archive has the gap, the log has not seen it. That second line is
+finding 026: the gap log starts at the series start and has never had a reader.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed and printed again today. The stamping step told the
+operator that the anchoring belongs to the next day's run B. No scheduled task
+anchors. The sentence stood directly under the true stamping time.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 26 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+2026/357 proved both halves of that sentence, and its own commitment held
+precisely because it promised nothing.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-26T00:05:00Z.

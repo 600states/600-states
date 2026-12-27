@@ -76,6 +76,12 @@ LABS_DIR = "STATE_2026_308"
 # tre av sidans tal raknas ur det. Tva dygn i samma widget vore tvetydigheten
 # tillbaka. Nyckeln ar arkivets katalognamn, dygnet det som star i filnamnen.
 SIDA_315 = "state-2026-315.html"
+# DYGNET SOM INTE BLEV ETT VERK. 2026/357 frystes INCOMPLETE_SOURCE och
+# producerade inget; sidan sager vad som hande och bar dygnets bevis.
+# Den byggs som SIDA_315: utanfor serien, utan manifest, och den fylls
+# inte - sidan har ingen data-span, sa bygget kan inte satta ett varde
+# dar inget varde finns. Seriens langd och verkens numrering ror den inte.
+SIDA_357 = "state-2026-357.html"
 NYCKEL_315 = "2026_315"
 DYGN_315 = "315"
 
@@ -95,7 +101,7 @@ DYGN_315 = "315"
 SERIEN = [{"dag": d, "nyckel": sp.state_key(d), "dygn": "%03d" % sp.ordinal(d)}
           for d in ("20261201", "20261202", "20261203", "20261204", "20261205",
                     "20261206", "20261207", "20261208", "20261209",
-                    "20261210", "20261211", "20261212", "20261213", "20261214", "20261215", "20261216", "20261217", "20261218", "20261219", "20261220", "20261221", "20261222", "20261224")]
+                    "20261210", "20261211", "20261212", "20261213", "20261214", "20261215", "20261216", "20261217", "20261218", "20261219", "20261220", "20261221", "20261222", "20261224", "20261225")]
 
 # ETT VERK FAR ALDRIG TA MER AN HALVA FONSTRETS SYNLIGA HOJD. Regeln galler
 # bade startsidan och states.html, och darfor star talet HAR och ingen
@@ -1175,7 +1181,7 @@ def main(argv):
     # av samma grindar dar det star som dar det hamnar.
     meny_kalla = io.open(HERE / "index.html", encoding="utf-8").read()
 
-    for sida in (["index.html", "states.html", "labs.html", SIDA_315]
+    for sida in (["index.html", "states.html", "labs.html", SIDA_315, SIDA_357]
                  + [d["sida"] for d in serien if d["bygg"]]):
         html = io.open(HERE / sida, encoding="utf-8").read()
         html = satt_meny(html, sida, meny_kalla)
