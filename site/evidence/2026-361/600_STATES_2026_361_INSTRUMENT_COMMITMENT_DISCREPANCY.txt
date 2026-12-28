@@ -1,0 +1,138 @@
+600 STATES - STATE 2026/361
+Instrument commitment discrepancy
+
+Written 2026-12-28T13:50Z, before classification for this day was started and before any
+paid request was sent. The pre-emotion manifest was frozen at
+2026-12-28T07:05:37Z, 600 selected rows, 258 268 bytes, canonical index 026 -
+read on the NAS and reported by the scheduled measurement of 2026-12-28, which
+subtracts one hour from the +0100 listing.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_361_DAY_COMMITMENT.txt
+    sha256   0bcdeb4198f78a25, 5 909 bytes, 125 lines
+    written  2026-12-27T19:52:54Z, 4 h 7 min before 2026-12-28T00:00:00Z
+    stamped  2026-12-27T19:53:42Z, .ots 735 bytes,
+             4 h 6 min 18 s of margin
+    upgrade  RUN, four attestations from alice, finney, catallaxy and bob.
+             The exact clock time is not recorded: ots upgrade prints none.
+             The run is bracketed between the stamp and 2026-12-28T13:44:09Z,
+             so it succeeded at no more than 17 h 50 min. That is a successful
+             attempt, not a new lower bound: section 3.5 puts the earliest
+             successful attempt at 13 h 30 min, measured once on 2026/345, and
+             this run was later than that, not earlier.
+
+THE PREDICTION HELD, FOR THE TWENTIETH TIME
+
+The day commitment recorded that the NAS clone stood on fb84b98, that
+a131af6 and ad1cbeb had been pushed that day, and that the clone would pull
+both at 00:05 UTC. Both scheduled runs report ad1cbeb:
+
+    A  A_20261228T000520Z.log  rc 0, finished 00:08:35Z
+    B  B_20261228T063019Z.log  ad1cbeb  rc 3, finished 07:05:39Z
+
+rc 3 is the right outcome for B. It stops at the emotion gate because the
+emotion manifest does not exist yet - that file is written by the freeze,
+which has not run.
+
+ONE COMMIT WAS PUSHED AFTER THE COMMITMENT, AND IT DOES NOT REACH THIS RUN
+
+origin/main reads 7265dfd, one commit ahead of the clone:
+
+    7265dfd   2026/360 published, the twenty-fifth work of the series
+
+    files touched under src/     0
+    files touched under site/   17
+
+It was pushed at 09:14Z on 27 December, nine hours after run A started that
+morning, so it was never going to be in the clone for this day. It reaches the
+clone at 00:05 UTC on 29 December, after the fact.
+
+ONE FURTHER COMMIT EXISTS LOCALLY AND IS NOT PUSHED AT ALL
+
+    403aeaa   the work page shows the publisher's headline, not our own summary
+
+    files touched under src/     0
+    files touched under site/   28
+
+It is committed in the Windows working tree and has not been pushed, because
+the test suite is not green: two gates fail on precisely the change it makes,
+and they are being decided by the other agent. Whether it is pushed later
+today does not change this day. The clone pulls only at 00:05 UTC, and this
+day is classified before that.
+
+    CORRECTED 2026-12-28T17:05Z, AND THE CORRECTION IS WRITTEN HERE RATHER
+    THAN MADE SILENTLY. The paragraph above named 57e0963. That commit no
+    longer exists. It was rewritten the same evening, together with two
+    later commits, after tools/fore_push.py failed on six hits - two
+    attribution trailers that AGENTS.md line 682 has forbidden since
+    2026-11-11, written into the messages by hand. The rewrite changed
+    message text only, with git commit-tree over the old trees, and the
+    reflog was then expired so the old objects are gone from the database:
+
+        57e0963  ->  403aeaa
+        4a41525  ->  47ac46b
+        49ee8c4  ->  50abd4c
+
+    The four tree hashes this note binds are unchanged, which is the point:
+    they are tree and blob objects, not commits, and a new commit message
+    cannot move them. The instrument this day was classified on is the same
+    instrument whatever the commit is called.
+
+    Two further things in the paragraph above are no longer true, and are
+    left standing because they were true when this note was written, before
+    classification. The suite is now green, 928 and 739 with exit code 0,
+    after three faults were fixed: the narrow view, two labels under eleven
+    pixels, and the front page, which had been missed entirely. And the
+    commits are still unpushed at the time of this correction, but that is
+    a fact about this evening, not about the day.
+
+WHAT THIS MEANS FOR THE INSTRUMENT, MEASURED RATHER THAN ARGUED
+
+Neither commit touches src/, protocols/, deploy/ or config.py. The four tree
+hashes are identical at ad1cbeb and at 403aeaa:
+
+    src         419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols   64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy      d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py   ee40e034114c2ced687e5108d4afc5d1530d938a
+
+So the instrument that classifies this day is byte for byte the one the day
+commitment named, and byte for byte the one that classified 2026/360. The
+entire difference between the clone and the local tree is confined to the
+published site.
+
+WHERE src/ STANDS AGAINST THE SERIES-START COMMITMENT
+
+    commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+    this day    419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Three commits have touched src/ since the series-start commitment:
+
+    335795a   4 December 2026  the parser reads the model's last array
+    15800c2   7 December 2026  the stamping time is printed
+    50eb613  23 December 2026  finding 057, the report line parses Z explicitly
+
+Fifth day on tree 419e96c2.
+
+TWO DAYS IN THE SERIES HAVE NO NOTE LIKE THIS ONE
+
+    2026/338   the step was missed
+    2026/358   the step was missed, 25 December 2026
+
+2026/357 has none either, and that is not an omission: the day produced no
+work. There was no classification to bind an instrument to, and the day's own
+page says so.
+
+Nothing else is missing. The two above cannot be supplied now: a note written
+after the day's outcome exists is a description, not a commitment. FINDING 035.
+
+The step is still carried by a person reading a document in the middle of a
+chain, which is why it has been forgotten twice. The to-do list holds the
+entry: it must become a program and a scheduled task.

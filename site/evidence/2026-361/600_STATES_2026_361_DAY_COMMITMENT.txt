@@ -1,0 +1,125 @@
+600 STATES - STATE 2026/361
+Day commitment
+
+Written 2026-12-27T19:40Z, BEFORE the observation day 2026-12-27 UTC has closed and
+before any of its data exists. The day closes at 2026-12-28T00:00:00Z, 4 hours 19 minutes
+from now. Selection runs in scheduled run B at 06:30 UTC on 28 December 2026.
+
+This is the twenty-first commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261227
+    state               2026/361
+    closes              2026-12-28T00:00:00Z
+    selection expected  2026-12-28T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   ad1cbeb7fcceab4ffa5cf8bd11fbcfa2c940119b
+
+Two commits were pushed today, a131af6 and ad1cbeb, and this commitment is
+written after both. origin/main was read with git ls-remote against the server
+while writing, and the Windows clone stands on the same commit with a clean
+working tree. The NAS clone still stands on fb84b98 and will pull these two at
+00:05 UTC.
+
+Tree hashes over the four areas that decide what the instrument does:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+ALL FOUR UNCHANGED, and that is the point of recording trees rather than a
+commit. Today's two commits touched 24 files under site/ and none under src/,
+protocols/, deploy/ or tests/. Had this commitment named the commit, it would
+already have been superseded twice today by work that cannot affect how a day
+is read. Fifth day on the src tree that changed on 23 December. Finding 035.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-four works: 2026/335 through 2026/356, 2026/358 and
+                 2026/359. 2026/359 went up today with manifest cb460c68c65ec857,
+                 agreement 516/81/3, 503 colours, canonical index 024.
+    2026/360     classified, frozen, stamped, signed and coloured tonight. NOT
+                 ANCHORED and therefore not published. Manifest d39816f80307970b,
+                 agreement 524/73/3, 486 colours, canonical index 025, window
+                 share 551/600 = 91.8 per cent against a floor of 90 - the
+                 narrowest margin in the series, eleven rows above the floor.
+                 Stamped 2026-12-27T19:20:14Z. The anchoring will be attempted
+                 tonight and may not succeed before this day closes.
+    2026/357     no work, and none is possible. It now has a page.
+
+THE WORK LIST NO LONGER SKIPS 2026/357
+
+The open point carried by the last two commitments is closed. 2026/357 has its
+own page at state-2026-357.html, reached from the works list and from the gap
+sentence on the front page, and it carries three files anyone can check: the
+snapshot manifest naming the missing slot and the code the server returned, the
+day commitment written before the day closed, and its OpenTimestamps proof. All
+three were fetched back from the live server and hashed byte for byte against
+the build.
+
+Every number on that page is in one of those three files. That was the test the
+page was written to pass: a claim about a lost day is worth nothing if the
+reader has to take our word for the one fact it turns on.
+
+2026/360 GOT ITS INSTRUMENT COMMITMENT
+
+Step 4 was carried out before the paid step, at 19:01Z, with the word list run
+over it first and a positive control on four known bad lines. 2026/338 and
+2026/358 remain the only days in the series without one, and neither can be
+supplied now.
+
+The operator asked, before the classification was started, whether all the
+notes were in place. They were. That question is the only gate this step has.
+
+A NEW FINDING TODAY, AND IT IS ABOUT A GATE
+
+Finding 061. The gate that counts works on the list counts a string in the
+page's text, not elements. A comment that spelled the class failed the build
+tonight - twenty-five posts against twenty-four works - and the same mechanism
+can run the other way: a comment that spells the string can fill out the sum
+and hide a work that was dropped. The comment was rewritten. The gate was not.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, fully measured and deliberately not fixed. All three measurements
+now stand in its section 6: 22 of 22 published days were COMPLETE at 96 of 96
+slots, the pool step runs 262 to 398 seconds, and one slot in 2 208 across the
+series was more than twenty minutes late. The decision is the operator's and
+has not been made.
+
+The production gate, not fixed, and measured a third time today with a third
+cause: a day whose selection was finished eleven hours earlier still read as a
+gap because the file had not been fetched from the NAS.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed and printed again tonight, directly under the true
+stamping time: the stamping step told the operator that the anchoring belongs
+to the next day's run B. No scheduled task anchors.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 28 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-28T00:05:00Z.

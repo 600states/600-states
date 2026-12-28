@@ -1,0 +1,39 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-28T15:16:17Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-28T19:25:59Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 1,
+   "utskrift": "Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nCalendar https://btc.calendar.catallaxy.com: Timestamped by transaction 58d66ceaaf31bfdff57f787f6e03db81c276ac92ab4517fb358d676f4aebdeaf; waiting for 5 confirmations\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_361/600"
+  }
+ ],
+ "day": "20261227",
+ "state_id": "2026/361",
+ "manifest": "600_STATES_2026_361_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "7dae9d30437aaf3bad12382a260778f78f2fd72641c81390ce5d5066c520c907",
+ "stampel": {
+  "ots": "600_STATES_2026_361_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "f155fd8875b73489cf5f3247ae977c8e7346d477c4755590bda1c3aa8aef0aab",
+  "klient": "v0.8.0",
+  "at": "2026-12-28T15:16:17Z"
+ },
+ "forankring": {
+  "at": "2026-12-28T19:25:59Z",
+  "ots_sha256": "d408e290a55d1aab72f34fe00bd3e8d790d7563368b2b4f460545270f3c70406",
+  "kalendrar": [
+   {
+    "block_height": 982023,
+    "merkle_root": "1e6e505b18b6fd20341e8b10c1711c87c2407db9bc7559ebfc06b3c2ff17f5ee"
+   }
+  ]
+ }
+}
