@@ -20,7 +20,12 @@
 (function(){
   "use strict";
 
-  var EVIDENCE = {P: 'Publisher headline', S: 'URL text', U: 'Page title, unverified'};
+  // Raden bar sin egen harkomst i etiketten, sa den tidigare Evidence-raden
+  // med samma tre varden utgar: tva rader som sager samma sak ar FYND 004:s
+  // form i markup. Glossen bar forbehallet for den overifierade sidtiteln, pa
+  // samma satt som Agreement redan bar sitt.
+  var CLAIM_LABEL = {P: 'Headline', S: 'URL text', U: 'Page title'};
+  var CLAIM_GLOSS = {U: ' \u2014 unverified'};
 
   window.initField = function(data){
   var keys = document.getElementById('grid');
@@ -52,6 +57,8 @@
         // ar inte rutans data alls. Lasrutan far aldrig vara hogre an canvasen,
         // sa det som vaxer med dygnet far inte sta i den.
         tx   = document.querySelector('.txt'),
+        rlab = document.querySelector('.reason-label'),
+        cdt  = document.querySelector('.claim-dt'),
         note = document.querySelector('.note'),
         lockNote = document.querySelector('.lock'),
         dds  = ro.querySelectorAll('dd');
@@ -114,7 +121,7 @@
       var t = data.tiles[i];
       idx.textContent = 'Tile ' + (i + 1) + ' of 600 \u00b7 ' + t[0];
       sw.style.background = t[0];
-      tx.textContent = t[1];
+      if(tx) tx.hidden = true;
       dds[0].textContent = t[2];
       dds[1].textContent = t[3];
       dds[2].textContent = t[5].toFixed(2);
@@ -136,7 +143,8 @@
         dds[5].textContent = t[9];
       }
       dds[6].textContent = t[10] + ' UTC';
-      dds[7].textContent = EVIDENCE[t[11]] || t[11];
+      if(cdt) cdt.textContent = CLAIM_LABEL[t[11]] || 'Source text';
+      dds[7].textContent = t[1] + (CLAIM_GLOSS[t[11]] || '');
       dds[8].textContent = t[12];
       // Kallsidans hash, 64 tecken for varje ruta som har en. Dar ingen sida
       // gick att hamta och hasha star det i klartext: en tom rad sager inte om
@@ -150,6 +158,7 @@
         dds[9].classList.toggle('mono', !!t[13]);
       }
       note.textContent = t[7];
+      if(rlab) rlab.hidden = !t[7];
     }
 
     // BOKENS QR-KODER PEKAR HIT. En kod per ruta hade kravt en sida per ruta;

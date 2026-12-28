@@ -914,7 +914,14 @@ def build_data(data_root: Path, out: Path, nyckel: str = FIELD_DAY,
             raise SystemExit("ruta %s saknar anvandbar kall-URL" % a.get("i"))
         tiles.append([
             b["hex"],
-            b["neutral_event_representation"].strip(),
+            # PUBLIC_VIEW_SPEC 3: publicistens egen text, exakt den strang som
+            # gick in i klassificeraren - inte var egen neutral_event_
+            # representation, som ar modellens efterhandsformulering om
+            # namngivna privatpersoner och darfor aldrig publiceras. Faltet
+            # kommer fran site_<nyckel>.json, dar build_site.py skriver det ur
+            # classifier_input. Manifestet bar det inte: det ar enda skalet att
+            # falt 1 kommer ur a och inte ur b.
+            a["sc"].strip(),
             b["primary_emotion"],
             b["secondary_emotion"],
             b["primary_agreement"],

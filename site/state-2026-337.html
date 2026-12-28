@@ -246,6 +246,19 @@ footer p + p{margin-top:10px}
   .readout{position:static;min-height:0;padding-left:clamp(16px,1.3vw,22px)}
   .readout .swatch{position:static;width:100%;height:10px;margin:14px 0 0}
 }
+  /* Rubriken ar radens langsta varde och bryter darfor pa flera rader. */
+  .readout dd.claim{line-height:1.45}
+  /* Motiveringen ar klassificerarens, inte var rapportering av handelsen.
+     Etiketten ar det som sager det, se PUBLIC_VIEW_SPEC 3. */
+  .tile-text .reason-label{font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;
+    color:#a79fa9;margin-top:.2rem;margin-bottom:.3rem}
+  /* Samma spaltmatt som raderna i .tiles a, och samma textstorlek pa
+     behallaren: em-matten raknas mot elementets egen grad, sa en mindre
+     rubriktext hade gett smalare spalter an raderna. */
+  .obs-head{display:grid;grid-template-columns:3.5em 10.5em 1fr max-content;gap:2px 16px;
+    font-size:var(--step-small);padding:0 0 .55rem;margin:0}
+  .obs-head span{font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:#8c8691}
+  .obs-head .rg{text-align:right}
 </style>
 </head>
 <body>
@@ -352,6 +365,7 @@ footer p + p{margin-top:10px}
              observationen, och lasrutan far aldrig vara hogre an canvasen. -->
         <div class="tile-text" aria-live="polite">
           <p class="txt">Pick a square. The observation that produced its colour appears here.</p>
+          <p class="reason-label" hidden>Classifier reasoning</p>
           <p class="note"></p>
         </div>
         <p class="src-note">The representative source as captured for the observation day. Some links have since moved or gone behind a paywall. The manifest records what was captured and its hash; where the link no longer resolves, that record is ours and cannot be checked against the publisher.</p>
@@ -370,7 +384,7 @@ footer p + p{margin-top:10px}
           <dt>Agreement</dt><dd>&mdash;</dd>
           <dt>Source</dt><dd>&mdash;</dd>
           <dt>Observed</dt><dd>&mdash;</dd>
-          <dt>Evidence</dt><dd>&mdash;</dd>
+          <dt class="claim-dt">Headline</dt><dd class="claim">&mdash;</dd>
           <dt>Observation</dt><dd>&mdash;</dd>
           <dt>Source hash</dt><dd class="mono">&mdash;</dd>
         </dl>
@@ -388,6 +402,7 @@ footer p + p{margin-top:10px}
          pa tva stallen. -->
     <details class="tiles">
       <summary>All 600 observations, in the order they happened</summary>
+      <p class="obs-head" aria-hidden="true"><span class="n">#</span><span class="rc">Position</span><span class="o">Headline the classifier read</span><span class="rg">Source</span></p>
       <ol>
         <li class="obs" data-mall><a href="#t{v-n}"><span class="n">{v-n}</span><span class="rc">row {v-rad}, column {v-kol}</span><span class="o">{v-text}</span><span class="rg">{v-doman}</span></a></li>
       </ol>
