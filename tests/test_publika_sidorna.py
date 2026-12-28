@@ -366,13 +366,20 @@ def test_lasrutan_bar_bevishashen():
 
     TVA STRANGAR VAKTAS, och bada av ett skal:
 
-    "Source hash" - raden ovanfor heter Evidence och bar bevisnivan, hur
-    pastaendet harleddes. Den har bar hashen pa kallsidan. Tva olika saker
-    under samma ord ar den glidning halva fyndlistan handlar om, och
-    omdopningen 2026-12-03 tog bort den.
+    "Source hash" - raden bar hashen pa kallsidan, och den far inte sla ihop
+    med raden som bar hur pastaendet harleddes. Tva olika saker under samma
+    ord ar den glidning halva fyndlistan handlar om, och omdopningen
+    2026-12-03 tog bort den.
 
     "not captured" - 27 rutor i 2026/335 bar NO_EVIDENCE och ingen hash.
     En tom rad sager inte om vardet saknas eller om sidan ar trasig.
+
+    RADEN "Evidence" KRAVDES HAR TILL 57e0963. Den bar harkomsten - P, S
+    eller U - bredvid en rad som bar samma tre varden i klartext, och tva
+    rader som sager samma sak ar FYND 004:s form i markup. Harkomsten bor nu
+    i etiketten over rutans text, class="claim-dt", och det ar DEN som provet
+    foljer. Skalet ar oforandrat: harkomsten ska finnas, och den ska sta
+    skild fran kallsidans hash. Bara strangen har flyttat.
     """
     brott = []
     sidor = 0
@@ -383,9 +390,12 @@ def test_lasrutan_bar_bevishashen():
         sidor += 1
         if "Source hash" not in txt:
             brott.append("%s saknar etiketten Source hash" % p.name)
-        if ">Evidence<" not in txt:
-            brott.append("%s saknar raden Evidence - har den dopts om ska "
-                         "provet folja med" % p.name)
+        if 'class="claim-dt"' not in txt:
+            brott.append("%s saknar etiketten som bar pastaendets harkomst - "
+                         "har den dopts om ska provet folja med" % p.name)
+        if ">Evidence<" in txt:
+            brott.append("%s bar bade den gamla Evidence-raden och den nya "
+                         "etiketten: tva rader om samma harkomst" % p.name)
     assert sidor, "ingen sida med id=fieldcv i site/ - provet provar ingenting"
     assert "not captured" in _falt(), (
         "field.js skriver inget varde for en ruta utan bevishash - en tom "
