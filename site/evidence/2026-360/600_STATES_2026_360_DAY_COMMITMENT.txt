@@ -1,0 +1,120 @@
+600 STATES - STATE 2026/360
+Day commitment
+
+Written 2026-12-26T20:41Z, BEFORE the observation day 2026-12-26 UTC has closed and
+before any of its data exists. The day closes at 2026-12-27T00:00:00Z, 3 hours
+18 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+27 December 2026.
+
+This is the twentieth commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261226
+    state               2026/360
+    closes              2026-12-27T00:00:00Z
+    selection expected  2026-12-27T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   fb84b98265ce490a0ab7f687fc7d46ad2e4e8d0e
+
+Nothing has been pushed since 2026-12-25T13:59:15Z. This is the same commit
+that 2026/359's commitment named and that both of last night's runs reported,
+read again with git ls-remote against the server. The Windows clone stands on
+it with a clean working tree.
+
+Tree hashes over the four areas that decide what the instrument does:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four unchanged. Fourth day on the src tree that changed on 23 December.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-three works, 2026/335 through 2026/356, and 2026/358.
+    2026/359     classified, frozen, stamped and coloured today. NOT ANCHORED
+                 and therefore not published. Manifest cb460c68c65ec857,
+                 agreement 516/81/3, 503 colours - the most in the series -
+                 canonical index 024, window share 568/600 = 94.7 per cent.
+                 Stamped 2026-12-26T19:54:09Z. The anchoring will be attempted
+                 tonight and may not succeed before this day closes.
+    2026/357     no work, and none is possible.
+
+2026/359 GOT ITS INSTRUMENT COMMITMENT, AND 2026/358 DID NOT
+
+Step 4 of the run order says the note is written after the selection and
+before the classification. For 2026/358 that step was skipped and the note can
+never be written. Today it was almost skipped a second time: the classification
+command had already been given when the operator stopped it and asked what the
+correct order was. The note was then written at 19:37Z, before any paid request
+was sent, and it records that the prediction held for the eighteenth time.
+
+The lesson is not that the operator caught it. It is that a step living in a
+document and not in a program gets skipped by whoever is running the chain,
+and that the to-do list has said so since 9 December.
+
+A RESEND HAPPENED IN TODAY'S CLASSIFICATION, AND IT WAS ALLOWED
+
+1 801 requests sent, 1 800 succeeded. One fell in pass 2, batch 10:
+stated_primary was missing from an otherwise readable answer, so the first
+attempt produced nothing to choose between and the code resent it in a second
+round. That is the case finding 025 describes and permits. Rerunning a pass
+that SUCCEEDED remains forbidden and did not happen.
+
+cache_write came to 4 824 rather than 2 412 - two batch jobs, which confirms
+the resend on a second path. The run order warns that this quotient missed a
+small resend on 2026/340; here it did not.
+
+THE WORK LIST STILL SKIPS 2026/357 WITHOUT SAYING SO
+
+Measured against the live server yesterday and unchanged since: states.html
+lists twenty-three works and runs from 2026/356 straight to 2026/358, and the
+string 357 appears there zero times. 2026/357's day commitment, stamped four
+hours before its day closed and upgraded with four attestations, returns 404.
+
+A numbering that skips without a word reads as a fault or as something
+withheld. This is first on the to-do list and none of it is built: an entry in
+the work list, that day's commitment and its .ots under evidence/2026-357/,
+and wording through the claims gate.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, fully measured and deliberately not fixed. The acquisition reads
+a 404 as "does not exist" rather than "does not exist yet" and gives up within
+a minute of a three-hour window. One slot in 2 208 across the series was more
+than twenty minutes late, and it cost 2026/357.
+
+The production gate, not fixed. It cannot tell three states apart.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed and printed again tonight, directly under the true
+stamping time: the stamping step told the operator that the anchoring belongs
+to the next day's run B. No scheduled task anchors.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 27 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-27T00:05:00Z.

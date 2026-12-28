@@ -1,0 +1,59 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-27T19:20:14Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-27T19:59:39Z",
+   "felkod_upgrade": 1,
+   "felkod_verify": 1,
+   "attesteringar": 0,
+   "utskrift": "Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Timestamped by transaction d18ec70faa461774580ec33618e9b96602b288ccd241ec77138865a842cc8bdb; waiting for 6 confirmations\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nFailed! Timestamp not complete\nAssuming targ"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-28T09:04:30Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 4,
+   "utskrift": "Got 1 attestation(s) from https://finney.calendar.eternitywall.com\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://btc.calendar.catallaxy.com\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_360/600_STATES_2026_360_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin attestation; Bitcoin disabled\nTo verify manually, check t"
+  }
+ ],
+ "day": "20261226",
+ "state_id": "2026/360",
+ "manifest": "600_STATES_2026_360_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "d39816f80307970b11ded28c26f8676a3d2dbd7134953ea9ace2f07642abc5b4",
+ "stampel": {
+  "ots": "600_STATES_2026_360_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "6e3e5576bef9fa57f194614e8c096d10bd8900dba68283478681f3b08655078d",
+  "klient": "v0.8.0",
+  "at": "2026-12-27T19:20:14Z"
+ },
+ "forankring": {
+  "at": "2026-12-28T09:04:30Z",
+  "ots_sha256": "6c7504cb5ae14a7e471b527d92a61c1d0112e01161fa15fef72aa57cc1b68c22",
+  "kalendrar": [
+   {
+    "block_height": 981880,
+    "merkle_root": "81d326da27eb3ab958dbe7f2c64d1474ba54340e92833456c5ff56eea04392ca"
+   },
+   {
+    "block_height": 981883,
+    "merkle_root": "a26303dfa99eec6d4263c298ba729bc55cdd8553bb4c2292d34e5742209f88f1"
+   },
+   {
+    "block_height": 981884,
+    "merkle_root": "118cc03feb4105786aace8457eb9b4c55ae2341cac042f0b1776095da0657eb5"
+   },
+   {
+    "block_height": 981928,
+    "merkle_root": "22cdbf8cee09c0d1aa2a05a8541608d19fde801f5027089d3dd00ca3c81b8da3"
+   }
+  ]
+ }
+}

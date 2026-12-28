@@ -1,0 +1,90 @@
+600 STATES - STATE 2026/360
+Instrument commitment discrepancy
+
+Written 2026-12-27T19:01Z, before classification for this day was started and before any
+paid request was sent. The pre-emotion manifest was frozen at
+2026-12-27T07:10:37Z, 600 selected rows, 256 714 bytes, canonical index 025 -
+read as mtime on the NAS, one hour subtracted from its +0100 listing.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_360_DAY_COMMITMENT.txt
+    sha256   4a9bd60f4192904a, 5 454 bytes, 120 lines
+    written  2026-12-26T20:41Z, 3 h 19 min before 2026-12-27T00:00:00Z
+    stamped  2026-12-26T20:44:44Z, .ots 910 bytes,
+             3 h 15 min 16 s of margin
+    upgrade  due from 2026-12-27T10:14:44Z, NOT YET RUN at the time of writing.
+             The .ots is still 910 bytes; an upgraded one runs to several
+             thousand. Section 3.5 of the running order puts the earliest
+             successful attempt at 13 h 30 min, measured once on 2026/345.
+
+THE PREDICTION HELD, FOR THE NINETEENTH TIME
+
+The day commitment named fb84b98265ce490a0ab7f687fc7d46ad2e4e8d0e and
+predicted that scheduled run A would pull it at 00:05 UTC. Both runs report
+that commit:
+
+    A  A_20261227T000519Z.log  rc 0, finished 00:08:27Z, "Already up to date"
+    B  B_20261227T063018Z.log  fb84b98  rc 3, finished 07:10:39Z
+
+A had nothing to pull because fb84b98 was already in the clone: the ref
+/volume1/drift/kod/.git/refs/heads/main was last written 2026-12-26T00:05:22Z
+and has not been touched since. Git does not rewrite a ref that does not move,
+so the unchanged timestamp is the evidence, not the absence of one.
+
+rc 3 is the right outcome for B. It stops at the emotion gate because the
+emotion manifest does not exist yet - that file is written by the freeze, which
+has not run. The log names the missing file as this day's own.
+
+TWO COMMITS WERE PUSHED AFTER THE COMMITMENT, AND NEITHER REACHES THIS RUN
+
+origin/main reads ad1cbeb7fcceab4ffa5cf8bd11fbcfa2c940119b, checked with
+git ls-remote against the server while writing this. Two commits sit between
+the clone and origin:
+
+    a131af6   2026/359 published, and 2026/357 given a page
+    ad1cbeb   2026/357 placed in the works list
+
+    files touched under src/     0
+    files touched under site/   24
+
+Neither will be in the clone when this day is classified. They reach it at
+00:05 UTC on 28 December, after the fact. Because neither touches src/, the
+instrument that classifies this day is byte for byte the one the commitment
+named - the difference is confined to the published site.
+
+WHERE src/ STANDS AGAINST THE SERIES-START COMMITMENT
+
+    commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+    this day    419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Three commits have touched src/ since the series-start commitment:
+
+    335795a   4 December 2026  the parser reads the model's last array
+    15800c2   7 December 2026  the stamping time is printed
+    50eb613  23 December 2026  finding 057, the report line parses Z explicitly
+
+The day commitment of 2026/360 names the same src tree, 419e96c2. Fourth day
+on that tree.
+
+TWO DAYS IN THE SERIES HAVE NO NOTE LIKE THIS ONE
+
+    2026/338   the step was missed
+    2026/358   the step was missed, 25 December 2026
+
+2026/357 has none either, and that is not an omission: the day produced no
+work. There was no classification to bind an instrument to, and the day's own
+page says so.
+
+Nothing else is missing. The two above cannot be supplied now: a note written
+after the day's outcome exists is a description, not a commitment. FINDING 035.
+
+The step is still carried by a person reading a document in the middle of a
+chain, which is why it has been forgotten twice. The to-do list holds the
+entry: it must become a program and a scheduled task.
