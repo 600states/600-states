@@ -484,6 +484,12 @@ h2{font-size:var(--step-head)}
   .show-head{grid-template-columns:1fr;gap:20px}
   .show-head h2,.show-head .cap{grid-column:1}
 }
+  /* Rubriken ar radens langsta varde och bryter darfor pa flera rader. */
+  .readout dd.claim{line-height:1.45}
+  /* Motiveringen ar klassificerarens, inte var rapportering av handelsen.
+     Etiketten ar det som sager det, se PUBLIC_VIEW_SPEC 3. */
+  .tile-text .reason-label{font-size:.69rem;letter-spacing:.17em;text-transform:uppercase;
+    color:#a79fa9;margin-top:.2rem;margin-bottom:.3rem}
 </style>
 </head>
 <body>
@@ -600,6 +606,7 @@ h2{font-size:var(--step-head)}
              Egen aria-live, eftersom de lamnat lasrutans. -->
         <div class="tile-text" aria-live="polite">
           <p class="txt">Pick a square. The observation that produced its colour appears here.</p>
+          <p class="reason-label" hidden>Classifier reasoning</p>
           <p class="note"></p>
         </div>
         <p class="field-cap r">Chronological order, left to right, top to bottom. Nothing has been moved. This field carries <span data-distinct>&mdash;</span> distinct colours.</p>
@@ -619,7 +626,7 @@ h2{font-size:var(--step-head)}
           <dt>Agreement</dt><dd>—</dd>
           <dt>Source</dt><dd>—</dd>
           <dt>Observed</dt><dd>—</dd>
-          <dt>Evidence</dt><dd>—</dd>
+          <dt class="claim-dt">Headline</dt><dd class="claim">—</dd>
           <dt>Observation</dt><dd>—</dd>
           <dt>Source hash</dt><dd class="mono">—</dd>
         </dl>

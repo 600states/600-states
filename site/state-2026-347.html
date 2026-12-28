@@ -250,15 +250,26 @@ footer p + p{margin-top:10px}
   .readout dd.claim{line-height:1.45}
   /* Motiveringen ar klassificerarens, inte var rapportering av handelsen.
      Etiketten ar det som sager det, se PUBLIC_VIEW_SPEC 3. */
-  .tile-text .reason-label{font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;
+  .tile-text .reason-label{font-size:.69rem;letter-spacing:.17em;text-transform:uppercase;
     color:#a79fa9;margin-top:.2rem;margin-bottom:.3rem}
   /* Samma spaltmatt som raderna i .tiles a, och samma textstorlek pa
      behallaren: em-matten raknas mot elementets egen grad, sa en mindre
      rubriktext hade gett smalare spalter an raderna. */
   .obs-head{display:grid;grid-template-columns:3.5em 10.5em 1fr max-content;gap:2px 16px;
     font-size:var(--step-small);padding:0 0 .55rem;margin:0}
-  .obs-head span{font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:#8c8691}
+  .obs-head span{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:#8c8691}
   .obs-head .rg{text-align:right}
+  /* EGET BLOCK, EFTER reglerna ovan. Lagt inne i sidans forsta
+     mediefraga slogs de tillbaka av .obs-head pa toppniva: lika
+     specificitet, senare kallordning. En mediefraga lagger ingen till.
+     I smalt lage kollapsar raden till tva spalter och lagger text och
+     kalla pa egen rad; rubriken maste folja, annars star den over
+     spalter som inte finns. */
+  @media (max-width:860px){
+    .obs-head{grid-template-columns:3.5em 1fr}
+    .obs-head .rg{grid-column:1 / -1;text-align:left}
+    .obs-head .o{grid-column:1 / -1}
+  }
 </style>
 </head>
 <body>
