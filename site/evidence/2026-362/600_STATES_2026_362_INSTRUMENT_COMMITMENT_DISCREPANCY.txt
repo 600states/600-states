@@ -1,0 +1,102 @@
+600 STATES - STATE 2026/362
+Instrument commitment discrepancy
+
+Written 2026-12-29T09:25Z, before classification for this day was started and before any
+paid request was sent. The pre-emotion manifest was frozen at
+2026-12-29T07:05:43Z, 600 selected rows, 257 008 bytes, canonical index 027 -
+read on the NAS and reported by the scheduled measurement of 2026-12-29.
+
+TWO COMMITMENTS BIND THIS DAY
+
+The series-start commitment of 1 December 2026 names the instrument as
+
+    a6b7ada5ffda325dc5d174bfe9c2b13f74957e4a
+
+This day also carries a commitment of its own, written before the day closed:
+
+    600_STATES_2026_362_DAY_COMMITMENT.txt
+    sha256   313aa173874cd9ba, 6 018 bytes, 130 lines
+    written  2026-12-28T21:59Z. The file dates itself 22:05Z, and that is
+             wrong: the time was written as an estimate of when the file would
+             be finished rather than measured when it was. Five minutes, in the
+             direction of later than the truth. The file is stamped and cannot
+             be rewritten, Finding 035.
+    stamped  2026-12-28T22:02:11Z, .ots 840 bytes,
+             1 h 57 min 49 s of margin
+    upgrade  due from 2026-12-29T11:32:11Z, NOT YET RUN at the time of writing.
+
+THE PREDICTION HELD, FOR THE TWENTY-THIRD TIME, AND THIS TIME WITH NOTHING
+BETWEEN THE COMMITMENT AND THE RUN
+
+The day commitment named 70e6c33bdf1cd13caccb11f8d341aee6f307dd8b and said that
+nothing would be pushed before 00:05 UTC. Both scheduled runs report that commit:
+
+    A  A_20261229T000519Z.log  70e6c33  rc 0, finished 00:10:13Z
+    B  B_20261229T063019Z.log  70e6c33  rc 3, finished 07:05:44Z
+
+rc 3 is the right outcome for B. It stops at the emotion gate because the
+emotion manifest does not exist yet - that file is written by the freeze, which
+has not run.
+
+NOTHING WAS PUSHED, AND THAT HAS NOT HAPPENED BEFORE
+
+Measured against the server at 09:21:24Z while writing this:
+
+    origin/main       70e6c33bdf1cd13caccb11f8d341aee6f307dd8b
+    Windows clone     70e6c33bdf1cd13caccb11f8d341aee6f307dd8b, clean tree
+    NAS clone         70e6c33, per the night report's reading of both logs
+
+All three stand on the same commit, and git log over the range from the
+commitment to HEAD is empty. Every earlier day in the series carried at least
+one commit that reached the clone only after the fact. This is the first where
+the instrument that classifies the day is the instrument the commitment named,
+the instrument on the server, and the instrument in the working tree, with
+nothing in between to describe.
+
+The four tree hashes:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+WHERE src/ STANDS AGAINST THE SERIES-START COMMITMENT
+
+    commitment  87663ffeb6c472bcf682d1b41554650d6ebfe29a
+    this day    419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Three commits have touched src/ since the series-start commitment:
+
+    335795a   4 December 2026  the parser reads the model's last array
+    15800c2   7 December 2026  the stamping time is printed
+    50eb613  23 December 2026  finding 057, the report line parses Z explicitly
+
+Sixth day on tree 419e96c2.
+
+WHAT THE NIGHT MEASURED THAT IS WORTH CARRYING INTO THE DAY
+
+The pool's window share is 2683 of 2935, 91.414 per cent - the second lowest in
+the series, above only 2026/342 at 91.36. 252 rows carry NO_EVIDENCE, 8.6 per
+cent of the pool, against 3.5 per cent for 2026/361 and 7.9 for 2026/360.
+
+The selected 600 did better than the pool they came from: 560 of 600 in the
+window, 93.3 per cent, twenty rows above the floor of 540. The day qualifies.
+
+Which publishers the 252 belong to has not been read. Finding 052 measured the
+same thing on four earlier days and found three publishers delivering no
+evidence at all.
+
+TWO DAYS IN THE SERIES HAVE NO NOTE LIKE THIS ONE
+
+    2026/338   the step was missed
+    2026/358   the step was missed, 25 December 2026
+
+2026/357 has none either, and that is not an omission: the day produced no
+work.
+
+Nothing else is missing. The two above cannot be supplied now: a note written
+after the day's outcome exists is a description, not a commitment. FINDING 035.
+
+The step is still carried by a person reading a document in the middle of a
+chain, which is why it has been forgotten twice. The to-do list holds the
+entry: it must become a program and a scheduled task.

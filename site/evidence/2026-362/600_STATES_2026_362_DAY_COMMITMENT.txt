@@ -1,0 +1,130 @@
+600 STATES - STATE 2026/362
+Day commitment
+
+Written 2026-12-28T22:05Z, BEFORE the observation day 2026-12-28 UTC has closed and
+before any of its data exists. The day closes at 2026-12-29T00:00:00Z, 1 hour 55 minutes
+from now. Selection runs in scheduled run B at 06:30 UTC on 29 December 2026.
+
+This is the twenty-second commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261228
+    state               2026/362
+    closes              2026-12-29T00:00:00Z
+    selection expected  2026-12-29T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   70e6c33bdf1cd13caccb11f8d341aee6f307dd8b
+
+Six commits were pushed today and this commitment is written after the last of
+them. origin/main was read with git ls-remote against the server while writing,
+twice, and the Windows clone stands on the same commit with a clean working
+tree. The NAS clone stands on ad1cbeb and will pull all six at 00:05 UTC.
+
+Tree hashes over the four areas that decide what the instrument does:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+ALL FOUR UNCHANGED, and today is the day that shows why trees are recorded
+rather than a commit. Six commits went out, three of them were rewritten after
+a gate fell, and every single sha in the repository moved. Not one of the four
+trees moved with them. Sixth day on the src tree that changed on 23 December.
+Finding 035.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-six works: 2026/335 through 2026/356, 2026/358 through
+                 2026/361. 2026/361 went up tonight with manifest
+                 7dae9d30437aaf3b, agreement 531/67/2, 495 colours, 78
+                 publishers, canonical index 026, window share 569/600 = 94.8
+                 per cent against a floor of 90. Stamped 2026-12-28T15:16:17Z,
+                 anchored 19:25:59Z in block 982023 with one attestation, 4.2
+                 hours between. The audit stood twenty of twenty, exit code 0.
+    2026/357     no work, and none is possible. It has its own page.
+
+THE WORK PAGE NO LONGER PUBLISHES OUR OWN TEXT ABOUT NAMED PRIVATE PEOPLE
+
+PUBLIC_VIEW_SPEC section 3 has required since 2026-09-07 that a tile shows
+neutral_source_claim, the publisher's own headline and the exact string the
+classifier read, and that our generated summary of the news is never published.
+The reasons given are integrity and audit, and both are binding.
+
+The site published the summary instead, on every work page and on the front
+page, from the first day of the series until tonight. The field was written to
+site_<key>.json the whole time; site/build.py simply never picked it up. The
+line went in on 5 November and was never touched.
+
+Measured over 16 200 tiles in 27 works before the change: the field is filled
+in 16 200 of 16 200. 14 775 are the publisher's own headline, 1 392 are words
+from the address, 33 an unverified page title. Median 68 characters, longest
+300. Six strings are shorter than eighteen characters and all six are readable.
+
+The label now carries the provenance - Headline, URL text, or Page title with
+the gloss unverified - and the old Evidence row is gone, because two rows
+saying the same thing is Finding 004's shape in markup.
+
+THREE FAULTS IN THAT CHANGE, ALL FOUND BY GATES WITHIN HOURS
+
+The narrow view. The media query collapses the row to two columns and the
+header row kept four. The first correction was placed inside the page's first
+media query and was overruled by the top-level rule that follows it: equal
+specificity, later source order. Measured in the browser at 800 px, not read
+in the source.
+
+Two labels under eleven pixels, 9.92 and 10.08, both small caps with tracking
+and therefore functional. Raised to 11.04.
+
+The front page was missed entirely. Its read-out carries the same ten rows, so
+field.js was already writing the publisher's headline under the word Evidence.
+
+THE ATTRIBUTION GATE FELL, AND THREE COMMITS WERE REWRITTEN
+
+tools/fore_push.py failed with six hits: two trailer lines written by hand into
+two commit messages, forbidden by AGENTS.md line 682 since 2026-11-11. The
+three unpushed commits were rewritten with git commit-tree over the old trees,
+the reflog was expired, and the gate then read clean. The trees did not move.
+The gate was not edited and no entry was added to the allow list.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, fully measured and deliberately not fixed. The decision is the
+operator's and has not been made.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 061, open. The gate that counts works counts a string, not elements.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed and printed again tonight.
+
+Finding 019's fallback is now visible to readers. from_title() leaves the
+masthead on some headlines, and those headlines are published from tonight.
+Measured: 31 of 16 200 where the tail carries the domain's own name, which is
+a lower bound, not the count.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 29 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, with a clean working tree in the Windows
+clone. For this commitment to hold, nothing may be pushed between now and
+2026-12-29T00:05:00Z.
