@@ -339,7 +339,7 @@ def qr_bild(url):
 
 
 # ------------------------------------------------------------- rutsidan ----
-def rutsida(c, pre, farg, state_id, datum, sidnr):
+def rutsida(c, pre, farg, pastaende, state_id, datum, sidnr):
     """En ruta, en sida. 600 av bokens 611 sidor.
 
     HELA DEN HAR FUNKTIONEN AR UPPMATT. Dess kropp fanns inte kvar att barga -
@@ -403,7 +403,7 @@ def rutsida(c, pre, farg, state_id, datum, sidnr):
 
     # --- hoger spalt: pastaendet, anteckningen, linjen, falten -----------
     y = skriv(c, hx, SIDA[1] - 30 * mm,
-              farg["neutral_event_representation"], "S", 8.6, SVART, rb, 12)
+              pastaende, "S", 8.6, SVART, rb, 12)
     y = skriv(c, hx, y - 3 * mm,
               farg["classification_note"], "S", 6.6, GRA, rb, 9.2)
 
@@ -695,12 +695,17 @@ def las_dygnet(nyckel):
     farg = en("*_EMOTION_COLOR_MANIFEST_*_CONSENSUS.csv")
     rapport = en("*_SELECTION_REPORT_*.json")
     png = en("*_CONSENSUS.png")
+    # Publicistens egen rubrik star bara har: neutral_source_claim finns i
+    # inget manifest, utan i site-jsonen som skrivs ur classifier_input.
+    sida = en("site_*.json")
     sidecar = Path(str(farg) + ".sha256")
     return {
         "pre": csvfil(pre),
         "farg": csvfil(farg),
         "rapport": json.loads(rapport.read_text(encoding="utf-8")),
         "png": png,
+        "site": json.loads(sida.read_text(encoding="utf-8")),
+        "sitenamn": sida.name,
         "manifestnamn": farg.name,
         "manifest_sha": sidecar.read_text(encoding="utf-8").split()[0],
     }
@@ -731,6 +736,19 @@ def bygg(ut, nyckel="2026_315"):
     # har, inte en egenskap hos en fil. Se FYND 016.
     farg_rader = sorted(d["farg"], key=lambda r: int(r["tile_index"]))
     farg = {int(r["tile_index"]): r for r in farg_rader}
+    # PUBLIC_VIEW_SPEC 3, beslut 2026-09-07: rutan visar den strang som gick in
+    # i klassificeraren, och var egen sammanfattning publiceras aldrig. Saknas
+    # den stannar bygget - en bok som ser fardig ut och bar fel text om
+    # namngivna privatpersoner ar varre an ingen bok.
+    pastaende = {int(t["i"]): t["sc"] for t in d["site"]["tiles"]
+                 if (t.get("sc") or "").strip()}
+    saknade = [int(r["tile_index"]) for r in pre
+               if int(r["tile_index"]) not in pastaende]
+    if saknade:
+        raise SystemExit(
+            "%d av %d rutor saknar sc i %s, forsta ruta %d: boken kan inte "
+            "visa publicistens rubrik for dem"
+            % (len(saknade), len(pre), d["sitenamn"], saknade[0]))
     state_id = pre[0]["state_id"]
     dag, datum = dygnsdatum(state_id)
     sha = d["manifest_sha"]
@@ -823,7 +841,8 @@ def bygg(ut, nyckel="2026_315"):
 
     for p in pre:
         n += 1
-        rutsida(c, p, farg[int(p["tile_index"])], state_id, datum, n)
+        rutsida(c, p, farg[int(p["tile_index"])],
+                pastaende[int(p["tile_index"])], state_id, datum, n)
 
     n += 1
     n += hexindex(c, farg_rader, state_id, n) - 1
