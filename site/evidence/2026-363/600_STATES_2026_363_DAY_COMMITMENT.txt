@@ -1,0 +1,136 @@
+600 STATES - STATE 2026/363
+Day commitment
+
+Written 2026-12-29T22:47Z, BEFORE the observation day 2026-12-29 UTC has closed and
+before any of its data exists. The day closes at 2026-12-30T00:00:00Z, 1 hour 12 minutes
+from now. Selection runs in scheduled run B at 06:30 UTC on 30 December 2026.
+
+This is the twenty-third commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261229
+    state               2026/363
+    closes              2026-12-30T00:00:00Z
+    selection expected  2026-12-30T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   0cabc6bcbd4d62d2d2f6c43dc67be9213ee9ac72
+
+One commit was pushed today, at 11:39:02Z, and this commitment is written after
+it. origin/main was read with git ls-remote against the server while writing,
+twice, two seconds apart, and both reads returned the same sha. The Windows
+clone stands on the same commit with a clean working tree.
+
+Tree hashes over the four areas that decide what the instrument does:
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four unchanged. Seventh day on the src tree that changed on 23 December.
+Today's single commit touched the site and the evidence package only, which is
+what the four trees are recorded to show. Finding 035.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-seven works: 2026/335 through 2026/356, 2026/358
+                 through 2026/362. 2026/362 went up this morning with manifest
+                 2a0ef496db82c4ea, agreement 530/66/4, 483 colours, 78
+                 publishers, canonical index 027, window share 560/600 = 93.3
+                 per cent against a floor of 90. Stamped 2026-12-29T09:30:56Z,
+                 anchored 11:32:36Z in blocks 982144 and 982146 with two
+                 attestations. The audit stood twenty of twenty, exit code 0.
+    2026/357     no work, and none is possible. It has its own page.
+
+TWO FLOORS WERE LOWERED TODAY, BOTH BY MEASUREMENT
+
+Anchoring took 2.03 hours, against 2.57 from 2026/356. The report line printed
+2.0; the exact figure is read from TIMESTAMP.json, not from the line. The
+ots upgrade landed between 13.500 and 13.537 hours, against 13.595 from
+2026/345. The whole span was remeasured: 27 measurements, 2.03 to 28.11 hours,
+median 16.52. No figure here rests on a single run.
+
+The certutil form in run order section 22 was measured today, having stood
+unrun in the document since 6 December. It agrees with sha256sum on both the
+PNG and the manifest.
+
+THE DAY THIS COMMITMENT COVERS WILL RUN INTO A FETCHER THAT ONE PUBLISHER
+REFUSES BY NAME
+
+Measured tonight, across the whole series, and not fixed. 738 of 16 200 tiles
+carry NO_EVIDENCE. 591 of them, 80 per cent, fall on three publishers, and the
+three are not one fault but three:
+
+    cbc.ca            3 458 attempts, 3 388 TimeoutError, 59 ConnectionReset,
+                      11 RemoteDisconnected. Zero successes. Zero 403s.
+    citizen.co.za     1 011 attempts, 1 011 HTTP 403. Without exception.
+    dailysabah.com    1 093 attempts, 870 successes. It works four times in
+                      five; it appears in the list because the refusal arrives
+                      for a whole night at a time.
+
+cbc.ca was then measured directly from this household, three user-agents
+against one article, one request each:
+
+    600STATES-archival/1.0 (research archival crawler; ...)   no response
+    empty user-agent                                          HTTP 200
+    an ordinary browser string                                HTTP 200, 187 927 B
+
+Their robots.txt disallows /sports/includes/, /search/ and /cgi-bin/. It does
+not disallow /news/. Their root answers 200 in 0.34 seconds. The publisher's
+published rule permits this crawler and their bot defence refuses it, and the
+refusal is addressed to the user-agent string, not to the path, the protocol or
+the address.
+
+The instrument will not change its user-agent to get past this. It says what it
+is, and 270 tiles in the series stand unproven because of it. No finding has
+been written yet and the number is not reserved.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 060, fully measured and deliberately not fixed. The decision is the
+operator's and has not been made.
+
+Finding 054, not fixed. src/classify.py never writes to the measurement record.
+Measured again tonight in a second place: the run journal books a failed call
+and never the reason, so a recurring failure cannot be counted across the
+series. Thirty-one journals were read and not one carries the error text.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 055, not fixed. The evidence pool is not in the per-state fetch list.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 061, open. The gate that counts works counts a string, not elements.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed.
+
+Finding 019's fallback is visible to readers. from_title() leaves the masthead
+on some headlines. Measured: 31 of 16 200, a lower bound, not the count.
+
+2026/358 has ten files in its evidence package where 359 through 362 have
+eleven. The missing file is the section 4 note. The timeline shows two hours
+and nine minutes stood open between selection and classification, so the time
+was there. Why it was not written is recorded nowhere: the situation documents
+jump from 9 December to 27 December, eighteen days with none. The package can
+never be made to hold eleven.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 30 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, twice, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-30T00:05:00Z.

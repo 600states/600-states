@@ -1,0 +1,129 @@
+600 STATES - STATE 2026/363
+Instrument commitment
+
+Written 2026-12-30T10:48Z, AFTER the selection froze and BEFORE classification
+starts. Classification is the paid step: 1 800 requests, one observation per
+request. Nothing of this day's outcome exists yet.
+
+TWO COMMITMENTS BIND THIS DAY
+
+    day commitment
+    written  2026-12-29T22:47Z. The file dates itself 22:47Z and the clock read
+             22:47:09Z when it was written. The two agree, which 2026/362's did
+             not: that one dated itself five minutes late and is stamped.
+    stamped  2026-12-29T22:54:08Z, .ots 770 bytes, four calendars,
+             1 h 5 min 52 s of margin before the day closed
+    upgrade  due from 2026-12-30T12:24:08Z, NOT YET RUN at the time of writing
+    sha256   8c3d553d4fa531a67e555b534fd83ce17aab59f4cd475063c40ab9e6a05e5046
+             Re-read from the archive after the night's fetch overwrote the
+             file from the NAS copy: unchanged, character for character.
+
+    this note
+    binds the instrument as it stands now, with the selection in hand.
+
+BETWEEN THE COMMITMENT AND THE RUN
+
+Nothing was pushed. origin/main was read twice against the server while
+writing, two seconds apart, and both reads returned the commit the day
+commitment named:
+
+    origin/main  0cabc6bcbd4d62d2d2f6c43dc67be9213ee9ac72
+
+The Windows clone stands on the same commit with a clean working tree. The
+sentence in the day commitment - nothing may be pushed between now and
+2026-12-30T00:05:00Z - held, and nothing has been pushed since either.
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+    commitment's src   419e96c2d54a3af43cbe200f7a291e6119a6db60
+    this day's src     419e96c2d54a3af43cbe200f7a291e6119a6db60
+
+Identical. Eighth day on the src tree that changed on 23 December.
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHAT THE NIGHT PRODUCED
+
+    candidates in window      2 969
+    pool captured in window   2 842 = 95.722 per cent
+    candidates after fetch    2 944
+    after story cap           2 232, 712 removed
+    near-duplicate observed     591
+    selected                    600, 79 unique domains, max 10 per publisher
+    layers                    GLOBAL 300, REGIONAL 240, DISCOVERY 60
+    regions                   30 each across eight
+    window share of the 600   573/600 = 95.5 per cent against a floor of 90
+    series                    CANONICAL, number 028
+    text source               LIVE_FETCH 544, URL_SLUG 55,
+                              PAGE_TITLE_UNVERIFIED 1
+
+Run A ended 00:10:29Z with exit code 0, run B stopped 07:05:45Z with exit
+code 3 at the emotion gate, which is the ordinary stop.
+
+THE POOL ROSE FOUR POINTS AND THE REASON IS NOT MEASURED
+
+The pool's window share went from 91.41 per cent on 2026/362 to 95.72 per cent
+last night. Nothing in the instrument changed: same commit, same four trees.
+The cause is therefore on the publishers' side or in the night's traffic, and
+it has not been measured. It is recorded here so the figure is not read later
+as an improvement the instrument made.
+
+LAST NIGHT'S EVIDENCE GAPS FALL WHERE YESTERDAY'S MEASUREMENT SAID THEY WOULD
+
+27 of the 600 rows carry NO_EVIDENCE. 26 of those 27 fall on three publishers:
+
+    cbc.ca            10 tiles in the work, 10 without evidence
+    dailysabah.com    10 tiles in the work, 10 without evidence
+    citizen.co.za      6 tiles in the work,  6 without evidence
+    npr.org            1
+
+This is a second measurement on a new day. Yesterday's, across the whole
+series, found 738 rows without evidence of 16 200, 591 of them - 80 per cent -
+on the same three, and cbc.ca at ten of ten on 27 days out of 27. Today is the
+twenty-eighth.
+
+cbc.ca was measured directly: their robots.txt does not disallow /news/, their
+root answers 200, an empty user-agent gets 200 and an ordinary browser string
+gets 200, and this instrument's own string gets no response at all. The
+refusal is addressed to the user-agent, not the path. The instrument will not
+change its user-agent to get past it. No finding has been written and no
+number is reserved.
+
+A DEFECT THIS DAY WILL RUN INTO IF IT REACHES THE BUILD STEP UNCHANGED
+
+Measured this morning. The work page's fact panel has shown the publisher's
+own headline since 28 December. The book spread on that same page shows our
+generated summary of the news instead - tools/bygg_bok.py reads
+neutral_event_representation from the colour manifest. Counted across every
+published work: 16 800 of 16 800 tiles carry different text in the book than
+on the page beside it. 28 works, 112 images.
+
+PUBLIC_VIEW_SPEC section 3 has required since 2026-09-07 that our generated
+summary is not published, on grounds of integrity and audit, and the integrity
+ground is not tied to one surface.
+
+The book images are not evidence: they appear in no evidence file and in no
+package, so they can be rebuilt as the site was. The generator cannot simply
+change column - neutral_source_claim is in no manifest; it must read
+the site_ json the site reads, written per state by build_site.py
+from classifier_input.
+
+If 2026/363 reaches the build step before the generator is changed, it becomes
+the twenty-ninth work carrying this. The decision is the operator's and has
+not been made.
+
+THREE DAYS IN THE SERIES HAVE NO NOTE LIKE THIS ONE
+
+2026/338 and 2026/358 have a frozen selection and no instrument commitment.
+25 days have one. For 2026/358 the timeline shows two hours and nine minutes
+stood open between selection and classification, so the time was there; why it
+was not written is recorded nowhere, and its evidence package has ten files
+where the others have eleven and can never have more.
+
+WHAT THIS NOTE DOES NOT DO
+
+No gate requires it and no gate reads it. It is prose, and prose is a wish.
