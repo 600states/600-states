@@ -1,0 +1,141 @@
+600 STATES - STATE 2026/364
+Day commitment
+
+Written 2026-12-30T15:57Z, BEFORE the observation day 2026-12-30 UTC has closed and
+before any of its data exists. The day closes at 2026-12-31T00:00:00Z, 8 hours
+2 minutes from now. Selection runs in scheduled run B at 06:30 UTC on
+31 December 2026.
+
+This is the twenty-fourth commitment in the series written before its day.
+
+THE DAY
+
+    day                 20261230
+    state               2026/364
+    closes              2026-12-31T00:00:00Z
+    selection expected  2026-12-31T06:30:00Z, scheduled run B
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   499a8cf0d27fab33850a6a3e3aa097785627b8ad
+
+Two commits were pushed today and this commitment is written after the last of
+them. origin/main was read with git ls-remote against the server while writing,
+twice, two seconds apart, and both reads returned the same sha. The Windows
+clone stands on the same commit with a clean working tree.
+
+The decision that this is the day's last push was taken deliberately, not
+assumed. Two pieces of work remain and both were deferred to tomorrow rather
+than pushed tonight: the test for today's generator change, and rebuilding the
+27 books that still carry the old text. Nothing in the repository can push by
+itself; the NAS update step runs git pull --ff-only.
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four unchanged. Ninth day on the src tree that changed on 23 December.
+
+AND TODAY SHOWS WHAT THE FOUR TREES DO NOT COVER
+
+tools/ moved: 545e37aa34106d61 to 99bcdb063ac950a28ee78e703df513c829e07a0c. The
+book generator was changed today and no recorded tree moved with it. That is by
+design - the four were chosen because they decide what the instrument does with
+a day, and the book sits downstream of the frozen manifest - but it means a tool
+that produces published material can change without this commitment noticing.
+2026/363's two commitments remain true, and they would have remained true had
+the change been wrong.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-eight works: 2026/335 through 2026/356, 2026/358
+                 through 2026/363. 2026/363 went up this afternoon with
+                 manifest 9d0596d6c66be091, agreement 512/83/5, 472 colours,
+                 79 publishers, canonical index 028, window share 573/600 =
+                 95.5 per cent against a floor of 90. Stamped
+                 2026-12-30T11:26:38Z, anchored 14:20:45Z in blocks 982300 and
+                 982302 with two attestations. The audit stood twenty of
+                 twenty, exit code 0, on its second run.
+    2026/357     no work, and none is possible. It has its own page.
+
+THE FIRST WORK WHOSE BOOK SPREAD CARRIES THE PUBLISHER'S OWN HEADLINE
+
+Measured this morning across every published work: 16 800 of 16 800 tiles
+carried different text in the book than on the page beside it. The page has
+shown the publisher's headline since 28 December; the book showed our generated
+summary, which PUBLIC_VIEW_SPEC section 3 has forbidden from publication since
+2026-09-07 on grounds of integrity and audit.
+
+The generator now reads the site json the site reads. For 2026/362 the two
+sources differ in 0 of 600 tiles where they differed in 600 of 600. 2026/363 is
+the first work built with it; the other 27 still carry the old text and are not
+rebuilt.
+
+The change was written by one party and verified by another, on a different
+path: the book rebuilt in a second environment produced the same 611 pages and
+6 967 521 bytes, and page 33 was read as an image, not inferred from the data.
+
+THE AUDIT FAILED FIRST AND THE REASON WAS A FETCH, NOT THE DAY
+
+2026/363's audit stood 18 of 20 on its first run: zero of 600 evidence records
+and classifier_input missing. The fetch form settled after the raw-answer
+incident - robocopy without /E - takes only the root files, and the evidence
+pool does not even live in the day's directory. That is Finding 055, listed as
+unfixed in this morning's section 4 note, and it came due the same day. The
+working form is /E /XO /XD classifier_passes _work, with a separate fetch of
+07_EVIDENCE/pool_titles.jsonl.
+
+TEN SUBSTITUTIONS, WHERE THE RUN ORDER SAYS SIX
+
+The work page is made from the previous day's. Section 17 lists six changes.
+The tenth - "This work is number 27 in the series, and the page shown is tile
+27" - carries the number twice more without a separator and survived every
+other pattern. It was caught by a check written into the substitution script,
+not by a gate. Had it passed, 2026/363's page would have said the work is
+number 27.
+
+KNOWN DEFECTS THIS DAY WILL RUN INTO
+
+Finding 055, not fixed, and it cost two extra fetches today.
+
+Finding 060, fully measured and deliberately not fixed.
+
+Finding 054, not fixed. The run journal books a failed call and never the
+reason.
+
+Finding 036, not fixed. Measurement point 11 reads false on every stamped day.
+
+Finding 059, open. Three lines on the work page count against 600.
+
+Finding 061, open. The gate that counts works counts a string, not elements.
+
+Finding 047, open. tools/fore_radering.py tests the file name, not the path.
+
+Finding 031, not fixed.
+
+Finding 019's fallback is visible to readers: 31 of 16 200 headlines carry the
+masthead, a lower bound.
+
+No gate compares the book's text with the page's. The fault found this morning
+was found by a person looking at a preview, and nothing in the code could have
+stopped it. The test has not been written.
+
+cbc.ca refuses this instrument's user-agent by name while its robots.txt
+permits /news/. 270 tiles in the series stand unproven. The user-agent will not
+be changed to get past it.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified on 31 December, and it is
+not enforced: no gate requires a day to have one, and no gate reads it.
+
+The instrument named above is the remote head at the time of writing, read with
+git ls-remote against the server, twice, with a clean working tree in the
+Windows clone. For this commitment to hold, nothing may be pushed between now
+and 2026-12-31T00:05:00Z.

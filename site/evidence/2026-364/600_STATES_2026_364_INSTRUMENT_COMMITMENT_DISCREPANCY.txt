@@ -1,0 +1,90 @@
+600 STATES - STATE 2026/364
+Instrument commitment
+
+Written 2026-12-31T16:01Z, AFTER the selection froze at 2026-12-31T07:05:44Z and
+BEFORE classification starts. Nothing of this day's outcome exists yet.
+
+TWO COMMITMENTS BIND THIS DAY
+
+    day commitment
+    written  2026-12-30T15:57Z
+    stamped  2026-12-30T16:00:31Z, .ots 945 bytes, four calendars,
+             7 h 59 min 29 s before the day closed
+    upgrade  due from 2026-12-31T05:30:31Z, NOT YET RUN at the time of writing
+    sha256   2e5345a9bc6667aa2a5242917bc4717591897c9afab52a5f1d945604c73dabcd
+             re-read after today's fetch, unchanged
+
+    this note binds the instrument as it stands with the selection in hand.
+
+BETWEEN THE COMMITMENT AND THE RUN
+
+Nothing was pushed. origin/main was read twice against the server and both
+reads returned the commit the day commitment named:
+
+    origin/main  499a8cf0d27fab33850a6a3e3aa097785627b8ad
+
+The Windows clone stands on it with a clean working tree. According to the
+night report, both scheduled runs used 499a8cf on the NAS.
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four are identical to the trees in the day commitment.
+
+WHAT THE NIGHT PRODUCED
+
+    candidates in window      2 970
+    pool captured in window   2 736 = 92.12 per cent
+    candidates to selection   2 942
+    after story cap           2 227, 715 removed
+    near-duplicate observed     541
+    selected                    600, 78 unique domains, max 10 per publisher
+    layers                    GLOBAL 300, REGIONAL 240, DISCOVERY 60
+    window share of the 600   560/600 = 93.3 per cent against a floor of 90
+    series                    CANONICAL, number 029
+    text source               LIVE_FETCH 527, URL_SLUG 70,
+                              PAGE_TITLE_UNVERIFIED 3
+    classifier input          600 observations, same ids as the selection
+    pre-emotion manifest      sha256
+        c06e9b13691cbefe4c6e6d71c1e329866a7e4fad7c4fc3c7134af9b7587e40f1
+
+40 rows carry NO_EVIDENCE and fall on four publishers, ten each, every tile
+they received: cbc.ca (no HTTP response), citizen.co.za, dailysabah.com and
+theglobeandmail.com (HTTP 403).
+
+ERRORS IN THIS DAY'S STAMPED COMMITMENT
+
+The day commitment is stamped and is not rewritten. Its hash, the commit and
+the trees it binds are correct. These statements in it are not:
+
+1. It says the book rebuilt in a second environment produced 6 967 521 bytes
+   and that page 33 was read. The rebuilt test book was 2026/362, 611 pages and
+   6 959 725 bytes in both environments, and the page read was 32. 6 967 521
+   bytes and page 33 belong to 2026/363's book, which was built once.
+
+2. It says 27 other books still carry the old text. The number is 28: the
+   calibration work 2026/315 also has a published book section.
+
+3. It says cbc.ca's robots.txt permits /news/, and 2026/363's stamped day
+   commitment says the published rule permits this crawler. Only the first 25
+   of 88 lines had been read. The rules for unnamed crawlers do not disallow
+   /news/. The same file disallows the whole site for named AI crawlers,
+   Anthropic-ai and Claude-Web among them. This instrument's string is not
+   named there, but it sends the headlines it collects to a Claude model. The
+   file cannot be cited as permission without that being said.
+
+And in 2026/363's instrument commitment, one heading says three days have no
+note like it while the text names two, 2026/338 and 2026/358. The third was
+2026/363 itself, which that note supplied.
+
+KNOWN AHEAD
+
+site/build.py carries the year 2026 as a literal in four file patterns. The
+day numbering handles the new year, but the site build will not find 2027/001
+until those patterns are changed. This day is not affected.
+
+WHAT THIS NOTE DOES NOT DO
+
+No gate requires it and no gate reads it. It is not stamped.

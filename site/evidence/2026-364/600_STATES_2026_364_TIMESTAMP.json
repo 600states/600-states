@@ -1,0 +1,47 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2026-12-31T16:13:33Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-31T16:45:36Z",
+   "felkod_upgrade": 1,
+   "felkod_verify": 1,
+   "attesteringar": 0,
+   "utskrift": "Calendar https://bob.btc.calendar.opentimestamps.org: Timestamped by transaction d5553ae6f346b9e54932ead827a0bb5926dd9bcab084e341ebaf33644afd0b61; waiting for 6 confirmations\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Timestamped by transaction 831022314748f2083bf6a1ccc647eda3baca269d58bc87190636c79decda"
+  },
+  {
+   "steg": "forankra",
+   "at": "2026-12-31T18:11:36Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 1,
+   "utskrift": "Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_364/600_STATES_2026_364_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin att"
+  }
+ ],
+ "day": "20261230",
+ "state_id": "2026/364",
+ "manifest": "600_STATES_2026_364_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "f99e07de18e24aa6320ca28c9189f451c871d2fdd4d538531209460ef174bd17",
+ "stampel": {
+  "ots": "600_STATES_2026_364_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "5d446fb8f7f7705e1f7ff799e01601b6eb0432bfaec3c24613248bf4be73d8b3",
+  "klient": "v0.8.0",
+  "at": "2026-12-31T16:13:33Z"
+ },
+ "forankring": {
+  "at": "2026-12-31T18:11:36Z",
+  "ots_sha256": "8da5fd834e2b287f056ac353e6f8fe8011a3a6b290f8f53b151443c2e75bab19",
+  "kalendrar": [
+   {
+    "block_height": 982484,
+    "merkle_root": "5daecbd7d90f766c8aa8f0022d243a980aea7bfc4b8fc2bb0b6b27d7fc8f3fc3"
+   }
+  ]
+ }
+}
