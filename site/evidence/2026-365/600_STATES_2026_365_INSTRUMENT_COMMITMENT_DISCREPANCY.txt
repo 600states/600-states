@@ -1,0 +1,63 @@
+600 STATES - STATE 2026/365
+Instrument commitment
+
+Written 2027-01-01T15:43Z, AFTER the selection froze at 2027-01-01T07:05:42Z and
+BEFORE classification starts. Nothing of this day's outcome exists yet.
+
+TWO COMMITMENTS BIND THIS DAY
+
+    day commitment
+    written  2026-12-31T19:04Z
+    stamped  2026-12-31T19:16:31Z, .ots 875 bytes, four calendars,
+             4 h 43 min 29 s before the day closed
+    upgrade  due from 2027-01-01T08:46:31Z, NOT YET RUN at the time of writing
+    sha256   640727f000c70759fadf6a3576fc48ee56b76cca38093123082cc12121cb8bdf
+             re-read after today's fetch, unchanged
+
+    this note binds the instrument as it stands with the selection in hand.
+
+BETWEEN THE COMMITMENT AND THE RUN
+
+Nothing has been pushed. origin/main was read twice against the server today
+and both reads returned the commit the day commitment named:
+
+    origin/main  ec9ffdaa99cbb72c3407d3e514a623d23712e22c
+
+According to the night report, both scheduled runs used ec9ffda on the NAS.
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+A change to four file patterns in site/build.py, which carry the year 2026 as a
+literal, has been requested today and may be committed before this day is
+published. It builds the website. It is outside the four trees above and has no
+part in selection, classification, colour or rendering.
+
+WHAT THE NIGHT PRODUCED
+
+    candidates in window      2 502
+    pool captured in window   2 382 = 95.20 per cent
+    candidates to selection   2 474
+    after story cap           1 915, 559 removed
+    near-duplicate observed     448
+    selected                    600, 77 unique domains, max 10 per publisher
+    layers                    GLOBAL 300, REGIONAL 240, DISCOVERY 60
+    window share of the 600   569/600 = 94.8 per cent against a floor of 90
+    series                    CANONICAL, number 030
+    text source               LIVE_FETCH 538, URL_SLUG 59,
+                              PAGE_TITLE_UNVERIFIED 3
+    classifier input          600 observations, same ids as the selection
+    pre-emotion manifest      sha256
+        7efabda6b0d7e25bfe73b90c41f479f7f707e52c9a0cfc553dc25d085da12145
+
+The pool is smaller than the night before, 2 502 against 2 970. The reason has
+not been measured.
+
+31 rows carry NO_EVIDENCE: cbc.ca, citizen.co.za and dailysabah.com ten each,
+every tile they received, and kathmandupost.com one of two.
+
+WHAT THIS NOTE DOES NOT DO
+
+No gate requires it and no gate reads it. It is not stamped.

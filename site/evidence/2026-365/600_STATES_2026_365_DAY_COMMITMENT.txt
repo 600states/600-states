@@ -1,0 +1,76 @@
+600 STATES - STATE 2026/365
+Day commitment
+
+Written 2026-12-31T19:04Z, BEFORE the observation day 2026-12-31 UTC has closed and
+before its selection exists. The day closes at 2027-01-01T00:00:00Z, 4 hours
+55 minutes from now.
+
+This is the twenty-fifth commitment in the series written before its day closed.
+
+THE DAY
+
+    day                 20261231
+    state               2026/365
+    closes              2027-01-01T00:00:00Z
+    selection expected  2027-01-01T06:30:00Z, scheduled run B
+
+This is the last observation day of 2026. Its two runs take place on 1 January
+2027 but the day keeps its own number. The next day is 2027/001.
+
+THE INSTRUMENT THIS DAY WILL RUN ON
+
+    origin/main   ec9ffdaa99cbb72c3407d3e514a623d23712e22c
+
+One commit has been pushed since the previous day commitment. It adds 2026/364
+to the site: its work page, evidence package, book section and entry in the
+list of days. origin/main was read twice against the server and both reads
+returned the sha above. The Windows clone stands on it with a clean working
+tree.
+
+    src          419e96c2d54a3af43cbe200f7a291e6119a6db60
+    protocols    64c6bb5e0c10098bee8750bcf3398c9c5e8f8429
+    deploy       d299b72121fffb14c5a5260817b2e5bdbbec4359
+    config.py    ee40e034114c2ced687e5108d4afc5d1530d938a
+
+All four are identical to the trees 2026/364's day commitment recorded. Nothing
+that decides what the instrument does with a day has changed.
+
+THE FROZEN PROTOCOLS
+
+    protocols/MANIFEST_SHA256__600_STATES_PROTOCOLS_v1.0.json
+    sha256  2287d4473186bff1da380426c673a79a3402d9f4405266d0ec84b509ed865ffe
+
+WHERE THE SERIES STANDS
+
+    published    twenty-nine works: 2026/335 through 2026/356 and 2026/358
+                 through 2026/364. 2026/364 went up this evening.
+    manifest     f99e07de18e24aa6320ca28c9189f451c871d2fdd4d538531209460ef174bd17
+    agreement    521 / 75 / 4
+    window       560 of 600 = 93.3 per cent against a floor of 90
+    stamped      2026-12-31T16:13:33Z
+    anchored     2026-12-31T18:11:36Z, block 982484, one attestation
+    audit        20 of 20
+    2026/357     no work, and none is possible. It has its own page.
+
+ERRORS IN THE PREVIOUS DAY COMMITMENT
+
+Three statements in 2026/364's stamped day commitment are wrong. They are
+corrected in that day's instrument commitment, published in its evidence
+package. The commit, the trees and the hashes it binds are not affected.
+
+KNOWN AHEAD
+
+site/build.py carries the year 2026 as a literal in four file patterns and will
+not find 2027/001 until they are changed. 2026/365 is not affected.
+
+28 published book sections, 2026/315 among them, still carry this project's own
+summary of the news instead of the publisher's headline. No test guards the
+corrected generator.
+
+WHAT THIS COMMITMENT DOES NOT DO
+
+It does not promise that the day will be classified or become a work. No gate
+requires a day to have one, and no gate reads it.
+
+For this commitment to hold, nothing may be pushed between now and
+2027-01-01T00:05:00Z.

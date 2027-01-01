@@ -1,0 +1,59 @@
+{
+ "forsok": [
+  {
+   "steg": "stampla",
+   "at": "2027-01-01T16:45:25Z",
+   "felkod": 0,
+   "klient": "v0.8.0",
+   "utskrift": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com"
+  },
+  {
+   "steg": "forankra",
+   "at": "2027-01-01T18:26:56Z",
+   "felkod_upgrade": 1,
+   "felkod_verify": 1,
+   "attesteringar": 0,
+   "utskrift": "Calendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nFailed! Timestamp not complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_365/600_STATES_2026_365_EMOT"
+  },
+  {
+   "steg": "forankra",
+   "at": "2027-01-01T19:22:47Z",
+   "felkod_upgrade": 1,
+   "felkod_verify": 1,
+   "attesteringar": 0,
+   "utskrift": "Calendar https://bob.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nCalendar https://alice.btc.calendar.opentimestamps.org: Timestamped by transaction de9b9e4aeb5ddc92551b839be3ba88f883599d302c30203d0643c8252b15696b; waiting for 6 confirmations\nFailed! Timestamp not complete\nAssuming targ"
+  },
+  {
+   "steg": "forankra",
+   "at": "2027-01-01T19:51:16Z",
+   "felkod_upgrade": 0,
+   "felkod_verify": 1,
+   "attesteringar": 2,
+   "utskrift": "Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nSuccess! Timestamp complete\nAssuming target filename is '<arkivet>/08_V3_STATES/STATE_2026_365/600_STATES_2026_365_EMOTION_MANIFEST_v3.4_CONSENSUS.csv'\nNot checking Bitcoin att"
+  }
+ ],
+ "day": "20261231",
+ "state_id": "2026/365",
+ "manifest": "600_STATES_2026_365_EMOTION_MANIFEST_v3.4_CONSENSUS.csv",
+ "manifest_sha256": "4551706132b413c4da0ed2506e0e0b83159f4df0497d278a7672b9955099cb3e",
+ "stampel": {
+  "ots": "600_STATES_2026_365_EMOTION_MANIFEST_v3.4_CONSENSUS.csv.ots",
+  "ots_sha256": "858cc195489794e5245ec84a6ac659cd5a4f7ead87a67427dc8a37379018008f",
+  "klient": "v0.8.0",
+  "at": "2027-01-01T16:45:25Z"
+ },
+ "forankring": {
+  "at": "2027-01-01T19:51:16Z",
+  "ots_sha256": "9ce04f917f944fae4632bfdc5510a68ebfbfb70be504334f9435b5c0e1d3f748",
+  "kalendrar": [
+   {
+    "block_height": 982649,
+    "merkle_root": "fba558291e2a92399c1fac6a44c02fe1910db689ec2d71a1b5417212bbc51fa7"
+   },
+   {
+    "block_height": 982651,
+    "merkle_root": "95e24ef4ff2889bff016d2159ea58c6437e92ca96a910a16f3791ce3395efecb"
+   }
+  ]
+ }
+}
