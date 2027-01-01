@@ -40,7 +40,7 @@ def manifest_for(state_dir: Path, day: str) -> Path:
     """Nyaste konsensusmanifestet for dygnet. Versionen globbas: arkivet star
     pa v3.1 medan statepaths.py redan pekar pa v3.2, och sidan ska inte ga
     sonder pa den skillnaden."""
-    found = sorted(state_dir.glob("600_STATES_2026_%s_EMOTION_COLOR_MANIFEST_v*_CONSENSUS.csv" % day))
+    found = sorted(state_dir.glob("600_STATES_????_%s_EMOTION_COLOR_MANIFEST_v*_CONSENSUS.csv" % day))
     if not found:
         raise SystemExit("hittar inget konsensusmanifest i " + str(state_dir))
     return found[-1]
@@ -51,7 +51,7 @@ def pre_manifest_for(state_dir: Path, day: str) -> Path:
     ovan, och skalet ar harskarpare: sidan bygger datafiler for tre dygn som
     star pa var sin version - 001 pa v3.1, 315 pa v3.3, 335 pa v3.4 - medan
     sp.pre_manifest() ar hardkodad pa v3.4 och hade svarat nej for tva av dem."""
-    found = sorted(state_dir.glob("600_STATES_2026_%s_PRE_EMOTION_MANIFEST_v*.csv" % day))
+    found = sorted(state_dir.glob("600_STATES_????_%s_PRE_EMOTION_MANIFEST_v*.csv" % day))
     if not found:
         raise SystemExit("hittar inget pre-manifest i " + str(state_dir))
     return found[-1]
@@ -163,7 +163,7 @@ def reproducerar(data_root: Path, nyckel: str, day: str) -> int:
 
 
 def render_for(state_dir: Path, day: str) -> Path:
-    found = sorted(state_dir.glob("600_STATES_2026_%s_v*_CONSENSUS.png" % day))
+    found = sorted(state_dir.glob("600_STATES_????_%s_v*_CONSENSUS.png" % day))
     if not found:
         raise SystemExit("hittar ingen rendering i " + str(state_dir))
     return found[-1]
@@ -502,7 +502,7 @@ def dygnet_finns(data_root: Path, day: str, nyckel: str, dygn: str) -> bool:
     """
     st = data_root / "08_V3_STATES" / ("STATE_" + nyckel)
     return (sp.pre_manifest(data_root, day).exists()
-            and bool(sorted(st.glob("600_STATES_2026_%s_EMOTION_COLOR_MANIFEST_v*_CONSENSUS.csv" % dygn)))
+            and bool(sorted(st.glob("600_STATES_????_%s_EMOTION_COLOR_MANIFEST_v*_CONSENSUS.csv" % dygn)))
             and (st / ("site_%s.json" % nyckel)).exists())
 
 
