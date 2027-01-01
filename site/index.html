@@ -138,6 +138,7 @@ section[id],#fieldcv{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
    det ska galla ocksa pa en sida som inte har nagra brickor. */
 .t-nav{background:var(--surface);overflow:hidden;display:flex;align-items:center;gap:28px;padding-left:var(--axis);font-size:var(--step-micro)}
 .t-nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.t-nav a[href="/concept/"]{color:#ff6a13}
 .t-nav a:hover{color:var(--ink)}
 .t-nav a[aria-current]{color:var(--accent)}
 .t-act{background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 24px;font-size:var(--step-micro);text-decoration:none;transition:background .2s,color .2s}
@@ -154,6 +155,7 @@ section[id],#fieldcv{scroll-margin-top:calc(var(--topp) + 2 * var(--gap))}
     gap:var(--gap);padding:0}
   .t-nav a{background:var(--surface);flex:1 1 auto;display:grid;place-items:center;
     min-height:44px;padding:0 10px;text-align:center}
+  .t-nav a[href="/concept/"]{background:#ff6a13;color:var(--bg)}
 }
 /* /MENY */
 /* RUTNATETS BREDD BINDS AV HOJDEN. Verken ar 3:2 och det forhallandet ar
@@ -504,6 +506,7 @@ h2{font-size:var(--step-head)}
       <a href="/#method">Method</a>
       <a href="/#field">The field</a>
       <a href="/labs.html">Labs</a>
+      <a href="/concept/">Concept</a>
     </nav>
     <a class="t-act" href="mailto:archive@600states.com?subject=600%20STATES">Write to the archive</a>
   </div>
